@@ -1,44 +1,49 @@
 # Zafotek Presents
 
-İstanbul'da DJ, canlı müzik ve organizasyon şirketi Zafotek Presents'in sitesi: müzikli sinematik intro, sesli sayfa geçişleri, hizmetler, reklam filmleri, blog ve teklif formu.
+DJ, canlı müzik ve organizasyon şirketi Zafotek Presents'in sitesi: 4K üç boyutlu intro, pop-up reklam, hizmetler, galeri, filmler, blog, teklif formu ve yönetim paneli.
 
-## Çalıştırma
+## Yönetim paneli
+
+Site adresinin sonuna `/yonetim/` ekleyin. Bütün yazılar, fotoğraflar, videolar, intro, blog ve pop-up reklam oradan değişir. "Kaydet ve yayınla" dedikten bir iki dakika sonra site yenilenir.
+
+Giriş için GitHub'da bir kez anahtar oluşturulur (panelde "Anahtarım yok" altında adım adım yazar): yalnızca bu depo seçilir, **Contents: Read and write** izni verilir. Anahtar şifre gibidir. Kaybolursa GitHub'dan silip yenisini oluşturun.
+
+Yüklenen fotoğraflar kendiliğinden küçültülür. Video sınırı 45 MB'tır, daha uzun videolar için YouTube bağlantısı kullanın.
+
+## Geliştirme
 
 ```
 npm install
 npm run dev
 ```
 
-## Nerede ne var?
-
 | İş | Dosya |
 | --- | --- |
-| WhatsApp, telefon, e-posta, Instagram, hizmetler | `src/data/site.ts` |
-| Blog yazıları | `src/content/blog/*.md` |
-| Intro zamanlaması ve reklam metinleri | `src/lib/zaman.js` |
-| Intro çizimi ve sahneler | `src/lib/intro.js`, `src/lib/sahneler.js` |
+| Bütün site içeriği | `src/data/icerik.json` |
+| Blog | `src/content/blog/*.md` |
+| Panel alanları ve kayıt | `src/panel/sema.js`, `src/panel/depo.js` |
+| 3B film (Blender) | `animasyon/film.py` |
+| Film zamanlaması, reklam yazıları | `src/lib/zaman.js` |
 | Müzik | `scripts/muzik.mjs` |
-| Hazır videolar | `public/media/*.mp4` |
-| Logolar (orijinal ve SVG) | `brand/` |
+| Yayın | `.github/workflows/yayin.yml`, `main` dalına her kayıtta çalışır |
 
-`src/data/site.ts` içindeki WhatsApp numarası boşken teklif formu mesajı yalnızca hazırlar ve kopyalatır. Numara yazılınca doğrudan WhatsApp açılır.
+## Filmi yeniden üretme
 
-## Intro ve videoları yeniden üretme
-
-FFmpeg ve Chrome gerekir (`winget install Gyan.FFmpeg`).
+Blender, FFmpeg ve Chrome gerekir. RTX 2050 ile yarım saat kadar sürer, yarıda kalırsa kaldığı yerden devam eder.
 
 ```
 npm run muzik
-npm run video
-node scripts/gorseller.mjs
+node scripts/film.mjs ../kareler
+node scripts/video.mjs ../kareler
 ```
 
-Müzik ve çizimler kodla üretilir, hazır örnek ya da telifli kayıt kullanılmaz.
+Müzik ve animasyon kodla üretilir, telifli kayıt kullanılmaz.
 
 ## Test
 
 ```
-npm run build
-npm run preview -- --port 4329
-node scripts/test.mjs .
+npm run build && npm run preview -- --port 4329
+node scripts/test.mjs <görüntü klasörü>
+node scripts/panel-ekran-test.mjs <görüntü klasörü>
+node scripts/panel-test.mjs
 ```

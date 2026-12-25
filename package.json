@@ -8,7 +8,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "muzik": "node scripts/muzik.mjs",
-    "video": "node scripts/video.mjs"
+    "video": "node scripts/video.mjs",
+    "film": "node scripts/film.mjs",
+    "test": "node scripts/test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/montserrat": "^6.0.0",

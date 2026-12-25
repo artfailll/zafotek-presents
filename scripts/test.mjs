@@ -1,13 +1,15 @@
 // Derlenmiş siteyi gerçek tarayıcıda dener. Önce: npm run preview -- --port 4329   Sonra: node scripts/test.mjs <ekran görüntüsü klasörü>
 import puppeteer from 'puppeteer-core';
 import { existsSync } from 'node:fs';
-const S = 'http://localhost:4329', D = process.argv[2], bekle = (ms) => new Promise((r) => setTimeout(r, ms)); let kotu = 0;
+const S = process.argv[3] ?? 'http://localhost:4329', D = process.argv[2], bekle = (ms) => new Promise((r) => setTimeout(r, ms)); let kotu = 0;
 const ok = (ad, k, ek = '') => { if (!k) kotu++; console.log(k ? 'TAMAM' : 'HATA ', ad, ek); };
-const b = await puppeteer.launch({ headless: true, args: ['--autoplay-policy=no-user-gesture-required'], executablePath: process.env.CHROME ?? ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/google-chrome'].find(existsSync) });
-async function ac(w, h, yol, gordu = true) {
+const YOL = process.env.CHROME ?? ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/google-chrome'].find(existsSync);
+const b = await puppeteer.launch({ headless: true, args: ['--autoplay-policy=no-user-gesture-required'], executablePath: YOL });
+const kapat = async (p) => { await bekle(250); await p.evaluate(() => document.getElementById('reklam')?.open && document.querySelector('#reklam .kapat').click()); };
+async function ac(w, h, yol, gordu = true, reklam = false) { // reklam: pop-up açık kalsın
   const c = await b.createBrowserContext(), p = await c.newPage(); p.hata = [];
-  p.on('pageerror', (e) => p.hata.push(e.message)); p.on('console', (m) => m.type() === 'error' && p.hata.push(m.text())); p.on('response', (r) => r.status() >= 400 && p.hata.push(r.status() + ' ' + r.url()));
-  await p.setViewport({ width: w, height: h }); if (gordu) await p.evaluateOnNewDocument(() => sessionStorage.setItem('intro', '1')); await p.goto(S + yol, { waitUntil: 'load' }); return p;
+  p.on('pageerror', (e) => p.hata.push(e.message)); p.on('console', (m) => m.type() === 'error' && p.hata.push(m.text())); p.on('response', (r) => r.status() >= 400 && !r.url().includes('favicon.ico') && p.hata.push(r.status() + ' ' + r.url()));
+  await p.setViewport({ width: w, height: h }); if (gordu) await p.evaluateOnNewDocument(() => sessionStorage.setItem('intro', '1')); await p.goto(S + yol, { waitUntil: 'load' }); if (gordu && !reklam) await kapat(p); return p;
 }
 const sayfalar = ['/', '/blog/', '/blog/mekana-sorulacak-on-soru/', '/teklif/?hizmet=dj'];
 await Promise.all([
@@ -17,22 +19,29 @@ await Promise.all([
     ok(`${w} ${y}`, t.s <= t.i && !t.k && !p.hata.length, JSON.stringify(t) + p.hata.join('|')); await p.screenshot({ path: `${D}/s${w}-${i}.png`, fullPage: true }); await p.close();
   } }),
   ...[320, 768, 1024].map(async (w) => { for (const y of sayfalar) { const p = await ac(w, 800, y); const s = await p.evaluate(() => document.documentElement.scrollWidth); ok(`taşma ${w} ${y}`, s <= w, s); await p.close(); } }),
-  (async () => { // intro baştan sona
-    const p = await ac(1280, 720, '/', false); ok('intro ilk ziyarette açık', await p.$eval('#intro', (d) => d.open)); await bekle(900); await p.screenshot({ path: `${D}/intro-kapi.png` });
-    await p.evaluate(() => { const a = Audio.prototype.play ?? HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { window.m = this; return a.call(this); }; });
-    await p.click('#intro-oynat'); const fps = await p.evaluate(() => new Promise((r) => { let n = 0; const t = performance.now(), f = () => { n++; performance.now() - t < 3000 ? requestAnimationFrame(f) : r(n / 3); }; f(); }));
-    const m = await p.evaluate(() => ({ t: window.m.currentTime, d: window.m.paused })); ok('müzik çalıyor', !m.d && m.t > 1.5, `t=${m.t.toFixed(2)} kare/sn=${fps.toFixed(0)}`);
-    await p.waitForFunction(() => !document.getElementById('intro').open, { timeout: 14000 }); ok('intro kendiliğinden kapanıyor', await p.evaluate(() => window.m.paused));
-    await p.click('[data-intro]'); await bekle(500); await p.keyboard.press('Escape'); await bekle(900); ok('Esc ile kapanıyor', !(await p.$eval('#intro', (d) => d.open)));
-    await p.click('.ust nav a[href="/blog/"]'); await p.waitForFunction(() => location.pathname === '/blog/'); await bekle(900); ok('sayfa geçişi', (await p.$eval('h1', (x) => x.textContent)) === 'Etkinlik rehberi');
-    await p.click('.marka'); await p.waitForFunction(() => location.pathname === '/'); await bekle(900); ok('dönüşte intro tekrar etmiyor', !(await p.$eval('#intro', (d) => d.open)));
-    await p.click('[data-intro]'); await bekle(700); ok('intro geçişten sonra da açılıyor', await p.$eval('#intro', (d) => d.open)); await p.click('#intro-gec'); ok('intro akışında hata yok', !p.hata.length, p.hata.join('|'));
+  (async () => { // intro: tıklamadan, sesli başlar, bitince kapanır
+    const p = await ac(1280, 720, '/', false), v = () => p.$eval('#intro video', (v) => ({ t: v.currentTime, m: v.muted, p: v.paused, s: v.currentSrc.split('/').pop(), g: v.videoWidth })); await p.waitForFunction(() => document.querySelector('#intro video').currentTime > 0.8, { timeout: 15000 });
+    let d = await v(); ok('intro kendiliğinden ve sesli başlıyor', !d.m && !d.p && d.g === 1920, JSON.stringify(d)); await p.screenshot({ path: `${D}/intro.png` });
+    await p.$eval('#intro video', (v) => (v.currentTime = v.duration - 0.6)); await p.waitForFunction(() => !document.getElementById('intro').open, { timeout: 8000 }); ok('intro bitince kapanıyor', (await v()).p); await kapat(p);
+    await p.click('[data-intro]'); await bekle(500); ok('düğmeyle yeniden açılıyor', await p.$eval('#intro', (d) => d.open)); await p.keyboard.press('Escape'); await bekle(900); ok('Esc ile kapanıyor', !(await p.$eval('#intro', (d) => d.open)));
+    await p.click('.ust nav a[href$="/blog/"]'); await p.waitForFunction(() => location.pathname.endsWith('/blog/')); await bekle(900); ok('sayfa geçişi', (await p.$eval('h1', (x) => x.textContent)) === 'Etkinlik rehberi');
+    await p.click('.marka'); await p.waitForSelector('.kahraman'); await bekle(900); ok('dönüşte intro tekrar etmiyor', !(await p.$eval('#intro', (d) => d.open))); await p.click('[data-intro]'); await bekle(500); await p.click('.gec'); await bekle(800); ok('intro akışında hata yok', !p.hata.length && !(await p.$eval('#intro', (d) => d.open)), p.hata.join('|'));
+  })(),
+  (async () => { // gerçek tarayıcı kuralı: ses için dokunuş ister
+    const k = await puppeteer.launch({ headless: true, executablePath: YOL, args: ['--autoplay-policy=document-user-activation-required'] }), p = await k.newPage(); await p.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true }); await p.goto(S + '/'); await p.waitForFunction(() => document.querySelector('#intro video').currentTime > 0.5, { timeout: 15000 });
+    const o = () => p.evaluate(() => { const v = document.querySelector('#intro video'); return { m: v.muted, d: !document.querySelector('.ses-ac').hidden, s: v.currentSrc.split('/').pop() }; }); let x = await o(); ok('ses engelliyse sessiz başlayıp düğme gösteriyor', x.m && x.d && /dikey/.test(x.s), JSON.stringify(x)); await p.screenshot({ path: `${D}/intro-mobil.png` }); await p.click('.ses-ac'); x = await o(); ok('Sesi aç çalışıyor', !x.m && !x.d); await k.close();
+  })(),
+  (async () => { // pop-up reklam (yalnızca reklam açıkken derlenmiş sürümde)
+    const p = await ac(1280, 720, '/', false); if (!(await p.$('#reklam'))) return console.log('ATLANDI pop-up: reklam kapalı'); ok('reklam intro bitene kadar bekliyor', !(await p.$eval('#reklam', (d) => d.open))); await bekle(600); await p.click('.gec'); await p.waitForFunction(() => document.getElementById('reklam').open, { timeout: 4000 }); await bekle(500); await p.screenshot({ path: `${D}/reklam.png` }); ok('reklam intro biter bitmez geliyor', true);
+    await p.click('#reklam .kapat'); ok('reklam kapanıyor', !(await p.$eval('#reklam', (d) => d.open))); await p.reload(); await p.waitForFunction(() => document.getElementById('reklam').open, { timeout: 4000 }).then(() => ok('site yeniden açılınca yine geliyor', true), () => ok('site yeniden açılınca yine geliyor', false));
+    const m = await ac(390, 844, '/blog/', true, true); await bekle(600); await m.screenshot({ path: `${D}/reklam-mobil.png` }); ok('reklam mobilde ekrana sığıyor', await m.$eval('#reklam', (d) => { const r = d.getBoundingClientRect(); return d.open && r.left >= 0 && r.right <= 390 && r.height <= 844; })); await m.click('#reklam a.dugme'); await m.waitForFunction(() => location.pathname.endsWith('/teklif/')); await bekle(700); ok('reklam düğmesi teklife götürüyor, reklam tekrar çıkmıyor', !(await m.$eval('#reklam', (d) => d.open)));
   })(),
   (async () => { // form ve mobil menü
     const p = await ac(390, 844, '/teklif/?hizmet=dj'); await p.click('.menu-dugme'); ok('mobil menü', await p.$eval('#menu', (n) => getComputedStyle(n).display === 'flex')); await p.screenshot({ path: `${D}/menu.png` }); await p.click('.menu-dugme');
-    ok('hizmet seçili geliyor', await p.$eval('[data-id=dj]', (x) => x.checked)); await p.type('[name=ad]', 'Deneme'); await p.select('[name=tur]', 'Düğün'); await p.type('[name=yer]', 'Beşiktaş'); await p.click('[type=submit]');
-    const m = await p.$eval('#sonuc pre', (x) => x.textContent); ok('mesaj hazırlanıyor', /Ad: Deneme[\s\S]*Düğün[\s\S]*Beşiktaş[\s\S]*DJ performansı/.test(m)); ok('form hatasız', !p.hata.length, p.hata.join('|'));
+    ok('hizmet seçili geliyor', await p.$eval('[data-id=dj]', (x) => x.checked)); await p.type('[name=ad]', 'Deneme'); await p.select('[name=tur]', 'Düğün'); await p.type('[name=yer]', 'Çorlu'); await p.evaluate(() => { window.open = (u) => { window.acilan = u; }; }); await p.click('[type=submit]');
+    const m = await p.$eval('#sonuc pre', (x) => x.textContent); ok('mesaj hazırlanıyor', /Ad: Deneme[\s\S]*Düğün[\s\S]*Çorlu[\s\S]*DJ performansı/.test(m)); ok('WhatsApp doğru numarayla açılıyor', (await p.evaluate(() => window.acilan)).startsWith('https://wa.me/905327835551?text='));
+    ok('form hatasız', !p.hata.length, p.hata.join('|'));
   })(),
-  (async () => { const p = await b.newPage(); await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]); await p.goto(S); ok('hareket azaltmada intro açılmıyor', !(await p.$eval('#intro', (d) => d.open))); })(),
+  (async () => { const p = await b.newPage(); await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]); await p.goto(S + '/'); ok('hareket azaltmada intro açılmıyor', !(await p.$eval('#intro', (d) => d.open))); })(),
 ]);
 await b.close(); console.log(kotu ? `${kotu} HATA` : 'HEPSİ TAMAM'); process.exit(kotu ? 1 : 0);

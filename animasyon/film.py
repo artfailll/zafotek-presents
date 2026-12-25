@@ -134,18 +134,34 @@ def amblem(olc, yer, don=(0, 0, 0), beyaz=None, tur=None, ust=None, derin=.6):
     return k, levha('govde', LOGO['govde'], IK, derin, .05, b, b, ust=k), levha('yele', LOGO['yele'], IK, derin, 0, t, t, ust=k)
 
 # --- insanlar ---
-def kapsul(bm, a, b, r1, r2):
-    a, b = Vector(a), Vector(b); q = (b - a).to_track_quat('Z', 'Y').to_matrix().to_4x4(); n = max(2, int((b - a).length / (min(r1, r2) * .5)))
-    for i in range(n + 1): bmesh.ops.create_icosphere(bm, subdivisions=2, radius=r1 + (r2 - r1) * i / n, matrix=Matrix.Translation(a.lerp(b, i / n)) @ q)
+import numpy as np
+_t = bmesh.new(); bmesh.ops.create_icosphere(_t, subdivisions=2, radius=1); KV = np.array([v.co[:] for v in _t.verts]); KF = np.array([[v.index for v in f.verts] for f in _t.faces]); _t.free()
+class Yigin:  # küreleri tek seferde ağa çevirir
+    def __init__(self): self.m = []; self.o = []
+    def ag(self):
+        m, o = np.array(self.m), np.array(self.o); v = (KV[None] * o[:, None] + m[:, None]).reshape(-1, 3); f = (KF[None] + (np.arange(len(m)) * len(KV))[:, None, None]).reshape(-1, 3); me = bpy.data.meshes.new('insan'); me.from_pydata(v.tolist(), [], f.tolist()); return me
+def kapsul(bm, a, b, r1, r2, yassi=1.):  # yassi: y yönünde basıklık
+    a, b = Vector(a), Vector(b); n = max(2, int((b - a).length / (min(r1, r2) * .22)))
+    for i in range(n + 1): r = r1 + (r2 - r1) * i / n; bm.m.append(a.lerp(b, i / n)[:]); bm.o.append((r, r * yassi, r))
+def el_ekle(bm, p, yon, y, r, acik):  # avuç, dört parmak, başparmak
+    p = Vector(p); yon = Vector(yon).normalized(); yan = Vector((1, 0, 0)); yan = (yan - yon * yan.dot(yon)).normalized(); av = p + yon * .055
+    for k in (-.02, 0, .02): kapsul(bm, p + yan * k * .7 + yon * .01, av + yan * k + yon * .02, .02, .021, .8)
+    for i, k in enumerate((-.032, -.011, .011, .032)): t = av + yan * k + yon * .03; kapsul(bm, t, t + (yon + yan * k * (7 if acik else 1) + Vector((0, -.12 * r.random(), 0))).normalized() * (.062 if i in (1, 2) else .05), .0115, .0095)
+    kapsul(bm, av - yan * y * .03 - yon * .02, av - yan * y * .066 + yon * .02, .013, .011)
 def insan_ag(kol, tohum):
-    r = random.Random(tohum); bm = bmesh.new(); s = .02 * r.uniform(-1, 1)
-    kapsul(bm, (s, 0, 1.66), (s, .01, 1.72), .1, .105); kapsul(bm, (0, 0, 1.42), (s, 0, 1.6), .06, .055); kapsul(bm, (-.15, 0, 1.4), (.15, 0, 1.4), .085, .085); kapsul(bm, (0, 0, 1.0), (0, 0, 1.36), .15, .17)
+    r = random.Random(tohum); bm = Yigin(); s = .025 * r.uniform(-1, 1); kadin = tohum % 2 == 0; om = .165 if kadin else .19
+    kapsul(bm, (s, 0, 1.655), (s, .01, 1.72), .082, .098, 1.12); kapsul(bm, (0, .01, 1.42), (s, .01, 1.6), .056, .052); kapsul(bm, (-om + .03, .01, 1.415), (om - .03, .01, 1.415), .07, .07, .9)
+    kapsul(bm, (0, 0, 1.16), (0, 0, 1.33), .135 if kadin else .16, .165 if kadin else .185, .62); kapsul(bm, (0, 0, .95), (0, 0, 1.16), .17, .135 if kadin else .16, .68)
+    sac = tohum % 3  # kısa, topuz, uzun
+    kapsul(bm, (s, .03, 1.70), (s, .035, 1.755), .098, .094, 1.1)
+    if sac == 1: kapsul(bm, (s, .09, 1.82), (s, .1, 1.84), .045, .045)
+    if sac == 2: kapsul(bm, (s, .055, 1.72), (s * .5, .1, 1.42), .098, .075, .6)
     for y in (-1, 1):
-        kapsul(bm, (y * .09, 0, .95), (y * .11, 0, .5), .1, .07); kapsul(bm, (y * .11, 0, .5), (y * .12, 0, .06), .065, .05); k = kol[0 if y < 0 else 1]
-        d = (y * (.27 + .06 * r.random()), -.05, 1.42 + .12 * k); e = (y * (.2 + .16 * r.random()), -.08, 1.62 + .38 * k) if k > 0 else (y * .3, .06, .95)
-        if k <= 0: d = (y * .28, .03, 1.16)
-        kapsul(bm, (y * .18, 0, 1.4), d, .062, .05); kapsul(bm, d, e, .048, .042); kapsul(bm, e, Vector(e) + Vector((0, 0, .08 if k > 0 else -.08)), .045, .035)
-    me = bpy.data.meshes.new('insan'); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new('i', me); KOL.objects.link(o); m = o.modifiers.new('r', 'REMESH'); m.mode = 'VOXEL'; m.voxel_size = .022; u = o.modifiers.new('s', 'SMOOTH'); u.iterations = 5
+        kapsul(bm, (y * .09, 0, .93), (y * .1, 0, .5), .1, .072); kapsul(bm, (y * .1, 0, .5), (y * .11, .01, .08), .068, .05); kapsul(bm, (y * .11, .02, .05), (y * .12, -.13, .04), .05, .04); k = kol[0 if y < 0 else 1]
+        if k > 0: d = (y * (om + .09 + .05 * r.random()), -.06, 1.46 + .13 * k); e = (y * (om + .16 * r.random() - .02), -.1, 1.68 + .24 * k)
+        else: d = (y * (om + .07), .02, 1.17); e = (y * (om + .06), -.1, .95)
+        kapsul(bm, (y * om, .01, 1.415), d, .062, .046); kapsul(bm, d, e, .042, .028); el_ekle(bm, e, Vector(e) - Vector(d), y, r, r.random() > .35)
+    me = bm.ag(); o = bpy.data.objects.new('i', me); KOL.objects.link(o); m = o.modifiers.new('r', 'REMESH'); m.mode = 'VOXEL'; m.voxel_size = .0085; u = o.modifiers.new('s', 'SMOOTH'); u.iterations = 5; u.factor = .5
     bpy.context.view_layer.update(); y = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o); y.polygons.foreach_set('use_smooth', [True] * len(y.polygons)); return y
 def bokeh(n, x, y, z, renkler, boy=(.05, .14), guc=9):
     ms = [mal('bokeh', r, isik=guc) for r in renkler]; me = [ag('b', lambda bm: bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1)) for _ in ms]
@@ -194,16 +210,16 @@ def sahne_kur(kalabalik=255):
     ekran = []
     for i in range(15): m = mal('cubuk', BEYAZ, isik=1, isik_renk=TUR if i % 2 else MAVI); nesne('cubuk', kutu_ag(.3, .1, 5.6, .04), m, (-9.1 + i * 1.3, 20.5, 4.6)); ekran.append(m)
     nesne('led', kutu_ag(7.4, .2, 5.4, .03), mal('led', lin('#0a1536'), 0, .4, .5, LAC), (0, 19.8, 4.5)); am = amblem(.72, (0, 19.5, 4.45), beyaz=mal('eb', isik=2.6), tur=mal('et', TUR, isik=3.2))
-    nesne('kabin', kutu_ag(3.6, 1.1, 1.15, .06), kara, (0, 14.4, 1.95)); nesne('kabinisik', kutu_ag(3.3, .05, .1, 0), mal('ki', SEFTALI, isik=10), (0, 13.83, 2.4)); d = nesne('dj', insan_ag((1, .55), 1), mal('djm', lin('#1a2342'), .2, .5), (0, 15.3, 1.4), (0, 0, 0), 1.15)
+    nesne('kabin', kutu_ag(3.6, 1.1, 1.15, .06), kara, (0, 14.4, 1.95)); nesne('kabinisik', kutu_ag(3.3, .05, .1, 0), mal('ki', SEFTALI, isik=10), (0, 13.83, 2.4)); d = nesne('dj', insan_ag((1, .55), 3), mal('djm', lin('#0a1024'), 0, .7), (0, 15.3, 1.4), (0, 0, 0), 1.15)
     kafalar = []
     for i in range(11):
         r = TUR if i % 2 else (.55, .7, 1, 1); k = nesne('kafa', kutu_ag(.36, .36, .5, .08), kara, (-9.5 + i * 1.9, 13.2, 7.85)); h = huzme((0, 0, -.2), (0, 0, 0), 1.35, 15, r, 1.5, k); nesne('mercek', silindir(.14, .04), mal('mr', r, isik=30), (0, 0, -.29), ust=k); kafalar.append((k, h))
     yer = [];
     for i in range(6): k = nesne('alt', None, yer=(-8.5 + i * 3.4, 18.8, 1.5), don=(math.pi, 0, 0)); h = huzme((0, 0, 0), (0, 0, 0), 1.1, 14, MAVI if i % 2 else TUR, .8, k); yer.append(k)
-    im = mal('insan', lin('#101a38'), 0, .55); ags = [insan_ag(k, i + 3) for i, k in enumerate(((1, 1), (1, 0), (0, 1), (.7, .9), (0, 0), (1, .6)))]; insanlar = []
+    im = mal('insan', lin('#0a1024'), 0, .8); ags = [insan_ag(k, i + 3) for i, k in enumerate(((1, 1), (1, 0), (0, .9), (.6, .9), (0, 0), (.9, .5), (0, 1), (.8, 0), (0, 0)))]; insanlar = []
     for i in range(kalabalik):
         satir = i // 15; x = (i % 15 - 7) * .84 + rnd.uniform(-.26, .26) + (satir % 2) * .4; y = 11.6 - satir * .95 + rnd.uniform(-.25, .25)
-        o = nesne('k', ags[rnd.randrange(6)], im, (x, y, 0), (0, 0, math.pi + rnd.uniform(-.25, .25)), rnd.uniform(.93, 1.07)); insanlar.append((o, rnd.random(), rnd.uniform(.06, .22)))
+        o = nesne('k', ags[rnd.randrange(9)], im, (x, y, 0), (0, 0, math.pi + rnd.uniform(-.25, .25)), rnd.uniform(.93, 1.07)); insanlar.append((o, rnd.random(), rnd.uniform(.06, .22)))
     lamba('AREA', (-7, 12, 8), 3200, TUR, 3, (0, 4, 1)); lamba('AREA', (7, 12, 8), 3200, MAVI, 3, (0, 4, 1)); lamba('SPOT', (0, 9, 8), 900, SEFTALI, .5, (0, 15.3, 2.5), .5); lamba('AREA', (0, 12.5, 7), 1100, BEYAZ, 4, (0, 6, 1))
     def poz(s, t):
         for i, (k, h) in enumerate(kafalar): k.rotation_euler = (-.55 + .3 * math.sin(t * 2.2 + i * .5), .5 * math.sin(t * 2.6 + i * .9) , 0)
