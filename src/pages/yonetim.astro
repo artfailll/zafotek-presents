@@ -20,7 +20,7 @@ const anahtarSayfasi = 'https://github.com/settings/personal-access-tokens/new?n
   </form>
   <div id="panel" hidden>
     <header><Logo /><p id="durum" role="status"></p><button id="yayinla" type="button" disabled>Kaydet ve yayınla</button></header>
-    <nav aria-label="Panel bölümleri"><div id="sekmeler"></div><a href={yol()} target="_blank">Siteyi aç</a><button id="cikis" type="button">Çıkış yap</button></nav>
+    <nav aria-label="Panel bölümleri"><button id="menu" type="button" aria-expanded="false"></button><div id="sekmeler"></div><a href={yol()} target="_blank">Siteyi aç</a><button id="cikis" type="button">Çıkış yap</button></nav>
     <main id="icerik"></main>
   </div>
   <dialog id="deneme" aria-label="Reklam önizlemesi"><button id="deneme-kapat" type="button">Kapat</button><div id="deneme-ic"></div></dialog>

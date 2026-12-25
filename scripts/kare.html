@@ -18,7 +18,7 @@ async function kart(i, n) {
 }
 window.kare = async (f) => {
   x.textAlign = 'left'; const n = f - 330;
-  if (n >= 300) { x.drawImage(await al(`reklam/logo/${no(n - 300)}.jpg`), 0, 0, W, H); const p = cik((n - 330) / 15); x.globalAlpha = p; x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = `650 ${4.4 * u}px ${F}`; x.fillText('DJ, canlı müzik ve organizasyon', W / 2, H * 0.8); x.fillStyle = '#ff6d15'; x.font = `800 ${8.6 * u}px ${F}`; x.fillText(iletisim.telefon, W / 2, H * 0.8 + 10.5 * u); x.globalAlpha = 1; }
+  if (n >= 300) { x.drawImage(await al(`reklam/logo/${no(n - 300)}.jpg`), 0, 0, W, H); const p = cik((n - 330) / 15); x.globalAlpha = p; x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = `650 ${4.4 * u}px ${F}`; x.fillText('DJ, canlı müzik ve organizasyon', W / 2, H * 0.835); x.fillStyle = '#ff6d15'; x.font = `800 ${8.6 * u}px ${F}`; x.fillText(iletisim.telefon, W / 2, H * 0.835 + 10.5 * u); x.globalAlpha = 1; }
   else {
     const i = Math.floor(n / 60), m = n % 60, p = cik((m + 1) / 9);
     if (p < 1 && m < 6) { if (i) await kart(i - 1, 60 + m); else x.drawImage(await al('dikey/logo/0329.jpg'), 0, 0, W, H); const e = H * EGIM, s = -e + (1 - p) * (W + e), kes = (d) => { x.beginPath(); x.moveTo(s - d + e, 0); x.lineTo(W + e, 0); x.lineTo(W + e, H); x.lineTo(s - d, H); x.closePath(); }; x.fillStyle = '#ff6d15'; kes(3 * u); x.fill(); x.save(); kes(0); x.clip(); await kart(i, m); x.restore(); }

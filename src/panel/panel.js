@@ -104,11 +104,13 @@ function blog() {
     yazilar.unshift({ id, baslik: b.trim(), ozet: '', konu: '', medya: '', tarih: `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`, sira: 0, govde: '' }); acikYazi = id; ciz(); } }, 'Yeni yazı')];
 }
 function reklamDene() { const r = veri.reklam, d = $('#deneme'); $('#deneme-ic').replaceChildren(...[r.medya && onizle(r.medya), el('div', { className: 'reklam-yazi' }, r.baslik && el('h2', {}, r.baslik), r.metin && el('p', {}, r.metin), r.dugmeYazi && r.dugmeLink && el('span', { className: 'dugme' }, r.dugmeYazi))].filter(Boolean)); d.showModal(); }
+const menu = (a) => { $('#panel > nav').classList.toggle('acik', a); $('#menu').setAttribute('aria-expanded', String(a)); };
 function ciz() {
+  menu(false); $('#menu').textContent = [...SEMA, { id: 'blog', ad: 'Blog' }].find((s) => s.id === bolum).ad;
   $('#sekmeler').replaceChildren(...[...SEMA, { id: 'blog', ad: 'Blog' }].map((s) => el('button', { type: 'button', 'aria-current': s.id === bolum ? 'true' : null, onclick: () => { bolum = s.id; acikYazi = null; ciz(); scrollTo(0, 0); } }, s.ad)));
   const s = SEMA.find((x) => x.id === bolum); $('#icerik').replaceChildren(...(s ? [el('h1', {}, s.ad), s.aciklama && el('p', {}, s.aciklama), ...s.alanlar.map((a) => alan(veri[s.id], a)), s.id === 'reklam' && el('button', { type: 'button', className: 'ikinci', onclick: reklamDene }, 'Nasıl göründüğüne bak')] : blog()).flat().filter(Boolean)); degisti();
 }
 $('#giris').addEventListener('submit', (e) => { e.preventDefault(); const f = new FormData(e.target); gir(String(f.get('anahtar')).trim(), !!f.get('hatirla')); });
-$('#yayinla').addEventListener('click', yayinla); $('#deneme-kapat').addEventListener('click', () => $('#deneme').close()); $('#deneme').addEventListener('close', () => $('#deneme-ic').replaceChildren());
+$('#menu').addEventListener('click', () => menu($('#menu').getAttribute('aria-expanded') !== 'true')); $('#yayinla').addEventListener('click', yayinla); $('#deneme-kapat').addEventListener('click', () => $('#deneme').close()); $('#deneme').addEventListener('close', () => $('#deneme-ic').replaceChildren());
 $('#cikis').addEventListener('click', () => { if (dosyalar().length && !confirm('Kaydedilmemiş değişiklikler silinecek. Çıkılsın mı?')) return; cikisYap(); veri = null; location.reload(); });
 if (saklanan()) gir(saklanan());
