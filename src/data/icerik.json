@@ -1,6 +1,6 @@
 {
   "iletisim": { "whatsapp": "905327835551", "telefon": "0532 783 55 51", "eposta": "zafotek@gmail.com", "instagram": "", "bolge": "Tekirdağ ve çevresi" },
-  "intro": { "acik": true, "siklik": "oturum", "yatay": "media/zafotek-intro-yatay.mp4", "yatay4k": "media/zafotek-intro-4k-web.mp4", "dikey": "media/zafotek-intro-dikey.mp4" },
+  "intro": { "acik": true, "siklik": "her", "yatay": "media/zafotek-intro-yatay.mp4", "yatay4k": "media/zafotek-intro-4k-web.mp4", "dikey": "media/zafotek-intro-dikey.mp4" },
   "reklam": { "acik": false, "baslik": "Tarihinizi şimdi ayırtın", "metin": "Etkinliğiniz için bize yazın, programı birlikte kuralım.", "medya": "media/3b-sahne.webp", "dugmeYazi": "Teklif al", "dugmeLink": "teklif/", "baslangic": "", "bitis": "", "siklik": "her" },
   "kahraman": { "baslik": "Gece bizim sahnemiz", "metin": "DJ, canlı müzik, ses, ışık ve organizasyon. Hepsi tek ekipten, sinema gibi bir açılışla.", "medya": "media/3b-sahne.webp" },
   "hizmetler": {
