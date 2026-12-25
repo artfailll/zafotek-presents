@@ -14,7 +14,8 @@
   },
   "dependencies": {
     "@fontsource-variable/montserrat": "^6.0.0",
-    "astro": "^7.5.3"
+    "astro": "^7.5.3",
+    "mediabunny": "^1.66.8"
   },
   "devDependencies": {
     "@fontsource/montserrat": "^6.0.0",

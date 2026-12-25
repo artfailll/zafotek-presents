@@ -25,10 +25,14 @@ export class Depo {
   bas() { return this.i('GET', `${this.k}/git/ref/heads/${this.dal}`).then((r) => r.object.sha); }
   async oku() {
     const bas = await this.bas(), agac = await this.i('GET', `${this.k}/git/trees/${bas}?recursive=1`), sha = Object.fromEntries(agac.tree.filter((x) => x.type === 'blob').map((x) => [x.path, x.sha]));
+    if (!sha[ICERIK]) throw new Error('Bu kayıt yönetim panelinden önceye ait, geri dönülemez.');
     const al = async (p) => cozUtf8((await this.i('GET', `${this.k}/git/blobs/${sha[p]}`)).content), yazilar = Object.keys(sha).filter((p) => p.startsWith(BLOG + '/') && p.endsWith('.md'));
     const [icerik, ...y] = await Promise.all([al(ICERIK), ...yazilar.map(al)]); this.sha = sha;
     return { icerik: JSON.parse(icerik), yazilar: y.map((m, n) => ({ id: yazilar[n].slice(BLOG.length + 1, -3), ...yaziCoz(m) })) };
   }
+  // paneldeki son kayıtlar ve eski bir kaydın içeriği (geri dönmek için)
+  async gecmis() { return (await this.i('GET', `${this.k}/commits?sha=${this.dal}&path=src&per_page=20`)).map((c) => ({ sha: c.sha, tarih: c.commit.committer.date, mesaj: c.commit.message.split('\n')[0] })); }
+  async eski(sha) { const d = new Depo(this.i, this.dal); d.bas = async () => sha; const o = await d.oku(); return { ...o, dosyalar: d.sha }; }
   // dosyalar: [{ yol, metin } | { yol, b64 } | { yol, sil: true }] → tek kayıt (commit), dolayısıyla tek yayın
   async kaydet(dosyalar, mesaj, ilerle = () => {}) {
     const bas = await this.bas(), ust = await this.i('GET', `${this.k}/git/commits/${bas}`), agac = await this.i('GET', `${this.k}/git/trees/${ust.tree.sha}?recursive=1`), simdi = Object.fromEntries(agac.tree.map((x) => [x.path, x.sha]));

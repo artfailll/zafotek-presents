@@ -5,7 +5,7 @@ import Intro from '../components/Intro.astro';
 import Medya from '../components/Medya.astro';
 import BlogKart from '../components/BlogKart.astro';
 import { sirala } from '../lib/blog';
-import { hizmetler, icerik, yol, type Bolum, type Galeri } from '../data/site';
+import { hizmetler, icerik, takvim, yorumlar, yol, type Bolum, type Galeri } from '../data/site';
 const yazilar = sirala(await getCollection('blog')).slice(0, 3);
 const { kahraman, filmler, adimlar, cagri, galeri } = icerik, bolumler = icerik.bolumler.liste as Bolum[], kareler = galeri.liste as Galeri[];
 ---
@@ -26,6 +26,13 @@ const { kahraman, filmler, adimlar, cagri, galeri } = icerik, bolumler = icerik.
     </ul>
   </section>
 
+  {takvim.liste.length > 0 && (
+    <section class="bant takvim" id="takvim"><h2>{takvim.baslik}</h2>
+      <ol>{takvim.liste.map((e) => { const t = new Date(e.tarih + 'T12:00:00Z'), b = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('tr', { ...o, timeZone: 'UTC' }).format(t); return (
+        <li data-tarih={e.tarih}><time datetime={e.tarih}><b>{b({ day: 'numeric' })}</b>{b({ month: 'long' })}</time>{e.medya && <Medya src={e.medya} alt="" />}<div><h3>{e.ad}</h3><p>{[b({ weekday: 'long' }), e.saat, e.yer].filter(Boolean).join(', ')}</p></div>{e.link && <a class="dugme" href={yol(e.link)}>Bilgi al</a>}</li>); })}</ol>
+    </section>
+  )}
+
   {kareler.length > 0 && (
     <section class="bant beyaz" id="galeri"><h2>{galeri.baslik}</h2>
       <div class="galeri">{kareler.map((g) => <figure><Medya src={g.medya} alt={g.aciklama} oynat={true} />{g.aciklama && <figcaption>{g.aciklama}</figcaption>}</figure>)}</div>
@@ -36,6 +43,12 @@ const { kahraman, filmler, adimlar, cagri, galeri } = icerik, bolumler = icerik.
     <section class="bant turuncu" id="filmler">
       <h2>{filmler.baslik}</h2><p class="giris">{filmler.metin}</p>
       <div class="filmler">{filmler.liste.map((f) => <figure><Medya src={f.medya} kapak={f.kapak} alt={f.aciklama} oynat={true} /><figcaption>{f.aciklama}{f.indir && <a href={yol(f.indir)} download>4K indir</a>}</figcaption></figure>)}</div>
+    </section>
+  )}
+
+  {yorumlar.liste.length > 0 && (
+    <section class="bant yorumlar" id="yorumlar"><h2>{yorumlar.baslik}</h2>
+      <div>{yorumlar.liste.map((y) => <figure>{y.medya && <Medya src={y.medya} alt="" oynat={true} />}<blockquote>{y.metin}</blockquote>{(y.isim || y.etkinlik) && <figcaption><strong>{y.isim}</strong>{y.etkinlik && <span>{y.etkinlik}</span>}</figcaption>}</figure>)}</div>
     </section>
   )}
 
@@ -52,3 +65,10 @@ const { kahraman, filmler, adimlar, cagri, galeri } = icerik, bolumler = icerik.
 
   <section class="cagri"><Medya src={cagri.medya} /><div><h2>{cagri.baslik}</h2><p>{cagri.metin}</p><a class="dugme" href={yol('teklif/')}>Teklif al</a></div></section>
 </Taban>
+<script>
+  // tarihi geçen etkinlikler, site yeniden yayınlanmasa da kalkar
+  document.addEventListener('astro:page-load', () => {
+    const s = document.getElementById('takvim'); if (!s) return; const n = new Date(), b = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+    s.querySelectorAll<HTMLElement>('[data-tarih]').forEach((x) => { if (x.dataset.tarih! < b) x.remove(); }); if (!s.querySelector('[data-tarih]')) s.remove();
+  });
+</script>

@@ -42,9 +42,13 @@ const kurum = { '@context': 'https://schema.org', '@type': 'Organization', name:
       {iletisim.whatsapp && <a href={`https://wa.me/${iletisim.whatsapp}`}>WhatsApp</a>}
       {iletisim.eposta && <a href={`mailto:${iletisim.eposta}`}>{iletisim.eposta}</a>}
       {iletisim.instagram && <a href={`https://www.instagram.com/${iletisim.instagram}/`}>Instagram</a>}
+      {iletisim.tiktok && <a href={`https://www.tiktok.com/@${iletisim.tiktok}`}>TikTok</a>}
+      {iletisim.youtube && <a href={iletisim.youtube}>YouTube</a>}
+      {iletisim.facebook && <a href={iletisim.facebook}>Facebook</a>}
     </nav>
     <small>© {new Date().getFullYear()} Zafotek Presents <a href={yol('yonetim/')} data-astro-reload>Yönetim</a></small>
   </footer>
+  {iletisim.whatsapp && iletisim.wpDugme !== false && <a class="wp" href={`https://wa.me/${iletisim.whatsapp}?text=${encodeURIComponent('Merhaba, etkinliğim için bilgi almak istiyorum.')}`} target="_blank" rel="noopener">WhatsApp’tan yaz</a>}
   <Reklam />
   <script>
     import { sesAcik, sesAyarla, gecisSesi } from '../lib/ses';

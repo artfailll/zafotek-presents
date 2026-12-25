@@ -13,5 +13,5 @@ export async function ac(film) { // film: kare klasörü, /film/ altında sunulu
   return { adres: `http://127.0.0.1:${s.address().port}`, b, kapat: async () => { await b.close(); s.close(); } };
 }
 export async function sayfaAc({ adres, b }, w, h) {
-  const p = await b.newPage(); p.on('pageerror', (e) => console.error('SAYFA HATASI', e.message)); await p.goto(`${adres}/scripts/kare.html?w=${w}&h=${h}`); await p.waitForFunction('window.hazir', { timeout: 20000 }); return p;
+  const p = await b.newPage(); p.on('pageerror', (e) => console.error('SAYFA HATASI', e.message)); await p.goto(`${adres}/scripts/kare.html?w=${w}&h=${h}`); await p.waitForFunction('window.hazir', { timeout: 20000, polling: 100 }); return p;
 }

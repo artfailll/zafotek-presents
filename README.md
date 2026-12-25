@@ -8,6 +8,13 @@ Site adresinin sonuna `/yonetim/` ekleyin. Bütün yazılar, fotoğraflar, video
 
 Giriş için GitHub'da bir kez anahtar oluşturulur (panelde "Anahtarım yok" altında adım adım yazar): yalnızca bu depo seçilir, **Contents: Read and write** izni verilir. Anahtar şifre gibidir. Kaybolursa GitHub'dan silip yenisini oluşturun.
 
+Panelde ayrıca şunlar var:
+
+- **Otomatik edit:** fotoğraf ve videolardan müziğe göre kesilmiş, yazılı, logolu dikey, yatay ya da kare MP4 yapar. Chrome ya da Edge ister, iş tarayıcıda biter.
+- **Yazıları otomatik düzelt:** boşluk, noktalama, büyük harf ve sık yapılan yazım hatalarını düzeltir.
+- **Etkinlik takvimi, müşteri yorumları, sabit WhatsApp düğmesi, sosyal hesaplar.**
+- **Geçmiş:** siteyi eski bir kayda döndürür.
+
 Yüklenen fotoğraflar kendiliğinden küçültülür. Video sınırı 45 MB'tır, daha uzun videolar için YouTube bağlantısı kullanın.
 
 ## Geliştirme
@@ -22,6 +29,7 @@ npm run dev
 | Bütün site içeriği | `src/data/icerik.json` |
 | Blog | `src/content/blog/*.md` |
 | Panel alanları ve kayıt | `src/panel/sema.js`, `src/panel/depo.js` |
+| Otomatik edit, hazır yazılar | `src/panel/edit.js`, `src/panel/hazir.js` |
 | 3B film (Blender) | `animasyon/film.py` |
 | Film zamanlaması, reklam yazıları | `src/lib/zaman.js` |
 | Müzik | `scripts/muzik.mjs` |
@@ -46,4 +54,6 @@ npm run build && npm run preview -- --port 4329
 node scripts/test.mjs <görüntü klasörü>
 node scripts/panel-ekran-test.mjs <görüntü klasörü>
 node scripts/panel-test.mjs
+node scripts/yazi-test.mjs
+node scripts/edit-test.mjs <görüntü klasörü> dikey 15 <fotoğraf ve videolar>
 ```
