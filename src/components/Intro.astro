@@ -1,0 +1,70 @@
+---
+import { yol } from '../data/site';
+---
+<dialog id="intro" data-ses={yol('media/intro.mp3')} aria-label="Zafotek Presents introsu">
+  <canvas aria-hidden="true"></canvas>
+  <div class="kapi">
+    <button class="dugme" id="intro-oynat" type="button">Introyu sesli başlat</button>
+    <button class="dugme ince" id="intro-atla" type="button">Siteye geç</button>
+    <p>11 saniye. Müzik ve hızlı ışık geçişleri içerir.</p>
+  </div>
+  <button class="gec" id="intro-gec" type="button" hidden>Geç</button>
+</dialog>
+<script is:inline>
+  // İlk ziyarette, sayfa çizilmeden açılır. Hareket azaltma tercihi olanlara kendiliğinden gösterilmez.
+  (() => { try { if (!sessionStorage.getItem('intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('intro').showModal(); } catch {} })();
+</script>
+<script>
+  import { introKur } from '../lib/intro.js';
+  import { INTRO_SURE } from '../lib/zaman.js';
+  import { sesAyarla } from '../lib/ses';
+
+  function kur() {
+    const d = document.getElementById('intro') as HTMLDialogElement | null;
+    if (!d || d.dataset.kurulu) return;
+    d.dataset.kurulu = '1';
+    const c = d.querySelector('canvas')!, ctx = c.getContext('2d')!, kapi = d.querySelector<HTMLElement>('.kapi')!, gec = d.querySelector<HTMLButtonElement>('#intro-gec')!;
+    const muzik = new Audio(d.dataset.ses); muzik.preload = 'auto';
+    let ciz: ReturnType<typeof introKur> | null = null, kare = 0, oynuyor = false, boyut = '';
+    const hazirla = async () => {
+      await document.fonts.load('650 40px "Montserrat Variable"', 'PRESENTS').catch(() => {});
+      const o = Math.min(devicePixelRatio || 1, 1920 / Math.max(innerWidth, innerHeight), 2), W = Math.round(innerWidth * o), H = Math.round(innerHeight * o);
+      if (boyut === `${W}x${H}`) return;
+      boyut = `${W}x${H}`; c.width = W; c.height = H;
+      ciz = introKur({ W, H, tuval: (w: number, h: number) => Object.assign(document.createElement('canvas'), { width: w, height: h }) });
+    };
+    const bekle = async () => { await hazirla(); if (!oynuyor) ciz!(ctx, 10.4, { kapi: true }); };
+    const kapat = () => {
+      if (!d.open || d.classList.contains('cik')) return;
+      try { sessionStorage.setItem('intro', '1'); } catch {}
+      cancelAnimationFrame(kare); oynuyor = false; d.classList.add('cik');
+      const v0 = muzik.volume, t0 = performance.now();
+      const kis = () => { const p = Math.min(1, (performance.now() - t0) / 500); muzik.volume = v0 * (1 - p); if (p < 1) requestAnimationFrame(kis); else muzik.pause(); }; kis();
+      setTimeout(() => { d.classList.remove('cik'); d.close(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 620);
+    };
+    const oynat = async () => {
+      kapi.hidden = true; gec.hidden = false; gec.focus(); oynuyor = true; sesAyarla(true);
+      await hazirla(); muzik.currentTime = 0; muzik.volume = 1;
+      let sesli = true; await muzik.play().catch(() => { sesli = false; });
+      if (!oynuyor) { muzik.pause(); return; }
+      let t0 = performance.now() - muzik.currentTime * 1000;
+      const don = () => {
+        let t = (performance.now() - t0) / 1000;
+        if (sesli && !muzik.ended && Math.abs(muzik.currentTime - t) > 0.07) { t0 = performance.now() - muzik.currentTime * 1000; t = muzik.currentTime; }
+        if (t >= INTRO_SURE - 0.05) return kapat();
+        ciz!(ctx, Math.max(0, t)); kare = requestAnimationFrame(don);
+      };
+      cancelAnimationFrame(kare); kare = requestAnimationFrame(don);
+    };
+    const ac = () => { kapi.hidden = false; gec.hidden = true; if (!d.open) d.showModal(); };
+    d.addEventListener('cancel', (e) => { e.preventDefault(); kapat(); });
+    d.querySelector('#intro-oynat')!.addEventListener('click', oynat);
+    d.querySelector('#intro-atla')!.addEventListener('click', kapat);
+    gec.addEventListener('click', kapat);
+    document.querySelectorAll('[data-intro]').forEach((b) => b.addEventListener('click', () => { ac(); oynat(); }));
+    addEventListener('resize', () => { if (d.open) bekle(); });
+    document.addEventListener('astro:before-swap', () => { cancelAnimationFrame(kare); oynuyor = false; muzik.pause(); }, { once: true });
+    if (d.open) bekle();
+  }
+  document.addEventListener('astro:page-load', kur);
+</script>

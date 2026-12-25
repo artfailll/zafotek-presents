@@ -1,0 +1,60 @@
+---
+import '@fontsource-variable/montserrat';
+import '../styles/site.css';
+import { ClientRouter } from 'astro:transitions';
+import Logo from '../components/Logo.astro';
+import { iletisim, yol } from '../data/site';
+const { baslik, aciklama, gorsel = 'og.jpg' } = Astro.props;
+const mutlak = (p: string) => (Astro.site ? new URL(yol(p), Astro.site).href : yol(p));
+const menu = [['Hizmetler', '#hizmetler'], ['Filmler', '#filmler'], ['Blog', 'blog/'], ['Teklif al', 'teklif/']];
+const kurum = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Zafotek Presents', description: 'İstanbul’da DJ, canlı müzik ve organizasyon', areaServed: 'İstanbul', logo: mutlak('apple-touch-icon.png') };
+---
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{baslik}</title><meta name="description" content={aciklama} />
+  <meta name="theme-color" content="#0e1b3d" /><link rel="icon" href={yol('favicon.svg')} type="image/svg+xml" /><link rel="apple-touch-icon" href={yol('apple-touch-icon.png')} />
+  {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />}
+  <meta property="og:title" content={baslik} /><meta property="og:description" content={aciklama} /><meta property="og:image" content={mutlak(gorsel)} /><meta property="og:locale" content="tr_TR" /><meta property="og:type" content="website" /><meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify(kurum)} />
+  <ClientRouter />
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+  <header class="ust">
+    <a class="marka" href={yol()} aria-label="Zafotek Presents ana sayfa"><Logo /></a>
+    <button class="menu-dugme" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+    <nav id="menu" aria-label="Ana menü">
+      {menu.map(([ad, h]) => <a href={yol(h)} class:list={[{ vurgu: h === 'teklif/' }]} aria-current={h.endsWith('/') && Astro.url.pathname.startsWith(yol(h)) ? 'page' : undefined}>{ad}</a>)}
+      <button class="ses" type="button" data-ses-dugme aria-pressed="false">Ses kapalı</button>
+    </nav>
+  </header>
+  <main id="icerik"><slot /></main>
+  <footer class="alt">
+    <Logo />
+    <p>İstanbul’da DJ, canlı müzik ve organizasyon.</p>
+    <nav aria-label="Alt menü">
+      {menu.map(([ad, h]) => <a href={yol(h)}>{ad}</a>)}
+      {iletisim.telefon && <a href={`tel:${iletisim.telefon.replace(/\s/g, '')}`}>{iletisim.telefon}</a>}
+      {iletisim.eposta && <a href={`mailto:${iletisim.eposta}`}>{iletisim.eposta}</a>}
+      {iletisim.instagram && <a href={`https://www.instagram.com/${iletisim.instagram}/`}>Instagram</a>}
+    </nav>
+    <small>© {new Date().getFullYear()} Zafotek Presents</small>
+  </footer>
+  <script>
+    import { sesAcik, sesAyarla, gecisSesi } from '../lib/ses';
+    document.addEventListener('astro:page-load', () => {
+      sesAyarla(sesAcik());
+      document.querySelectorAll<HTMLButtonElement>('[data-ses-dugme]').forEach((b) => (b.onclick = () => { sesAyarla(!sesAcik()); gecisSesi(); }));
+      const m = document.querySelector<HTMLButtonElement>('.menu-dugme')!, n = document.getElementById('menu')!;
+      const ayar = (a: boolean) => { m.setAttribute('aria-expanded', String(a)); n.classList.toggle('acik', a); m.textContent = a ? 'Kapat' : 'Menü'; };
+      m.onclick = () => ayar(m.getAttribute('aria-expanded') !== 'true');
+      n.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => ayar(false)));
+      // aynı anda tek film çalsın
+      const v = [...document.querySelectorAll('video')]; v.forEach((x) => (x.onplay = () => v.forEach((y) => y !== x && y.pause())));
+    });
+    document.addEventListener('astro:before-preparation', (e) => { const o = e as unknown as { from: URL; to: URL }; if (o.from.pathname !== o.to.pathname) gecisSesi(); });
+  </script>
+</body>
+</html>

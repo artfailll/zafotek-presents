@@ -1,0 +1,14 @@
+---
+import { getCollection, render } from 'astro:content';
+import Taban from '../../layouts/Taban.astro';
+import { yol } from '../../data/site';
+export async function getStaticPaths() { return (await getCollection('blog')).map((yazi) => ({ params: { id: yazi.id }, props: { yazi } })); }
+const { yazi } = Astro.props;
+const { Content } = await render(yazi);
+---
+<Taban baslik={`${yazi.data.baslik} | Zafotek Presents`} aciklama={yazi.data.ozet} gorsel={`media/sahne-${yazi.data.gorsel}.webp`}>
+  <article class="yazi">
+    <header><img src={yol(`media/sahne-${yazi.data.gorsel}.webp`)} alt="" width="1600" height="900" /><div><h1>{yazi.data.baslik}</h1><p><time datetime={yazi.data.tarih.toISOString().slice(0, 10)}>{yazi.data.tarih.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></p></div></header>
+    <div class="metin"><Content /><p class="son"><a class="dugme koyu" href={yol('teklif/')}>Etkinliğiniz için teklif alın</a> <a href={yol('blog/')}>Diğer yazılar</a></p></div>
+  </article>
+</Taban>

@@ -1,0 +1,43 @@
+---
+import Taban from '../layouts/Taban.astro';
+import { hizmetler, iletisim } from '../data/site';
+const turler = ['Düğün', 'Nişan ya da kına', 'Kurumsal etkinlik', 'Açılış ya da lansman', 'Doğum günü', 'Mekân gecesi', 'Diğer'];
+---
+<Taban baslik="Teklif al | Zafotek Presents" aciklama="İstanbul’daki etkinliğiniz için DJ, canlı müzik, ses, ışık ve sahne teklifi alın.">
+  <section class="bant ilk teklif">
+    <div><h1>Gecenizi anlatın</h1><p class="giris">Birkaç bilgi yeter. Mesajınız hazırlanır, göndermeden önce okuyabilirsiniz.</p></div>
+    <form id="teklif" data-whatsapp={iletisim.whatsapp} data-eposta={iletisim.eposta}>
+      <label>Adınız<input name="ad" autocomplete="name" required /></label>
+      <label>Etkinlik türü<select name="tur" required><option value="">Seçin</option>{turler.map((t) => <option>{t}</option>)}</select></label>
+      <label>Tarih<input name="tarih" type="date" /></label>
+      <label>Kişi sayısı<input name="kisi" type="number" inputmode="numeric" min="1" max="100000" /></label>
+      <label class="tam">İlçe ya da mekân<input name="yer" placeholder="Örneğin Beşiktaş" /></label>
+      <fieldset class="tam"><legend>Neye ihtiyacınız var?</legend>{hizmetler.map((h) => <label class="sec"><input type="checkbox" name="hizmet" value={h.ad} data-id={h.id} /><span>{h.ad}</span></label>)}</fieldset>
+      <label class="tam">Eklemek istedikleriniz<textarea name="not" rows="4"></textarea></label>
+      <button class="dugme tam" type="submit">{iletisim.whatsapp ? 'WhatsApp’ta aç' : iletisim.eposta ? 'E-postada aç' : 'Mesajı hazırla'}</button>
+      <div class="tam sonuc" id="sonuc" hidden><h2 tabindex="-1">Mesajınız hazır</h2><pre></pre><button class="dugme ince" type="button">Mesajı kopyala</button><p role="status"></p></div>
+    </form>
+  </section>
+</Taban>
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const f = document.getElementById('teklif') as HTMLFormElement | null; if (!f) return;
+    const istenen = new URLSearchParams(location.search).get('hizmet');
+    f.querySelectorAll<HTMLInputElement>('[data-id]').forEach((x) => { if (x.dataset.id === istenen) x.checked = true; });
+    const n = new Date(), iki = (x: number) => String(x).padStart(2, '0');
+    (f.elements.namedItem('tarih') as HTMLInputElement).min = `${n.getFullYear()}-${iki(n.getMonth() + 1)}-${iki(n.getDate())}`;
+    const s = f.querySelector<HTMLElement>('#sonuc')!, pre = s.querySelector('pre')!, durum = s.querySelector('[role=status]')!;
+    f.addEventListener('submit', (e) => {
+      e.preventDefault(); const v = new FormData(f), al = (k: string) => String(v.get(k) ?? '').trim();
+      const tarih = al('tarih') && al('tarih').split('-').reverse().join('.');
+      const m = ['Merhaba Zafotek, teklif almak istiyorum.', '', ...([['Ad', al('ad')], ['Etkinlik', al('tur')], ['Tarih', tarih], ['Kişi sayısı', al('kisi')], ['Yer', al('yer')], ['İhtiyaç', v.getAll('hizmet').join(', ')], ['Not', al('not')]].filter(([, x]) => x).map(([a, b]) => `${a}: ${b}`))].join('\n');
+      pre.textContent = m; durum.textContent = ''; s.hidden = false; s.querySelector('h2')!.focus();
+      if (f.dataset.whatsapp) window.open(`https://wa.me/${f.dataset.whatsapp}?text=${encodeURIComponent(m)}`, '_blank', 'noopener');
+      else if (f.dataset.eposta) location.href = `mailto:${f.dataset.eposta}?subject=${encodeURIComponent('Teklif talebi')}&body=${encodeURIComponent(m)}`;
+    });
+    s.querySelector('button')!.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.textContent!); durum.textContent = 'Kopyalandı.'; }
+      catch { getSelection()!.selectAllChildren(pre); durum.textContent = 'Metin seçildi, Ctrl+C ile kopyalayın.'; }
+    });
+  });
+</script>

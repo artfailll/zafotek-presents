@@ -1,0 +1,21 @@
+{
+  "name": "zafotek-presents",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "muzik": "node scripts/muzik.mjs",
+    "video": "node scripts/video.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/montserrat": "^6.0.0",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0",
+    "sharp": "^0.35.6"
+  }
+}
