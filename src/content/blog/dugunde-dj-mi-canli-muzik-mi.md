@@ -3,7 +3,7 @@ baslik: Düğünde DJ mi, canlı müzik mi?
 ozet: İkisi de doğru cevap olabilir. Kararı mekân, davetli profili ve gecenin akışı verir.
 tarih: 2026-12-25
 sira: 1
-gorsel: dugun
+medya: media/3b-yuzuk.webp
 konu: Düğün
 ---
 Kısa cevap: Gecenin sohbetli kısmı için canlı müzik, dans kısmı için DJ. Bütçe tek seçeneğe izin veriyorsa kararı davetlileriniz versin.

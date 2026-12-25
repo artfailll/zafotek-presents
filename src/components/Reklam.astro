@@ -1,0 +1,32 @@
+---
+import Medya from './Medya.astro';
+import { icerik, yol } from '../data/site';
+const r = icerik.reklam, dolu = r.acik && (r.medya || r.baslik || r.metin);
+// içerik değişince "günde bir" sayacı sıfırlansın diye kısa bir iz
+const iz = [...JSON.stringify(r)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36);
+---
+{dolu && (
+  <dialog id="reklam" data-iz={iz} data-siklik={r.siklik} data-baslangic={r.baslangic} data-bitis={r.bitis} aria-label={r.baslik || 'Reklam'}>
+    <button class="kapat" type="button" aria-label="Reklamı kapat">Kapat</button>
+    {r.medya && <div class="reklam-medya"><Medya src={r.medya} alt={r.baslik} oynat={true} hemen={true} /></div>}
+    {(r.baslik || r.metin || r.dugmeYazi) && <div class="reklam-yazi">{r.baslik && <h2>{r.baslik}</h2>}{r.metin && <p>{r.metin}</p>}{r.dugmeYazi && r.dugmeLink && <a class="dugme" href={yol(r.dugmeLink)}>{r.dugmeYazi}</a>}</div>}
+  </dialog>
+)}
+<script>
+  // Sayfa açılır açılmaz gelir; intro oynuyorsa hemen ardından. Site içi geçişlerde yeniden çıkmaz.
+  let gosterildi = false;
+  function goster() {
+    const d = document.getElementById('reklam') as HTMLDialogElement | null;
+    if (!d || gosterildi || d.open || (document.getElementById('intro') as HTMLDialogElement | null)?.open) return;
+    const n = new Date(), bugun = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`, { iz, siklik, baslangic, bitis } = d.dataset;
+    if ((baslangic && bugun < baslangic) || (bitis && bugun > bitis)) return;
+    try {
+      const k = 'reklam', v = iz + (siklik === 'gun' ? bugun : ''), depo = siklik === 'gun' ? localStorage : sessionStorage;
+      if (siklik !== 'her') { if (depo.getItem(k) === v) return; depo.setItem(k, v); }
+    } catch {}
+    gosterildi = true; d.showModal(); const v = d.querySelector('video'); if (v) { v.muted = true; v.loop = true; v.play().catch(() => {}); }
+    const kapat = () => { d.close(); }; d.querySelector('.kapat')!.addEventListener('click', kapat); d.addEventListener('click', (e) => { if (e.target === d) kapat(); }); d.querySelector('a.dugme')?.addEventListener('click', kapat);
+    d.addEventListener('close', () => { d.querySelector('video')?.pause(); const f = d.querySelector('iframe'); if (f) f.src = 'about:blank'; });
+  }
+  document.addEventListener('astro:page-load', goster); document.addEventListener('intro-bitti', goster);
+</script>

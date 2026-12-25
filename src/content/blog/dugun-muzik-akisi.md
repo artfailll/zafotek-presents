@@ -3,7 +3,7 @@ baslik: Karşılamadan son şarkıya düğün müzik akışı
 ozet: Altı bölümlük örnek akış ve her bölümde müziğin görevi.
 tarih: 2026-12-25
 sira: 3
-gorsel: disko
+medya: media/3b-disko.webp
 konu: Düğün
 ---
 İyi bir düğün listesi şarkı sayısıyla değil, sırasıyla akılda kalır. Aşağıdaki akış örnektir, süreleri kendi programınıza göre değiştirin.

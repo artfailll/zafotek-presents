@@ -2,8 +2,9 @@
 import { getCollection } from 'astro:content';
 import Taban from '../../layouts/Taban.astro';
 import BlogKart from '../../components/BlogKart.astro';
-const yazilar = (await getCollection('blog')).sort((a, b) => a.data.sira - b.data.sira);
+import { sirala } from '../../lib/blog';
+const yazilar = sirala(await getCollection('blog'));
 ---
-<Taban baslik="Blog | Zafotek Presents" aciklama="Düğün müziği, DJ seçimi, ses ve ışık, açılış introsu: İstanbul’da etkinlik planlayanlar için rehberler.">
+<Taban baslik="Blog | Zafotek Presents" aciklama="Düğün müziği, DJ seçimi, ses ve ışık, açılış introsu: etkinlik planlayanlar için rehberler.">
   <section class="bant beyaz ilk"><h1>Etkinlik rehberi</h1><p class="giris">Geceyi planlarken işinize yarayacak kısa yazılar.</p><div class="yazilar iki">{yazilar.map((y) => <BlogKart yazi={y} />)}</div></section>
 </Taban>

@@ -3,15 +3,15 @@ import Taban from '../layouts/Taban.astro';
 import { hizmetler, iletisim } from '../data/site';
 const turler = ['Düğün', 'Nişan ya da kına', 'Kurumsal etkinlik', 'Açılış ya da lansman', 'Doğum günü', 'Mekân gecesi', 'Diğer'];
 ---
-<Taban baslik="Teklif al | Zafotek Presents" aciklama="İstanbul’daki etkinliğiniz için DJ, canlı müzik, ses, ışık ve sahne teklifi alın.">
+<Taban baslik="Teklif al | Zafotek Presents" aciklama="Etkinliğiniz için DJ, canlı müzik, ses, ışık ve sahne teklifi alın.">
   <section class="bant ilk teklif">
-    <div><h1>Gecenizi anlatın</h1><p class="giris">Birkaç bilgi yeter. Mesajınız hazırlanır, göndermeden önce okuyabilirsiniz.</p></div>
+    <div><h1>Gecenizi anlatın</h1><p class="giris">Birkaç bilgi yeter. Mesajınız hazırlanır, göndermeden önce okuyabilirsiniz.</p><p class="dogrudan">{iletisim.telefon && <a href={`tel:${iletisim.telefon.replace(/\s/g, '')}`}>{iletisim.telefon}</a>}{iletisim.eposta && <a href={`mailto:${iletisim.eposta}`}>{iletisim.eposta}</a>}</p></div>
     <form id="teklif" data-whatsapp={iletisim.whatsapp} data-eposta={iletisim.eposta}>
       <label>Adınız<input name="ad" autocomplete="name" required /></label>
       <label>Etkinlik türü<select name="tur" required><option value="">Seçin</option>{turler.map((t) => <option>{t}</option>)}</select></label>
       <label>Tarih<input name="tarih" type="date" /></label>
       <label>Kişi sayısı<input name="kisi" type="number" inputmode="numeric" min="1" max="100000" /></label>
-      <label class="tam">İlçe ya da mekân<input name="yer" placeholder="Örneğin Beşiktaş" /></label>
+      <label class="tam">Yer ya da mekân<input name="yer" placeholder="Örneğin Süleymanpaşa" /></label>
       <fieldset class="tam"><legend>Neye ihtiyacınız var?</legend>{hizmetler.map((h) => <label class="sec"><input type="checkbox" name="hizmet" value={h.ad} data-id={h.id} /><span>{h.ad}</span></label>)}</fieldset>
       <label class="tam">Eklemek istedikleriniz<textarea name="not" rows="4"></textarea></label>
       <button class="dugme tam" type="submit">{iletisim.whatsapp ? 'WhatsApp’ta aç' : iletisim.eposta ? 'E-postada aç' : 'Mesajı hazırla'}</button>

@@ -1,0 +1,29 @@
+---
+import '@fontsource-variable/montserrat';
+import '../panel/panel.css';
+import Logo from '../components/Logo.astro';
+import { yol } from '../data/site';
+const anahtarSayfasi = 'https://github.com/settings/personal-access-tokens/new?name=Zafotek+panel&description=Zafotek+site+paneli&expires_in=365&contents=write';
+---
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex, nofollow" /><meta name="referrer" content="no-referrer" /><title>Yönetim | Zafotek Presents</title><link rel="icon" href={yol('favicon.svg')} type="image/svg+xml" /></head>
+<body data-kok={yol()}>
+  <form id="giris">
+    <Logo /><h1>Yönetim paneli</h1>
+    <label for="anahtar">Giriş anahtarı</label><input id="anahtar" name="anahtar" type="password" autocomplete="current-password" required />
+    <label class="anahtar"><input type="checkbox" name="hatirla" /><span>Bu cihazda açık kalsın</span></label>
+    <button type="submit">Giriş yap</button><p id="giris-durum" role="status"></p>
+    <details><summary>Anahtarım yok</summary>
+      <ol><li>Sitenin GitHub hesabıyla <a href={anahtarSayfasi} target="_blank" rel="noopener">anahtar sayfasını</a> açın.</li><li>Repository access altında Only select repositories deyip <b>zafotek-presents</b> deposunu seçin.</li><li>Permissions altında <b>Contents</b> için Read and write seçili olsun.</li><li>Generate token deyin, çıkan anahtarı kopyalayıp yukarıya yapıştırın.</li></ol>
+      <p>Anahtar şifre gibidir, kimseyle paylaşmayın. Yalnızca bu tarayıcıda durur ve sadece GitHub’a gönderilir.</p></details>
+  </form>
+  <div id="panel" hidden>
+    <header><Logo /><p id="durum" role="status"></p><button id="yayinla" type="button" disabled>Kaydet ve yayınla</button></header>
+    <nav aria-label="Panel bölümleri"><div id="sekmeler"></div><a href={yol()} target="_blank">Siteyi aç</a><button id="cikis" type="button">Çıkış yap</button></nav>
+    <main id="icerik"></main>
+  </div>
+  <dialog id="deneme" aria-label="Reklam önizlemesi"><button id="deneme-kapat" type="button">Kapat</button><div id="deneme-ic"></div></dialog>
+  <script>import '../panel/panel.js';</script>
+</body>
+</html>

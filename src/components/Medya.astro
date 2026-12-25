@@ -1,0 +1,13 @@
+---
+// Fotoğraf, video ya da YouTube bağlantısı. oynat: kumandalı oynatıcı; değilse sessiz dönen arka plan.
+import { yol, video, youtube } from '../data/site';
+const { src = '', alt = '', oynat = false, kapak = '', hemen = false } = Astro.props;
+const yt = youtube(src);
+---
+{!src ? <div class="medya-bos" /> : yt ? (
+  oynat ? <iframe src={`https://www.youtube-nocookie.com/embed/${yt}?rel=0`} title={alt || 'Video'} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    : <img src={`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`} alt={alt} loading="lazy" />
+) : video(src) ? (
+  oynat ? <video src={yol(src)} poster={kapak ? yol(kapak) : undefined} controls playsinline preload={kapak ? 'none' : 'metadata'} aria-label={alt || undefined}></video>
+    : <video src={yol(src)} data-arka muted loop autoplay playsinline preload="metadata" aria-hidden="true"></video>
+) : <img src={yol(src)} alt={alt} loading={hemen ? 'eager' : 'lazy'} fetchpriority={hemen ? 'high' : undefined} decoding="async" />}

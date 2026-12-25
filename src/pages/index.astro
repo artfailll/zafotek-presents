@@ -2,62 +2,53 @@
 import { getCollection } from 'astro:content';
 import Taban from '../layouts/Taban.astro';
 import Intro from '../components/Intro.astro';
+import Medya from '../components/Medya.astro';
 import BlogKart from '../components/BlogKart.astro';
-import { hizmetler, yol } from '../data/site';
-const yazilar = (await getCollection('blog')).sort((a, b) => a.data.sira - b.data.sira).slice(0, 3);
-const adimlar = [
-  ['Anlatın', 'Tarih, ilçe, kişi sayısı ve hayalinizdeki gece. İki dakikalık form yeter.'],
-  ['Programı yazalım', 'Kadro, ses ve ışık listesi, dakika dakika akış ve net teklif önünüze gelir.'],
-  ['Kuralım', 'Ekip kapılar açılmadan kurulumu bitirir, ses provasını yapar.'],
-  ['Sahne sizin', 'Işıklar söner, intro girer, gece başlar. Siz yalnızca eğlenirsiniz.'],
-];
+import { sirala } from '../lib/blog';
+import { hizmetler, icerik, yol, type Bolum, type Galeri } from '../data/site';
+const yazilar = sirala(await getCollection('blog')).slice(0, 3);
+const { kahraman, filmler, adimlar, cagri, galeri } = icerik, bolumler = icerik.bolumler.liste as Bolum[], kareler = galeri.liste as Galeri[];
 ---
-<Taban baslik="Zafotek Presents | İstanbul DJ, canlı müzik ve organizasyon" aciklama="İstanbul’da düğün, nişan, kurumsal etkinlik ve özel geceler için DJ, canlı müzik, ses, ışık, sahne ve sinematik açılış introsu.">
-  <Intro />
+<Taban baslik="Zafotek Presents | DJ, canlı müzik ve organizasyon" aciklama="Düğün, nişan, kurumsal etkinlik ve özel geceler için DJ, canlı müzik, ses, ışık, sahne ve sinematik açılış introsu.">
+  <Intro slot="once" />
   <section class="kahraman">
-    <img src={yol('media/sahne-istanbul.webp')} alt="Gün batımında Galata Kulesi ve Boğaz Köprüsü çizimi" width="1600" height="900" fetchpriority="high" />
+    <Medya src={kahraman.medya} hemen={true} />
     <div>
-      <h1>İstanbul’da gece bizim sahnemiz</h1>
-      <p>DJ, canlı müzik, ses, ışık ve organizasyon. Hepsi tek ekipten, sinema gibi bir açılışla.</p>
+      <h1>{kahraman.baslik}</h1><p>{kahraman.metin}</p>
       <p class="dugmeler"><a class="dugme" href={yol('teklif/')}>Teklif al</a><button class="dugme ince" type="button" data-intro>Introyu oynat</button></p>
     </div>
   </section>
 
   <section class="bant" id="hizmetler">
-    <h2>Gecenin her karesi hazır</h2>
+    <h2>{icerik.hizmetler.baslik}</h2>
     <ul class="cizgi-roman">
-      {hizmetler.map((h) => (
-        <li id={h.id}><a href={yol(`teklif/?hizmet=${h.id}`)}>
-          <img src={yol(`media/sahne-${h.gorsel}.webp`)} alt="" width="1600" height="900" loading="lazy" />
-          <span><strong>{h.ad}</strong><em>{h.metin}</em></span>
-        </a></li>
-      ))}
+      {hizmetler.map((h) => <li><a href={yol(`teklif/?hizmet=${h.id}`)}><Medya src={h.medya} /><span><strong>{h.ad}</strong><em>{h.metin}</em></span></a></li>)}
     </ul>
   </section>
 
-  <section class="bant turuncu" id="filmler">
-    <h2>Filmlerimiz</h2>
-    <p class="giris">Sesi açın. Müzik de çizimler de Zafotek için sıfırdan yapıldı.</p>
-    <div class="filmler">
-      <figure class="yatay"><video controls playsinline preload="none" poster={yol('media/kapak-yatay.webp')} width="1920" height="1080" src={yol('media/zafotek-intro-yatay.mp4')}></video><figcaption>Intro, yatay. Perde, LED ekran ve YouTube için.</figcaption></figure>
-      <figure><video controls playsinline preload="none" poster={yol('media/kapak-reklam.webp')} width="1080" height="1920" src={yol('media/zafotek-reklam-dikey.mp4')}></video><figcaption>Reklam filmi, dikey. Reels, Shorts ve TikTok için.</figcaption></figure>
-      <figure><video controls playsinline preload="none" poster={yol('media/kapak-dikey.webp')} width="1080" height="1920" src={yol('media/zafotek-intro-dikey.mp4')}></video><figcaption>Intro, dikey. Hikâyelerin başına.</figcaption></figure>
-    </div>
-  </section>
+  {kareler.length > 0 && (
+    <section class="bant beyaz" id="galeri"><h2>{galeri.baslik}</h2>
+      <div class="galeri">{kareler.map((g) => <figure><Medya src={g.medya} alt={g.aciklama} oynat={true} />{g.aciklama && <figcaption>{g.aciklama}</figcaption>}</figure>)}</div>
+    </section>
+  )}
+
+  {filmler.liste.length > 0 && (
+    <section class="bant turuncu" id="filmler">
+      <h2>{filmler.baslik}</h2><p class="giris">{filmler.metin}</p>
+      <div class="filmler">{filmler.liste.map((f) => <figure><Medya src={f.medya} kapak={f.kapak} alt={f.aciklama} oynat={true} /><figcaption>{f.aciklama}{f.indir && <a href={yol(f.indir)} download>4K indir</a>}</figcaption></figure>)}</div>
+    </section>
+  )}
+
+  {bolumler.map((b) => (
+    <section class="bant ek"><Medya src={b.medya} alt="" oynat={true} /><div><h2>{b.baslik}</h2><p>{b.metin}</p>{b.dugmeYazi && b.dugmeLink && <a class="dugme" href={yol(b.dugmeLink)}>{b.dugmeYazi}</a>}</div></section>
+  ))}
 
   <section class="bant">
-    <h2>İlk mesajdan son şarkıya</h2>
-    <ol class="adimlar">{adimlar.map(([a, m]) => <li><h3>{a}</h3><p>{m}</p></li>)}</ol>
+    <h2>{adimlar.baslik}</h2>
+    <ol class="adimlar">{adimlar.liste.map((a) => <li>{a.medya && <Medya src={a.medya} />}<h3>{a.baslik}</h3><p>{a.metin}</p></li>)}</ol>
   </section>
 
-  <section class="bant beyaz">
-    <h2>Blogdan</h2>
-    <div class="yazilar">{yazilar.map((y) => <BlogKart yazi={y} />)}</div>
-    <p><a class="dugme koyu" href={yol('blog/')}>Tüm yazılar</a></p>
-  </section>
+  {yazilar.length > 0 && <section class="bant beyaz"><h2>Blogdan</h2><div class="yazilar">{yazilar.map((y) => <BlogKart yazi={y} />)}</div><p><a class="dugme koyu" href={yol('blog/')}>Tüm yazılar</a></p></section>}
 
-  <section class="cagri">
-    <img src={yol('media/sahne-lazer.webp')} alt="" width="1600" height="900" loading="lazy" />
-    <div><h2>Tarihiniz belli mi?</h2><p>Geceyi birkaç satırla anlatın, programı birlikte kuralım.</p><a class="dugme" href={yol('teklif/')}>Teklif al</a></div>
-  </section>
+  <section class="cagri"><Medya src={cagri.medya} /><div><h2>{cagri.baslik}</h2><p>{cagri.metin}</p><a class="dugme" href={yol('teklif/')}>Teklif al</a></div></section>
 </Taban>

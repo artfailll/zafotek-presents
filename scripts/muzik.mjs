@@ -2,7 +2,7 @@
 import { writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { ffmpeg } from './ffmpeg.mjs';
 import { KESIMLER, HARF_ANI, PATLAMA, INTRO_SURE, REKLAM_SURE, REKLAM, KAPANIS } from '../src/lib/zaman.js';
-import { rasgele } from '../src/lib/sahneler.js';
+function rasgele(a) { return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const SR = 44100, TAU = Math.PI * 2, hz = (n) => 440 * 2 ** ((n - 69) / 12);
 
 function besteler(sure, reklam) {
@@ -28,7 +28,7 @@ function besteler(sure, reklam) {
 
   // 1) açılış: uğultu + sayfa sesleri + yaylı ostinato
   testere(0, HARF_ANI, 26, 0.24, { a: 0.4, kes: 180, kesSon: 700, b: 0.2 }); gurultu(0, 0.5, 0.3, { sekil: (q) => q * q, kay: 2, alt: 300, ust: 1500 });
-  KESIMLER.forEach((t, i) => gurultu(t - 0.02, t < 3.5 ? 0.16 : 0.09, t < HARF_ANI ? 0.34 : 0.2, { alt: 1400, ust: 9000, pan: i % 2 ? 0.8 : -0.8, sekil: (q) => Math.sin(q * Math.PI) ** 1.5, kay: 1 }));
+  KESIMLER.forEach((t, i) => gurultu(t - 0.02, t < HARF_ANI ? 0.3 : 0.09, t < HARF_ANI ? 0.4 : 0.2, { alt: 1400, ust: 9000, pan: i % 2 ? 0.8 : -0.8, sekil: (q) => Math.sin(q * Math.PI) ** 1.5, kay: 1 }));
   for (let t = 0.5; t < HARF_ANI; t += 0.5) davul(t, 0.62 + 0.05 * t, { f1: 130, f2: 52, d: 0.5, tik: 0.5, yanki: 0.35 });
   const oruntu = [50, 57, 53, 57, 50, 58, 57, 53];
   for (let i = 0; i < 48; i++) { const t = 0.5 + i * 0.125; if (t >= 6.5) break; const kok = t < 4.5 ? 0 : t < 5.5 ? -4 : -2, g = 0.09 + 0.1 * (t / 6.5); testere(t, 0.13, oruntu[i % 8] + kok + 12, g, { a: 0.004, b: 0.06, ses: 3, kes: 1400 + t * 550, pan: i % 2 ? 0.35 : -0.35 }); testere(t, 0.13, oruntu[i % 8] + kok, g, { a: 0.004, b: 0.06, ses: 2, kes: 1200 }); }

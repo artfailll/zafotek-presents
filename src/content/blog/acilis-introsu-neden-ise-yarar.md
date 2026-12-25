@@ -3,7 +3,7 @@ baslik: Açılış introsu geceyi nasıl değiştirir?
 ozet: On saniyelik bir film salonu susturur, bakışları sahneye toplar. İyi bir introyu oluşturan parçalar.
 tarih: 2026-12-25
 sira: 4
-gorsel: havai-fisek
+medya: media/3b-logo.webp
 konu: Intro
 ---
 Salon doludur, herkes konuşuyordur. Işıklar bir anda söner, perdede ilk görüntü belirir ve davul girer. Birkaç saniye içinde herkes aynı yöne bakar. Introlu bir gecenin farkı budur.

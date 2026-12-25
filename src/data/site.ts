@@ -1,18 +1,11 @@
-// İletişim bilgilerini buraya yazın. Boş bırakılan bilgi sitede görünmez.
-export const iletisim = {
-  whatsapp: '', // ülke koduyla, yalnızca rakam: 90532xxxxxxx
-  telefon: '', // görünen hali: 0532 xxx xx xx
-  eposta: '',
-  instagram: '', // kullanıcı adı, @ olmadan
-};
-
-export const yol = (p = '') => import.meta.env.BASE_URL.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
-
-export const hizmetler = [
-  { id: 'dj', ad: 'DJ performansı', gorsel: 'dj', metin: 'Türkçe pop, house, 90’lar, oryantal. Liste sizinle birlikte hazırlanır, gece pistin nabzına göre akar.' },
-  { id: 'canli-muzik', ad: 'Canlı müzik', gorsel: 'canli-muzik', metin: 'Solist, akustik ikili ya da tam orkestra. Kokteylde fısıldayan, gecede coşturan kadrolar.' },
-  { id: 'dugun', ad: 'Düğün ve nişan', gorsel: 'dugun', metin: 'Giriş müziğinden ilk dansa, takı merasiminden son şarkıya kadar tek akış, tek ekip.' },
-  { id: 'kurumsal', ad: 'Kurumsal etkinlik', gorsel: 'sahne', metin: 'Lansman, gala, bayi toplantısı, açılış. Sahne programı dakikası dakikasına yazılır.' },
-  { id: 'teknik', ad: 'Ses, ışık ve sahne', gorsel: 'hoparlor', metin: 'Mekânın ölçüsüne göre ses sistemi, robot ışık, truss ve podyum. Kurulum ve söküm dahil.' },
-  { id: 'intro', ad: 'Açılış introsu', gorsel: 'havai-fisek', metin: 'İsminize ya da markanıza özel, müzikli sinematik açılış filmi. Perdede başlar, sahnede patlar.' },
-];
+import icerik from './icerik.json';
+// Bütün içerik icerik.json dosyasında; en kolayı /yonetim/ panelinden değiştirmek.
+export type Hizmet = { id: string; ad: string; medya: string; metin: string };
+export type Galeri = { medya: string; aciklama: string };
+export type Bolum = { baslik: string; metin: string; medya: string; dugmeYazi: string; dugmeLink: string };
+export { icerik };
+export const iletisim = icerik.iletisim;
+export const hizmetler = icerik.hizmetler.liste as Hizmet[];
+export const yol = (p = '') => (/^(https?:|tel:|mailto:|data:|blob:)/.test(p) ? p : import.meta.env.BASE_URL.replace(/\/$/, '') + '/' + p.replace(/^\//, ''));
+export const video = (p: string) => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(p);
+export const youtube = (p: string) => p.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/)?.[1];
