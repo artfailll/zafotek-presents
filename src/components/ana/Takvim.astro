@@ -1,0 +1,19 @@
+---
+import Medya from '../Medya.astro';
+import { takvim, yol } from '../../data/site';
+const yaz = (tarih: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('tr', { ...o, timeZone: 'UTC' }).format(new Date(tarih + 'T12:00:00Z'));
+---
+<section class="bant takvim" id="takvim">
+  <h2>{takvim.baslik}</h2>
+  <ol>{takvim.liste.map((e) => (
+    <li data-tarih={e.tarih}><time datetime={e.tarih}><b>{yaz(e.tarih, { day: 'numeric' })}</b>{yaz(e.tarih, { month: 'long' })}</time>{e.medya && <Medya src={e.medya} alt="" />}<div><h3>{e.ad}</h3><p>{[yaz(e.tarih, { weekday: 'long' }), e.saat, e.yer].filter(Boolean).join(', ')}</p></div>{e.link && <a class="dugme" href={yol(e.link)}>Bilgi al</a>}</li>))}</ol>
+</section>
+<script>
+  // tarihi geçen etkinlikler, site yeniden yayınlanmasa da kalkar
+  import { bugun } from '../../lib/ay.js';
+  document.addEventListener('astro:page-load', () => {
+    const s = document.getElementById('takvim'); if (!s) return;
+    s.querySelectorAll<HTMLElement>('[data-tarih]').forEach((x) => { if (x.dataset.tarih! < bugun()) x.remove(); });
+    if (!s.querySelector('[data-tarih]')) s.remove();
+  });
+</script>

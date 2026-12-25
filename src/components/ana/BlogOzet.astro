@@ -1,0 +1,8 @@
+---
+import { getCollection } from 'astro:content';
+import BlogKart from '../BlogKart.astro';
+import { sirala } from '../../lib/blog';
+import { yol } from '../../data/site';
+const yazilar = sirala(await getCollection('blog')).slice(0, 3);
+---
+{yazilar.length > 0 && <section class="bant beyaz" id="blog"><h2>Etkinliğinizi planlarken</h2><div class="yazilar">{yazilar.map((y) => <BlogKart yazi={y} />)}</div><p class="bant-son"><a class="dugme koyu" href={yol('blog/')}>Tüm yazılar</a></p></section>}

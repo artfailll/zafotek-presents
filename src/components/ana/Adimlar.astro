@@ -1,0 +1,9 @@
+---
+import Medya from '../Medya.astro';
+import { icerik } from '../../data/site';
+const { adimlar } = icerik;
+---
+<section class="bant" id="adimlar">
+  <h2>{adimlar.baslik}</h2>
+  <ol class="adimlar">{adimlar.liste.map((a) => <li>{a.medya && <Medya src={a.medya} />}<h3>{a.baslik}</h3><p>{a.metin}</p></li>)}</ol>
+</section>

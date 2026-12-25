@@ -1,46 +1,151 @@
 ---
 import Taban from '../layouts/Taban.astro';
-import { hizmetler, iletisim } from '../data/site';
+import Medya from '../components/Medya.astro';
+import { hizmetler, icerik, iletisim, musaitlik, satirlar, telLinki, yol } from '../data/site';
 import { TURLER } from '../lib/turler.js';
-// etkinlik türü olan kartlar (Düğün gibi) ihtiyaç listesinde değil, tür seçiminde yer alır
+import { ILCELER } from '../lib/ilceler.js';
+// etkinlik türü olan kartlar (Düğün gibi) ihtiyaç listesinde değil, ilk adımda yer alır
 const ihtiyac = hizmetler.filter((h) => !h.etkinlik), bagli = Object.fromEntries(hizmetler.filter((h) => h.etkinlik).map((h) => [h.id, h.etkinlik]));
+const TUR_FOTO: Record<string, string> = { Düğün: 'dugun-ilk-dans', 'Nişan ya da söz': 'nisan-yuzukler', 'Kına gecesi': 'nisan-kina', 'Doğum günü': 'parti-pasta', Mezuniyet: 'kurumsal-mezuniyet', 'Kurumsal etkinlik': 'kurumsal-gala', 'Açılış ya da lansman': 'kurumsal-lansman', 'Kafe, bar ya da kulüp gecesi': 'dj-kabini', Diğer: 'sahne-konfeti' };
+const ADIMLAR = ['Etkinlik', 'Tarih ve yer', 'İhtiyaçlar', 'Gönder'];
+const KISI = ['50’den az', '50–100', '100–200', '200–400', '400’den fazla', 'Henüz belli değil'], SAAT = ['Gündüz', 'Akşam', 'Henüz belli değil'], MEKAN = ['Düğün salonu', 'Kır bahçesi', 'Otel', 'Restoran ya da kafe', 'Ev ya da bahçe', 'İş yeri', 'Henüz belli değil'];
+const gonder = iletisim.whatsapp ? 'WhatsApp’ta gönder' : iletisim.eposta ? 'E-postayla gönder' : 'Mesajı hazırla';
 ---
-<Taban baslik="Teklif al | Zafotek Presents" aciklama={`${iletisim.bolge ? iletisim.bolge + ' için ' : ''}DJ, canlı müzik, organizasyon, ses, ışık ve sahne teklifi alın.`}>
-  <section class="bant ilk teklif">
-    <div><h1>Teklif alın</h1><p class="giris">{iletisim.whatsapp ? 'Formu doldurun, mesajınız WhatsApp’ta hazır açılsın. Göndermeden önce okuyup değiştirebilirsiniz.' : 'Formu doldurun, mesajınız hazırlansın. Göndermeden önce okuyup değiştirebilirsiniz.'}</p>{(iletisim.telefon || iletisim.eposta) && <p class="giris">İsterseniz doğrudan arayın ya da yazın:</p>}<p class="dogrudan">{iletisim.telefon && <a href={`tel:${iletisim.telefon.replace(/\s/g, '')}`}>{iletisim.telefon}</a>}{iletisim.eposta && <a href={`mailto:${iletisim.eposta}`}>{iletisim.eposta}</a>}</p></div>
-    <form id="teklif" data-whatsapp={iletisim.whatsapp} data-eposta={iletisim.eposta} data-bagli={JSON.stringify(bagli)}>
-      <label>Adınız<input name="ad" autocomplete="name" required /></label>
-      <label>Etkinlik türü<select name="tur" required><option value="">Seçin</option>{TURLER.map((t) => <option>{t}</option>)}</select></label>
-      <label>Tarih<input name="tarih" type="date" /></label>
-      <label>Kişi sayısı<input name="kisi" type="number" inputmode="numeric" min="1" max="100000" /></label>
-      <label class="tam">İlçe ya da mekân<input name="yer" placeholder="Örneğin Kadıköy ya da Çorlu" /></label>
-      <fieldset class="tam"><legend>Neye ihtiyacınız var?</legend>{ihtiyac.map((h) => <label class="sec"><input type="checkbox" name="hizmet" value={h.ad} data-id={h.id} /><span>{h.ad}</span></label>)}</fieldset>
-      <label class="tam">Eklemek istedikleriniz<textarea name="not" rows="4"></textarea></label>
-      <button class="dugme tam" type="submit">{iletisim.whatsapp ? 'WhatsApp’ta devam et' : iletisim.eposta ? 'E-postayla devam et' : 'Mesajı hazırla'}</button>
-      <div class="tam sonuc" id="sonuc" hidden><h2 tabindex="-1">Mesajınız hazır</h2><pre></pre><button class="dugme ince" type="button">Mesajı kopyala</button><p role="status"></p></div>
-    </form>
+<Taban baslik="Teklif al | Zafotek Presents" aciklama={`${iletisim.bolge ? iletisim.bolge + ' için ' : ''}DJ, canlı müzik, organizasyon, ses, ışık ve sahne teklifi alın.`} cubuk={false}>
+  <section class="bant ilk">
+    <h1>Teklif alın</h1>
+    <p class="giris">Dört kısa adım. Bilmediğinizi boş bırakın, birlikte netleştiririz.</p>
+    <div class="teklif">
+      <form id="teklif" novalidate data-whatsapp={iletisim.whatsapp} data-eposta={iletisim.eposta} data-bagli={JSON.stringify(bagli)} data-ilceler={JSON.stringify(ILCELER)} data-dolu={JSON.stringify(musaitlik.dolu)} data-galeri={yol('galeri/')}>
+        <ol class="ilerleme" aria-label="Adımlar">{ADIMLAR.map((a, i) => <li><button type="button" data-git={i + 1}><b>{i + 1}</b><span>{a}</span></button></li>)}</ol>
+
+        <fieldset class="adim" data-adim="1">
+          <legend tabindex="-1">Ne planlıyorsunuz?</legend>
+          <div class="tur-kartlari">{TURLER.map((t) => <label><input type="radio" name="tur" value={t} /><Medya src={`media/galeri/${TUR_FOTO[t]}.webp`} boyut="(min-width: 900px) 20vw, 45vw" hemen={true} /><span>{t}</span></label>)}</div>
+        </fieldset>
+
+        <fieldset class="adim" data-adim="2">
+          <legend tabindex="-1">Ne zaman ve nerede?</legend>
+          <div class="ikili dar-ara">
+            <div><div id="tarih-sec"></div><input type="hidden" name="tarih" /><label class="tik"><input type="checkbox" name="tarihsiz" value="1" /><span>Tarih henüz belli değil</span></label></div>
+            <div class="alanlar">
+              <div class="grup" role="group" aria-label="Saat"><p>Saat</p>{SAAT.map((s) => <label class="sec"><input type="radio" name="saat" value={s} /><span>{s}</span></label>)}</div>
+              <label>İl<select name="il"><option value="">Seçin</option>{Object.keys(ILCELER).map((i) => <option>{i}</option>)}<option>Başka bir il</option></select></label>
+              <label data-ilce hidden>İlçe<select name="ilce"><option value="">Seçin</option></select></label>
+              <label data-baska hidden>Hangi il?<input name="baskaIl" /></label>
+              <label>Mekân<input name="mekan" placeholder="Belliyse adını yazın" /></label>
+            </div>
+          </div>
+          <div class="grup" role="group" aria-label="Mekân türü"><p>Mekân türü</p>{MEKAN.map((s) => <label class="sec"><input type="radio" name="mekanTuru" value={s} /><span>{s}</span></label>)}</div>
+          <div class="grup" role="group" aria-label="Kişi sayısı"><p>Kaç kişi olacak?</p>{KISI.map((s) => <label class="sec"><input type="radio" name="kisi" value={s} /><span>{s}</span></label>)}</div>
+        </fieldset>
+
+        <fieldset class="adim" data-adim="3">
+          <legend tabindex="-1">Neye ihtiyacınız var?</legend>
+          <div class="ihtiyac">{ihtiyac.map((h) => <label><input type="checkbox" name="hizmet" value={h.ad} data-id={h.id} /><span><strong>{h.ad}</strong>{h.metin}</span></label>)}</div>
+          {satirlar(icerik.teklif.muzik).length > 0 && <div class="grup" role="group" aria-label="Müzik tarzı"><p>Hangi müzikler çalsın?</p>{satirlar(icerik.teklif.muzik).map((s) => <label class="sec"><input type="checkbox" name="muzik" value={s} /><span>{s}</span></label>)}</div>}
+          {satirlar(icerik.teklif.ek).length > 0 && <div class="grup" role="group" aria-label="Diğer istekler"><p>Başka istekler</p>{satirlar(icerik.teklif.ek).map((s) => <label class="sec"><input type="checkbox" name="ek" value={s} /><span>{s}</span></label>)}</div>}
+          <details class="sarkilar"><summary>Şarkı isteklerimi yazayım</summary><div class="ikili dar-ara"><label>Mutlaka çalsın<textarea name="calsin" rows="4"></textarea></label><label>Çalmasın<textarea name="calmasin" rows="4"></textarea></label></div></details>
+        </fieldset>
+
+        <fieldset class="adim" data-adim="4">
+          <legend tabindex="-1">Son bilgiler</legend>
+          <div class="ikili dar-ara"><label>Adınız<input name="ad" autocomplete="name" /></label><label>Telefonunuz (isteğe bağlı)<input name="telefon" type="tel" autocomplete="tel" /></label></div>
+          <label>Eklemek istedikleriniz<textarea name="not" rows="4"></textarea></label>
+          <div class="begenilen" hidden><p>Beğendiğiniz kareler mesaja eklenecek.</p><div></div></div>
+        </fieldset>
+
+        <p class="form-uyari" role="alert"></p>
+        <div class="adim-alt"><button class="dugme ince" type="button" data-geri>Geri</button><button class="dugme" type="button" data-ileri>Devam et</button><button class="dugme" type="submit">{gonder}</button></div>
+        <div class="sonuc" id="sonuc" hidden>
+          <h2 tabindex="-1">Mesajınız hazır</h2>
+          <p>{iletisim.whatsapp ? 'WhatsApp açıldıysa mesajı gönderin. Açılmadıysa buradan kopyalayabilirsiniz.' : 'Mesajı kopyalayıp bize gönderebilirsiniz.'}</p><pre></pre>
+          <p class="dugmeler"><button class="dugme ince" type="button" data-kopyala>Mesajı kopyala</button>{iletisim.whatsapp && iletisim.eposta && <a class="dugme ince" data-posta href={`mailto:${iletisim.eposta}`}>E-postayla gönder</a>}</p><p role="status"></p>
+        </div>
+      </form>
+      <aside class="ozet">
+        <h2>Seçimleriniz</h2><dl></dl><p class="ozet-bos">Seçtikçe burada görünecek.</p>
+        <button class="yazi-dugme" type="button" data-sifirla hidden>Baştan başla</button>
+        {(iletisim.telefon || iletisim.eposta) && <p class="dogrudan"><span>Form yerine doğrudan ulaşın:</span>{iletisim.telefon && <a href={telLinki}>{iletisim.telefon}</a>}{iletisim.eposta && <a href={`mailto:${iletisim.eposta}`}>{iletisim.eposta}</a>}</p>}
+      </aside>
+    </div>
   </section>
 </Taban>
 <script>
+  import { ayTakvimi, bugun } from '../lib/ay.js';
+  import { begeniler } from '../lib/begeni.js';
+  import { el } from '../lib/el.js';
+  import { mesajYaz, ozetle } from '../lib/teklif.js';
+  const KAYIT = 'zafotek-teklif';
+
   document.addEventListener('astro:page-load', () => {
-    const f = document.getElementById('teklif') as HTMLFormElement | null; if (!f) return;
-    const istenen = new URLSearchParams(location.search).get('hizmet');
-    f.querySelectorAll<HTMLInputElement>('[data-id]').forEach((x) => { if (x.dataset.id === istenen) x.checked = true; });
-    const tur = istenen && JSON.parse(f.dataset.bagli || '{}')[istenen]; if (tur) (f.elements.namedItem('tur') as HTMLSelectElement).value = tur;
-    const n = new Date(), iki = (x: number) => String(x).padStart(2, '0');
-    (f.elements.namedItem('tarih') as HTMLInputElement).min = `${n.getFullYear()}-${iki(n.getMonth() + 1)}-${iki(n.getDate())}`;
-    const s = f.querySelector<HTMLElement>('#sonuc')!, pre = s.querySelector('pre')!, durum = s.querySelector('[role=status]')!;
+    const f = document.getElementById('teklif') as HTMLFormElement | null; if (!f || f.dataset.kurulu) return; f.dataset.kurulu = '1';
+    const $ = <T extends HTMLElement>(s: string) => f.querySelector<T>(s)!, ad = (k: string) => f.elements.namedItem(k) as HTMLInputElement;
+    const ozet = document.querySelector<HTMLElement>('.ozet')!, uyari = $('.form-uyari'), sonuc = $('#sonuc'), adimlar = [...f.querySelectorAll<HTMLElement>('.adim')];
+    let adim = 1, enIleri = 1;
+
+    // --- tarih ve yer ---
+    const dolu: string[] = JSON.parse(f.dataset.dolu!), ilceler: Record<string, string[]> = JSON.parse(f.dataset.ilceler!);
+    const takvim = ayTakvimi($('#tarih-sec'), { dolu, sec: (g: string) => { ad('tarih').value = g; ad('tarihsiz').checked = false; takvim.yenile({ secili: g }); $(`[data-gun="${g}"]`).focus(); degisti(); } });
+    const yerAyarla = (ilce = '') => {
+      const l = ilceler[ad('il').value]; $('[data-ilce]').hidden = !l; $('[data-baska]').hidden = ad('il').value !== 'Başka bir il';
+      (ad('ilce') as unknown as HTMLSelectElement).replaceChildren(el('option', { value: '' }, 'Seçin'), ...(l ?? []).map((x) => el('option', { value: x, selected: x === ilce }, x)));
+    };
+    ad('il').addEventListener('change', () => yerAyarla());
+    ad('tarihsiz').addEventListener('change', () => { if (ad('tarihsiz').checked) { ad('tarih').value = ''; takvim.yenile({ secili: '' }); } });
+
+    // --- adımlar ---
+    function git(n: number, odak = true) {
+      adim = n; enIleri = Math.max(enIleri, n); uyari.textContent = ''; sonuc.hidden = true;
+      adimlar.forEach((a) => (a.hidden = +a.dataset.adim! !== n));
+      f!.querySelectorAll<HTMLButtonElement>('[data-git]').forEach((b) => { const k = +b.dataset.git!; b.disabled = k > enIleri; if (k === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      $('[data-geri]').hidden = n === 1; $('[data-ileri]').hidden = n === 4; $('[type=submit]').hidden = n !== 4;
+      if (odak) { const l = adimlar[n - 1].querySelector<HTMLElement>('legend')!; l.focus({ preventScroll: true }); const y = f!.getBoundingClientRect().top; if (y < 60) scrollBy({ top: y - 96, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+      kaydet();
+    }
+    const ileri = () => { if (adim === 1 && !new FormData(f).get('tur')) { uyari.textContent = 'Devam etmek için etkinlik türünü seçin.'; return; } git(adim + 1); };
+    $('[data-ileri]').onclick = ileri; $('[data-geri]').onclick = () => git(adim - 1);
+    f.querySelectorAll<HTMLElement>('[data-git]').forEach((b) => (b.onclick = () => git(+b.dataset.git!)));
+    // karta basınca sonraki adıma geçer; ok tuşuyla gezerken geçmez
+    $('.tur-kartlari').addEventListener('click', (e) => { if ((e.target as HTMLElement).tagName !== 'INPUT' && (e as MouseEvent).detail > 0) setTimeout(() => adim === 1 && ileri(), 260); });
+    f.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.target as HTMLElement).matches('input, select') && adim < 4) { e.preventDefault(); ileri(); } });
+
+    // --- özet ve hatırlama ---
+    function degisti() {
+      const l = ozetle(new FormData(f!)); ozet.querySelector('dl')!.replaceChildren(...l.map((x) => el('div', {}, el('dt', {}, x.ad), el('dd', {}, x.deger))));
+      ozet.querySelector<HTMLElement>('.ozet-bos')!.hidden = l.length > 0; ozet.querySelector<HTMLElement>('[data-sifirla]')!.hidden = !l.length; kaydet();
+    }
+    function kaydet() { try { localStorage.setItem(KAYIT, JSON.stringify({ adim, enIleri, alan: [...new FormData(f!)] })); } catch {} }
+    function yukle() {
+      let k: { adim: number; enIleri: number; alan: [string, string][] } | null = null; try { k = JSON.parse(localStorage.getItem(KAYIT) ?? 'null'); } catch {}
+      if (!k?.alan) return 1;
+      const ilce = k.alan.find(([a]) => a === 'ilce')?.[1];
+      for (const [a, v] of k.alan) { if (a === 'tarih' && (v < bugun() || dolu.includes(v))) continue; for (const x of f!.querySelectorAll<HTMLInputElement>(`[name="${CSS.escape(a)}"]`)) { if (x.type === 'radio' || x.type === 'checkbox') { if (x.value === v) x.checked = true; } else x.value = v; } }
+      yerAyarla(ilce); enIleri = Math.min(4, k.enIleri || 1); return Math.min(4, k.adim || 1);
+    }
+    ozet.querySelector<HTMLElement>('[data-sifirla]')!.onclick = () => { f.reset(); ad('tarih').value = ''; enIleri = 1; yerAyarla(); takvim.yenile({ secili: '' }); git(1); degisti(); };
+    f.addEventListener('input', degisti);
+
+    let ilk = yukle(); const q = new URLSearchParams(location.search), hizmet = q.get('hizmet'), tur = q.get('tur') ?? (hizmet && JSON.parse(f.dataset.bagli!)[hizmet]), tarih = q.get('tarih');
+    if (tur) { const x = [...f.querySelectorAll<HTMLInputElement>('[name=tur]')].find((y) => y.value === tur); if (x) { x.checked = true; ilk = 2; } }
+    if (hizmet) { const x = f.querySelector<HTMLInputElement>(`[data-id="${CSS.escape(hizmet)}"]`); if (x) { x.checked = true; if (!tur) ilk = 1; } }
+    if (tarih && /^\d{4}-\d\d-\d\d$/.test(tarih) && tarih >= bugun() && !dolu.includes(tarih)) { ad('tarih').value = tarih; ad('tarihsiz').checked = false; if (!tur) ilk = 1; }
+    takvim.yenile({ secili: ad('tarih').value });
+    git(ilk, false); degisti();
+
+    // --- gönder ---
+    const kareler = begeniler(), kap = $('.begenilen'); kap.hidden = !kareler.length;
+    if (kareler.length) $('.begenilen div').replaceChildren(el('a', { href: `${f.dataset.galeri}?secim=${kareler.join(',')}` }, `${kareler.length} kare`));
     f.addEventListener('submit', (e) => {
-      e.preventDefault(); const v = new FormData(f), al = (k: string) => String(v.get(k) ?? '').trim();
-      const tarih = al('tarih') && al('tarih').split('-').reverse().join('.');
-      const m = ['Merhaba Zafotek, teklif almak istiyorum.', '', ...([['Ad', al('ad')], ['Etkinlik', al('tur')], ['Tarih', tarih], ['Kişi sayısı', al('kisi')], ['Yer', al('yer')], ['İhtiyaç', v.getAll('hizmet').join(', ')], ['Not', al('not')]].filter(([, x]) => x).map(([a, b]) => `${a}: ${b}`))].join('\n');
-      pre.textContent = m; durum.textContent = ''; s.hidden = false; s.querySelector('h2')!.focus();
-      if (f.dataset.whatsapp) window.open(`https://wa.me/${f.dataset.whatsapp}?text=${encodeURIComponent(m)}`, '_blank', 'noopener');
-      else if (f.dataset.eposta) location.href = `mailto:${f.dataset.eposta}?subject=${encodeURIComponent('Teklif talebi')}&body=${encodeURIComponent(m)}`;
+      e.preventDefault(); if (!ad('ad').value.trim()) { uyari.textContent = 'Size nasıl hitap edeceğimizi bilelim, adınızı yazın.'; ad('ad').focus(); return; }
+      uyari.textContent = ''; const m = mesajYaz(ozetle(new FormData(f)), kareler.length ? new URL(`${f.dataset.galeri}?secim=${kareler.join(',')}`, location.href).href : '');
+      const posta = `mailto:${f.dataset.eposta}?subject=${encodeURIComponent('Teklif talebi')}&body=${encodeURIComponent(m)}`;
+      sonuc.querySelector('pre')!.textContent = m; sonuc.querySelector<HTMLAnchorElement>('[data-posta]')?.setAttribute('href', posta); sonuc.querySelector('[role=status]')!.textContent = ''; sonuc.hidden = false; sonuc.querySelector('h2')!.focus();
+      if (f.dataset.whatsapp) window.open(`https://wa.me/${f.dataset.whatsapp}?text=${encodeURIComponent(m)}`, '_blank', 'noopener'); else if (f.dataset.eposta) location.href = posta;
     });
-    s.querySelector('button')!.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(pre.textContent!); durum.textContent = 'Kopyalandı.'; }
-      catch { getSelection()!.selectAllChildren(pre); durum.textContent = 'Metin seçildi, Ctrl+C ile kopyalayın.'; }
-    });
+    $('[data-kopyala]').onclick = async () => {
+      const pre = sonuc.querySelector('pre')!, durum = sonuc.querySelector('[role=status]')!;
+      try { await navigator.clipboard.writeText(pre.textContent!); durum.textContent = 'Kopyalandı.'; } catch { getSelection()!.selectAllChildren(pre); durum.textContent = 'Metin seçildi, kopyalayabilirsiniz.'; }
+    };
   });
 </script>

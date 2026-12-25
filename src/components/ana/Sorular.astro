@@ -1,0 +1,8 @@
+---
+import { icerik, sorular } from '../../data/site';
+const sema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sorular.map((s) => ({ '@type': 'Question', name: s.soru, acceptedAnswer: { '@type': 'Answer', text: s.cevap } })) };
+---
+<section class="bant gece" id="sorular">
+  <div class="sorular-kap"><h2>{icerik.sorular.baslik}</h2><div class="sorular">{sorular.map((s) => <details><summary>{s.soru}</summary><p>{s.cevap}</p></details>)}</div></div>
+  <script type="application/ld+json" set:html={JSON.stringify(sema)} />
+</section>

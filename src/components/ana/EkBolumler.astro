@@ -1,0 +1,7 @@
+---
+import Medya from '../Medya.astro';
+import { bolumler, yol } from '../../data/site';
+let ters = false; // fotoğraf sırayla solda ve sağda
+const l = bolumler.map((b) => ({ ...b, ters: b.medya ? !(ters = !ters) : false }));
+---
+{l.map((b) => <section class:list={['bant', 'ek', { sade: !b.medya, ters: b.ters }]}>{b.medya && <Medya src={b.medya} alt="" oynat={true} />}<div><h2>{b.baslik}</h2><p>{b.metin}</p>{b.dugmeYazi && b.dugmeLink && <a class="dugme" href={yol(b.dugmeLink)}>{b.dugmeYazi}</a>}</div></section>)}

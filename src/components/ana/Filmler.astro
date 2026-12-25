@@ -1,0 +1,8 @@
+---
+import Medya from '../Medya.astro';
+import { filmler, icerik, yol } from '../../data/site';
+---
+<section class="bant turuncu" id="filmler">
+  <h2>{icerik.filmler.baslik}</h2><p class="giris">{icerik.filmler.metin}</p>
+  <div class="filmler">{filmler.map((f) => <figure><Medya src={f.medya} kapak={f.kapak} alt={f.aciklama} oynat={true} /><figcaption>{f.aciklama}{f.indir && <a href={yol(f.indir)} download>İndir</a>}</figcaption></figure>)}</div>
+</section>

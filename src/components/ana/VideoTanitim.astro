@@ -1,0 +1,11 @@
+---
+import { existsSync } from 'node:fs';
+import { icerik, yol } from '../../data/site';
+const ornek = existsSync('public/media/ornek-edit.mp4');
+---
+<section class="bant turuncu" id="video">
+  <div class="ikili video-tanitim">
+    {ornek && <video src={yol('media/ornek-edit.mp4')} poster={yol('media/ornek-edit.webp')} data-arka muted loop playsinline preload="none" aria-label="Hazırlanan bir video örneği"></video>}
+    <div><h2>{icerik.video.baslik}</h2><p class="giris">{icerik.video.metin}</p><a class="dugme koyu" href={yol('video/')}>Videomu hazırla</a></div>
+  </div>
+</section>

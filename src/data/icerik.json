@@ -4,7 +4,8 @@
     "telefon": "0532 783 55 51",
     "eposta": "zafotek@gmail.com",
     "instagram": "",
-    "bolge": "İstanbul ve Tekirdağ"
+    "bolge": "İstanbul ve Tekirdağ",
+    "wpDugme": true
   },
   "intro": {
     "acik": true,
@@ -37,52 +38,399 @@
         "ad": "DJ",
         "medya": "media/3b-dj.webp",
         "metin": "Davetlilerinize uygun müzik. Mutlaka çalınsın ve hiç çalınmasın dediğiniz şarkıları önceden konuşuruz.",
-        "etkinlik": ""
+        "etkinlik": "",
+        "kategori": "dj",
+        "detay": "DJ, davetlilerinizin yaşına ve sevdiği müziğe göre bir akış hazırlar. Karşılamada sakin başlar, yemekte sohbeti bastırmaz, dans zamanı tempoyu yükseltir.\n\nMutlaka çalınmasını ve hiç çalınmamasını istediğiniz şarkıları önceden konuşuruz. Gece boyunca istek alınıp alınmayacağına da siz karar verirsiniz.",
+        "maddeler": "Türkçe pop, 90’lar, yabancı müzik ya da oyun havası\nKarşılama, yemek ve dans için ayrı müzik\nİlk dans, pasta ve takı için sizin seçtiğiniz şarkılar\nÇalınacaklar ve çalınmayacaklar listesi\nTek başına DJ ya da canlı müzikle birlikte"
       },
       {
         "id": "canli-muzik",
         "ad": "Canlı müzik",
         "medya": "media/3b-mikrofon.webp",
         "metin": "Solist ya da müzik grubu. Karşılama, yemek ve eğlence için ayrı ayrı planlanabilir.",
-        "etkinlik": ""
+        "etkinlik": "",
+        "kategori": "canli",
+        "detay": "Canlı müzik karşılamada ve yemekte ortama eşlik edebilir ya da gecenin ana bölümü olabilir. Solist mi, küçük bir grup mu daha uygun, mekâna ve kişi sayısına göre birlikte karar veririz.\n\nSevdiğiniz şarkıları baştan yazın, repertuvar ona göre hazırlansın.",
+        "maddeler": "Solist ya da müzik grubu\nKarşılama ve yemekte sakin bölüm\nDans için hareketli bölüm\nİlk dansta sizin seçtiğiniz şarkı\nDJ ile dönüşümlü program"
       },
       {
         "id": "organizasyon",
         "ad": "Organizasyon",
         "medya": "media/3b-disko.webp",
         "metin": "Etkinliğin akışını sizinle birlikte planlar, müzik, sahne ve teknik ekibi tek elden yönetiriz.",
-        "etkinlik": ""
+        "etkinlik": "",
+        "kategori": "",
+        "detay": "Etkinliğin saat saat akışını sizinle birlikte yazar, müzik, sahne ve teknik ekibi bu akışa göre yönetiriz. Siz tek bir ekiple konuşursunuz.\n\nElektrik, kurulum saati ve ses sınırı gibi mekânla netleşmesi gereken konuları da önceden birlikte belirleriz.",
+        "maddeler": "Saat saat etkinlik akışı\nGiriş, ilk dans, pasta ve takı anlarının planı\nMüzik, ses ve ışık ekibinin yönetimi\nMekânla teknik konuların netleştirilmesi\nEtkinlik günü akışın takibi"
       },
       {
         "id": "teknik",
         "ad": "Ses, ışık ve sahne",
         "medya": "media/3b-hoparlor.webp",
         "metin": "Mekânın büyüklüğüne ve kişi sayısına göre ses sistemi, ışık ve sahne kurulumu.",
-        "etkinlik": ""
+        "etkinlik": "",
+        "kategori": "sahne",
+        "detay": "Ses sistemini mekânın büyüklüğüne ve kişi sayısına göre seçeriz. Arkadaki masa da rahat duyar, öndeki masa rahatsız olmaz.\n\nIşık, sahne ve kurulum yerini planlamak için mekânın birkaç fotoğrafı yeterli olur.",
+        "maddeler": "Ses sistemi ve mikrofon\nDans pisti ve sahne ışığı\nSahne kurulumu\nSalon ya da açık hava için ayrı planlama\nKurulum, ses kontrolü ve söküm"
       },
       {
         "id": "dugun",
         "ad": "Düğün, nişan ve kına",
         "medya": "media/3b-yuzuk.webp",
         "metin": "Girişten ilk dansa, takıdan son şarkıya kadar müziği ve ışığı baştan sona planlarız.",
-        "etkinlik": "Düğün"
+        "etkinlik": "Düğün",
+        "kategori": "dugun",
+        "detay": "Düğünde müzik gecenin akışını belirler. Karşılama, giriş, ilk dans, yemek, takı, pasta ve eğlence bölümlerini tek tek planlarız.\n\nNişan, söz ve kına için de aynı yolu izleriz. Daha küçük bir davette daha sade bir kurulum yeterli olabilir.",
+        "maddeler": "Giriş ve ilk dans için müzik ve ışık\nYemekte sakin, eğlencede hareketli müzik\nHalay ve oyun havası bölümü\nTakı ve pasta için ayrı müzik\nDJ, canlı müzik ya da ikisi birlikte"
       },
       {
         "id": "kurumsal",
         "ad": "Kurumsal etkinlik",
         "medya": "media/3b-logo.webp",
         "metin": "Açılış, lansman, bayi toplantısı ve şirket yemekleri için ses, ışık, sahne ve müzik.",
-        "etkinlik": "Kurumsal etkinlik"
+        "etkinlik": "Kurumsal etkinlik",
+        "kategori": "kurumsal",
+        "detay": "Açılış, lansman, bayi toplantısı ve şirket yemeklerinde konuşmaların net duyulması ve programın saatinde ilerlemesi önemlidir. Sahneyi, sesi ve ışığı programınıza göre hazırlarız.\n\nKonuşma, sunum ve ödül bölümleriyle müzik bölümünü aynı akışta planlarız.",
+        "maddeler": "Konuşma ve sunum için ses sistemi\nSahne ve ışık\nKarşılama ve yemek müziği\nDJ ya da canlı müzik bölümü\nDakika dakika program akışı"
       }
-    ]
+    ],
+    "metin": "Tek tek ya da birlikte. Ayrıntılar için birini seçin."
   },
   "galeri": {
-    "baslik": "Etkinliklerimizden",
-    "liste": []
+    "baslik": "Nasıl bir gece olsun?",
+    "metin": "Beğendiğiniz kareleri kalple işaretleyin, teklif isterken bize gösterin.",
+    "liste": [
+      {
+        "medya": "media/galeri/dugun-ilk-dans.webp",
+        "aciklama": "İlk dans",
+        "kategori": "dugun",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/dj-kabini.webp",
+        "aciklama": "DJ kabini",
+        "kategori": "dj",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/canli-gitar.webp",
+        "aciklama": "Gitarist",
+        "kategori": "canli",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/sahne-isik.webp",
+        "aciklama": "Sahne ışıkları",
+        "kategori": "sahne",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/dugun-isikli-salon.webp",
+        "aciklama": "Işıklarla süslenmiş salon",
+        "kategori": "dugun",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/parti-mumlar.webp",
+        "aciklama": "Mumlar üflenirken",
+        "kategori": "parti",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/nisan-yuzukler.webp",
+        "aciklama": "Çiçek ve yüzükler",
+        "kategori": "nisan",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/kurumsal-lansman.webp",
+        "aciklama": "Lansman gecesi",
+        "kategori": "kurumsal",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/parti-eller.webp",
+        "aciklama": "Dolu bir pist",
+        "kategori": "parti",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/canli-saksafon.webp",
+        "aciklama": "Saksafon",
+        "kategori": "canli",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/dugun-masa.webp",
+        "aciklama": "Çiçekli davet masası",
+        "kategori": "dugun",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/dj-led-ekran.webp",
+        "aciklama": "LED ekran önünde DJ",
+        "kategori": "dj",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/sahne-renkli.webp",
+        "aciklama": "Renkli spotlar",
+        "kategori": "sahne",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/nisan-kahve.webp",
+        "aciklama": "Söz için kahve masası",
+        "kategori": "nisan",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/canli-davul-mikrofon.webp",
+        "aciklama": "Davul ve mikrofon",
+        "kategori": "canli",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/dugun-salon-masasi.webp",
+        "aciklama": "Yuvarlak davet masası",
+        "kategori": "dugun",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/parti-pasta.webp",
+        "aciklama": "Doğum günü pastası",
+        "kategori": "parti",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/kurumsal-gala.webp",
+        "aciklama": "Gala salonu",
+        "kategori": "kurumsal",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/sahne-konfeti.webp",
+        "aciklama": "Konfeti",
+        "kategori": "sahne",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/dj-plak.webp",
+        "aciklama": "Plak çalar",
+        "kategori": "dj",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/dugun-kir.webp",
+        "aciklama": "Kır düğünü",
+        "kategori": "dugun",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/nisan-kina.webp",
+        "aciklama": "Kına süslemesi",
+        "kategori": "nisan",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/canli-davul.webp",
+        "aciklama": "Davul",
+        "kategori": "canli",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/parti-balon.webp",
+        "aciklama": "Balonlar",
+        "kategori": "parti",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/sahne-ses-masasi.webp",
+        "aciklama": "Ses masası",
+        "kategori": "sahne",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/dugun-eller.webp",
+        "aciklama": "Yüzükler ve gelin çiçeği",
+        "kategori": "dugun",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/kurumsal-sofra.webp",
+        "aciklama": "Davet sofrası",
+        "kategori": "kurumsal",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/dj-mikser.webp",
+        "aciklama": "DJ mikseri",
+        "kategori": "dj",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/nisan-maytap.webp",
+        "aciklama": "Maytaplarla kutlama",
+        "kategori": "nisan",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/canli-karsilama.webp",
+        "aciklama": "Karşılamada gitar",
+        "kategori": "canli",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/dugun-nikah.webp",
+        "aciklama": "Nikâh salonu",
+        "kategori": "dugun",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/parti-konfeti.webp",
+        "aciklama": "Renkli konfeti",
+        "kategori": "parti",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/sahne-isik-demeti.webp",
+        "aciklama": "Işık demetleri",
+        "kategori": "sahne",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/dj-pikap.webp",
+        "aciklama": "Pikapta plak",
+        "kategori": "dj",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/dugun-gun-batimi.webp",
+        "aciklama": "Gün batımında çift",
+        "kategori": "dugun",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/canli-nefesli.webp",
+        "aciklama": "Nefesli çalgılar",
+        "kategori": "canli",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/nisan-tektas.webp",
+        "aciklama": "Yüzükler",
+        "kategori": "nisan",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/kurumsal-salon.webp",
+        "aciklama": "Toplantı salonu",
+        "kategori": "kurumsal",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/parti-maytap.webp",
+        "aciklama": "Maytap",
+        "kategori": "parti",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/sahne-isik-perdesi.webp",
+        "aciklama": "Işık perdesi",
+        "kategori": "sahne",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/dugun-cikis.webp",
+        "aciklama": "Konfetili çıkış",
+        "kategori": "dugun",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/dj-sis.webp",
+        "aciklama": "Sisli sahnede DJ",
+        "kategori": "dj",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/canli-bas-gitar.webp",
+        "aciklama": "Bas gitar",
+        "kategori": "canli",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/nisan-el-ele.webp",
+        "aciklama": "El ele",
+        "kategori": "nisan",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/parti-kalabalik.webp",
+        "aciklama": "Eller havada",
+        "kategori": "parti",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/kurumsal-mezuniyet.webp",
+        "aciklama": "Mezuniyet töreni",
+        "kategori": "kurumsal",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/dugun-buket.webp",
+        "aciklama": "Gelin çiçeği",
+        "kategori": "dugun",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/canli-mikrofon.webp",
+        "aciklama": "Solist mikrofonu",
+        "kategori": "canli",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/sahne-spot.webp",
+        "aciklama": "Spot ışığı",
+        "kategori": "sahne",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/canli-keman.webp",
+        "aciklama": "Keman",
+        "kategori": "canli",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/dugun-cicek.webp",
+        "aciklama": "Masa çiçekleri",
+        "kategori": "dugun",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/canli-akustik.webp",
+        "aciklama": "Akustik sahne",
+        "kategori": "canli",
+        "ornek": true
+      },
+      {
+        "medya": "media/galeri/parti-masa.webp",
+        "aciklama": "Parti masası",
+        "kategori": "parti",
+        "ornek": true
+      }
+    ]
   },
   "filmler": {
     "baslik": "Videolarımız",
     "metin": "Etkinliklerimizden kısa filmler.",
+    "liste": []
+  },
+  "takvim": {
+    "baslik": "Yaklaşan etkinlikler",
+    "liste": []
+  },
+  "yorumlar": {
+    "baslik": "Müşterilerimiz ne diyor?",
     "liste": []
   },
   "adimlar": {
@@ -117,5 +465,115 @@
     "baslik": "Tarihiniz belli mi?",
     "metin": "Tarihi, yeri ve kişi sayısını yazın, size teklif gönderelim.",
     "medya": "media/3b-sahne.webp"
+  },
+  "musaitlik": {
+    "acik": true,
+    "baslik": "Tarihinizi seçin",
+    "metin": "Günü işaretleyin, teklif isteğiniz o tarihle açılsın. Uygun olup olmadığımızı size yazalım.",
+    "dolu": []
+  },
+  "video": {
+    "acik": true,
+    "baslik": "Kendi videonuzu hazırlayın",
+    "metin": "Fotoğraflarınızı seçin. Müziğe göre kesilen, yazılı ve efektli bir video birkaç dakikada hazır olsun. Ücretsizdir, fotoğraflarınız cihazınızdan çıkmaz.",
+    "slogan": "DJ, canlı müzik ve organizasyon"
+  },
+  "teklif": {
+    "muzik": "Türkçe pop\n90’lar\nYabancı pop\nHalay ve oyun havası\nRoman havası\nTrakya havaları\nHouse ve kulüp\nTürk sanat müziği\nSlow\nRock",
+    "ek": "Karşılama müziği\nİlk dans şarkısı\nKablosuz mikrofon\nRenkli ışık\nPerde ya da ekran"
+  },
+  "sorular": {
+    "baslik": "Sık sorulanlar",
+    "liste": [
+      {
+        "soru": "Hangi bölgelerde çalışıyorsunuz?",
+        "cevap": "İstanbul ve Tekirdağ’da. Etkinliğiniz başka bir ildeyse de yazın, uygun olup olmadığını söyleyelim."
+      },
+      {
+        "soru": "Fiyat nasıl belirleniyor?",
+        "cevap": "Tarihe, yere, kişi sayısına ve istediğiniz hizmetlere göre değişir. Formu doldurun, etkinliğinize özel teklif gönderelim."
+      },
+      {
+        "soru": "Tarihi ne kadar önceden ayırtmalıyım?",
+        "cevap": "Yaz aylarında hafta sonları erken dolar. Tarihiniz belli olur olmaz yazmanız en iyisidir."
+      },
+      {
+        "soru": "DJ ve canlı müzik birlikte olur mu?",
+        "cevap": "Olur. Sık tercih edilen düzen, karşılama ve yemekte canlı müzik, dans bölümünde DJ’dir."
+      },
+      {
+        "soru": "Şarkıları ben seçebilir miyim?",
+        "cevap": "Evet. Mutlaka çalınmasını ve hiç çalınmamasını istediğiniz şarkıları teklif formuna yazabilirsiniz."
+      },
+      {
+        "soru": "Açık havada etkinlik olur mu?",
+        "cevap": "Olur. Açık alanda elektrik, ses saati ve yağmur ihtimali önceden konuşulmalıdır. Mekân türünü formda seçin, planı ona göre yapalım."
+      },
+      {
+        "soru": "Mekânın kendi ses sistemi varsa ne olur?",
+        "cevap": "Sistemin ne olduğunu öğrenir, yeterliyse kullanır, eksik kalan ekipmanı planlarız."
+      },
+      {
+        "soru": "Hazırladığım videodaki fotoğrafları görüyor musunuz?",
+        "cevap": "Hayır. Video sizin telefonunuzda ya da bilgisayarınızda hazırlanır, fotoğraflarınız bize gönderilmez."
+      }
+    ]
+  },
+  "duyuru": {
+    "acik": false,
+    "metin": "",
+    "link": "teklif/"
+  },
+  "duzen": {
+    "liste": [
+      {
+        "id": "turler",
+        "acik": true
+      },
+      {
+        "id": "hizmetler",
+        "acik": true
+      },
+      {
+        "id": "galeri",
+        "acik": true
+      },
+      {
+        "id": "musaitlik",
+        "acik": true
+      },
+      {
+        "id": "filmler",
+        "acik": true
+      },
+      {
+        "id": "takvim",
+        "acik": true
+      },
+      {
+        "id": "video",
+        "acik": true
+      },
+      {
+        "id": "yorumlar",
+        "acik": true
+      },
+      {
+        "id": "bolumler",
+        "acik": true
+      },
+      {
+        "id": "adimlar",
+        "acik": true
+      },
+      {
+        "id": "sorular",
+        "acik": true
+      },
+      {
+        "id": "blog",
+        "acik": true
+      }
+    ]
   }
 }

@@ -1,54 +1,61 @@
 ---
 import '@fontsource-variable/montserrat';
 import '../styles/site.css';
+import '../styles/bolumler.css';
+import '../styles/ay.css';
 import { ClientRouter } from 'astro:transitions';
 import Logo from '../components/Logo.astro';
 import Reklam from '../components/Reklam.astro';
-import { icerik, iletisim, yol } from '../data/site';
-const { baslik, aciklama, gorsel = 'og.jpg' } = Astro.props;
-const mutlak = (p: string) => (Astro.site ? new URL(yol(p), Astro.site).href : yol(p));
-const menu = [['Hizmetler', '#hizmetler'], ...(icerik.galeri.liste.length ? [['Galeri', '#galeri']] : []), ...(icerik.filmler.liste.length ? [['Videolar', '#filmler']] : []), ['Blog', 'blog/'], ['Teklif al', 'teklif/']];
-const kurum = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Zafotek Presents', description: 'DJ, canlı müzik ve organizasyon', areaServed: iletisim.bolge ? iletisim.bolge.split(/,| ve /).map((b) => b.trim()).filter(Boolean) : undefined, telephone: iletisim.telefon || undefined, email: iletisim.eposta || undefined, logo: mutlak('apple-touch-icon.png') };
+import { duzen, galeri, hizmetler, icerik, iletisim, mesajLinki, musaitlik, telLinki, yol } from '../data/site';
+// cubuk: telefonda alttaki Ara / WhatsApp / Teklif al çubuğu ve bilgisayardaki sabit WhatsApp düğmesi
+const { baslik, aciklama, gorsel = 'og.jpg', cubuk = true } = Astro.props;
+const mutlak = (p: string) => (Astro.site ? new URL(yol(p), Astro.site).href : yol(p)), burada = Astro.url.pathname;
+const tarih = musaitlik.acik && duzen.includes('musaitlik');
+const menu = [['Hizmetler', '#hizmetler'], ...(galeri.liste.length ? [['Galeri', 'galeri/']] : []), ...(tarih ? [['Takvim', '#musaitlik']] : []), ...(icerik.video.acik ? [['Video hazırla', 'video/']] : []), ['Blog', 'blog/'], ['Teklif al', 'teklif/']];
+const acik = (h: string) => (h.endsWith('/') ? burada.startsWith(yol(h)) : h === '#hizmetler' && burada.startsWith(yol('hizmetler/')));
+const sosyal = [[iletisim.instagram && `https://www.instagram.com/${iletisim.instagram}/`, 'Instagram'], [iletisim.tiktok && `https://www.tiktok.com/@${iletisim.tiktok}`, 'TikTok'], [iletisim.youtube, 'YouTube'], [iletisim.facebook, 'Facebook']].filter(([a]) => a);
+const kurum = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Zafotek Presents', url: mutlak(''), description: 'DJ, canlı müzik ve organizasyon', areaServed: iletisim.bolge ? iletisim.bolge.split(/,| ve /).map((b) => b.trim()).filter(Boolean) : undefined, telephone: iletisim.telefon || undefined, email: iletisim.eposta || undefined, logo: mutlak('apple-touch-icon.png'), sameAs: sosyal.length ? sosyal.map(([a]) => a) : undefined };
+const { duyuru } = icerik, wp = iletisim.whatsapp && iletisim.wpDugme !== false;
 ---
 <!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{baslik}</title><meta name="description" content={aciklama} />
   <meta name="theme-color" content="#0e1b3d" /><link rel="icon" href={yol('favicon.svg')} type="image/svg+xml" /><link rel="apple-touch-icon" href={yol('apple-touch-icon.png')} />
-  {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />}
+  <link rel="sitemap" href={yol('sitemap.xml')} />
+  {Astro.site && <link rel="canonical" href={new URL(burada, Astro.site).href} />}
   <meta property="og:title" content={baslik} /><meta property="og:description" content={aciklama} /><meta property="og:image" content={mutlak(gorsel)} /><meta property="og:locale" content="tr_TR" /><meta property="og:type" content="website" /><meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json" set:html={JSON.stringify(kurum)} />
   <ClientRouter />
 </head>
-<body>
+<body class:list={{ 'cubuklu': cubuk }}>
   <a class="atla" href="#icerik">İçeriğe geç</a>
+  {duyuru.acik && duyuru.metin && <p class="duyuru">{duyuru.link ? <a href={yol(duyuru.link)}>{duyuru.metin}</a> : duyuru.metin}</p>}
   <header class="ust">
     <a class="marka" href={yol()} aria-label="Zafotek Presents ana sayfa"><Logo /></a>
     <button class="menu-dugme" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
     <nav id="menu" aria-label="Ana menü">
-      {menu.map(([ad, h]) => <a href={yol(h)} class:list={[{ vurgu: h === 'teklif/' }]} aria-current={h.endsWith('/') && Astro.url.pathname.startsWith(yol(h)) ? 'page' : undefined}>{ad}</a>)}
+      {menu.map(([ad, h]) => <a href={yol(h)} class:list={[{ vurgu: h === 'teklif/' }]} aria-current={acik(h) ? 'page' : undefined}>{ad}</a>)}
       <button class="ses" type="button" data-ses-dugme hidden>Sesi kapat</button>
     </nav>
   </header>
   <slot name="once" />
   <main id="icerik"><slot /></main>
   <footer class="alt">
-    <Logo />
-    <p>DJ, canlı müzik ve organizasyon{iletisim.bolge && `, ${iletisim.bolge}`}.</p>
-    <nav aria-label="Alt menü">
-      {menu.map(([ad, h]) => <a href={yol(h)}>{ad}</a>)}
-      {iletisim.telefon && <a href={`tel:${iletisim.telefon.replace(/\s/g, '')}`}>{iletisim.telefon}</a>}
-      {iletisim.whatsapp && <a href={`https://wa.me/${iletisim.whatsapp}`}>WhatsApp</a>}
+    <div><Logo /><p>DJ, canlı müzik ve organizasyon{iletisim.bolge && `, ${iletisim.bolge}`}.</p></div>
+    <nav aria-label="Hizmetler"><h2>Hizmetler</h2>{hizmetler.map((h) => <a href={yol(`hizmetler/${h.id}/`)}>{h.ad}</a>)}</nav>
+    <nav aria-label="Sayfalar"><h2>Site</h2>{menu.slice(1).map(([ad, h]) => <a href={yol(h)}>{ad}</a>)}{duzen.includes('sorular') && <a href={yol('#sorular')}>Sık sorulanlar</a>}</nav>
+    <nav aria-label="İletişim"><h2>İletişim</h2>
+      {iletisim.telefon && <a href={telLinki}>{iletisim.telefon}</a>}
+      {iletisim.whatsapp && <a href={mesajLinki}>WhatsApp</a>}
       {iletisim.eposta && <a href={`mailto:${iletisim.eposta}`}>{iletisim.eposta}</a>}
-      {iletisim.instagram && <a href={`https://www.instagram.com/${iletisim.instagram}/`}>Instagram</a>}
-      {iletisim.tiktok && <a href={`https://www.tiktok.com/@${iletisim.tiktok}`}>TikTok</a>}
-      {iletisim.youtube && <a href={iletisim.youtube}>YouTube</a>}
-      {iletisim.facebook && <a href={iletisim.facebook}>Facebook</a>}
+      {sosyal.map(([a, ad]) => <a href={a as string}>{ad}</a>)}
     </nav>
     <small>© {new Date().getFullYear()} Zafotek Presents</small>
   </footer>
-  {iletisim.whatsapp && iletisim.wpDugme !== false && !Astro.url.pathname.includes('/teklif') && <a class="wp" href={`https://wa.me/${iletisim.whatsapp}?text=${encodeURIComponent('Merhaba, etkinliğim için bilgi almak istiyorum.')}`} target="_blank" rel="noopener">WhatsApp’tan yaz</a>}
+  {cubuk && wp && <a class="wp" href={mesajLinki} target="_blank" rel="noopener">WhatsApp’tan yaz</a>}
+  {cubuk && <nav class="cubuk" aria-label="Hızlı iletişim">{iletisim.telefon && <a href={telLinki}>Ara</a>}{wp && <a class="yesil" href={mesajLinki} target="_blank" rel="noopener">WhatsApp</a>}<a class="teklif-al" href={yol('teklif/')}>Teklif al</a></nav>}
   <Reklam />
   <script>
     import { sesAcik, sesAyarla, gecisSesi } from '../lib/ses';
@@ -59,8 +66,9 @@ const kurum = { '@context': 'https://schema.org', '@type': 'Organization', name:
       const ayar = (a: boolean) => { m.setAttribute('aria-expanded', String(a)); n.classList.toggle('acik', a); m.textContent = a ? 'Kapat' : 'Menü'; };
       m.onclick = () => ayar(m.getAttribute('aria-expanded') !== 'true');
       n.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => ayar(false)));
-      // aynı anda tek film çalsın
-      document.querySelectorAll<HTMLVideoElement>('video[data-arka]').forEach((x) => { x.muted = true; if (matchMedia('(prefers-reduced-motion: reduce)').matches) { x.autoplay = false; x.pause(); } else x.play().catch(() => {}); });
+      // arka plan videoları yalnızca ekrandayken oynar; aynı anda tek film sesli çalar
+      const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches, izle = new IntersectionObserver((l) => l.forEach((x) => { const v = x.target as HTMLVideoElement; if (x.isIntersecting && !sakin) v.play().catch(() => {}); else v.pause(); }), { rootMargin: '120px' });
+      document.querySelectorAll<HTMLVideoElement>('video[data-arka]').forEach((x) => { x.muted = true; if (sakin) x.autoplay = false; izle.observe(x); });
       const v = [...document.querySelectorAll<HTMLVideoElement>('main video[controls]')]; v.forEach((x) => (x.onplay = () => v.forEach((y) => y !== x && y.pause())));
     });
     document.addEventListener('astro:before-preparation', (e) => { const o = e as unknown as { from: URL; to: URL }; if (o.from.pathname !== o.to.pathname) gecisSesi(); });

@@ -1,0 +1,62 @@
+---
+// Galeri karesini büyük gösteren pencere: ok tuşları, kaydırma, beğenme, bu tarzda teklif isteme.
+import Kalp from './Kalp.astro';
+import { KATEGORILER } from '../lib/kategoriler.js';
+import { yol } from '../data/site';
+---
+<dialog id="buyut" aria-label="Galeri" data-teklif={yol('teklif/')} data-kategoriler={JSON.stringify(Object.fromEntries(KATEGORILER.map((k) => [k.id, k.teklif])))}>
+  <div class="buyut-ust"><p class="buyut-sayac" aria-live="polite"></p><button class="begen" type="button" aria-pressed="false"><Kalp /><span>Beğen</span></button><button class="buyut-kapat" type="button">Kapat</button></div>
+  <div class="buyut-sahne"></div>
+  <button class="buyut-git geri" type="button" aria-label="Önceki kare">‹</button><button class="buyut-git ileri" type="button" aria-label="Sonraki kare">›</button>
+  <div class="buyut-alt"><p class="buyut-ad"></p><a class="dugme" href={yol('teklif/')}>Bu tarzda teklif al</a></div>
+</dialog>
+<script>
+  import { begen, begeniler } from '../lib/begeni.js';
+  import { el } from '../lib/el.js';
+
+  let liste: HTMLElement[] = [], sira = 0;
+  const pencere = () => document.getElementById('buyut') as HTMLDialogElement;
+
+  function goster(yeni: number) {
+    const d = pencere(); sira = (yeni + liste.length) % liste.length;
+    const li = liste[sira], b = li.querySelector<HTMLElement>('.kare-ac')!, { src, tur, ad = '' } = b.dataset;
+    d.querySelector('.buyut-sahne')!.replaceChildren(
+      tur === 'video' ? el('video', { src, controls: true, autoplay: true, playsInline: true })
+        : tur === 'youtube' ? el('iframe', { src, title: ad || 'Video', allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowFullscreen: true })
+          : el('img', { src, alt: ad, draggable: false }));
+    d.querySelector('.buyut-sayac')!.textContent = `${sira + 1} / ${liste.length}`;
+    d.querySelector('.buyut-ad')!.textContent = ad;
+    const secim = JSON.parse(d.dataset.kategoriler!)[li.dataset.kategori ?? ''] as string | undefined, p = new URLSearchParams(secim);
+    d.querySelector<HTMLAnchorElement>('.buyut-alt .dugme')!.href = d.dataset.teklif + (secim ? `?${p}` : '');
+    d.querySelectorAll<HTMLElement>('.buyut-git').forEach((x) => (x.hidden = liste.length < 2));
+    for (const y of [1, -1]) { const k = liste[(sira + y + liste.length) % liste.length].querySelector<HTMLElement>('.kare-ac')!; if (k.dataset.tur === 'foto') new Image().src = k.dataset.src!; }
+    isaretle();
+  }
+  function isaretle() {
+    const l = begeniler();
+    document.querySelectorAll<HTMLElement>('.izgara [data-kare]').forEach((li) => li.querySelector('.begen')!.setAttribute('aria-pressed', String(l.includes(li.dataset.kare!))));
+    const d = pencere(); if (!d?.open || !liste[sira]) return;
+    const b = d.querySelector('.begen')!, var_ = l.includes(liste[sira].dataset.kare!); b.setAttribute('aria-pressed', String(var_)); b.querySelector('span')!.textContent = var_ ? 'Beğenildi' : 'Beğen';
+  }
+  function kur() {
+    const d = pencere(); if (!d) return;
+    document.querySelectorAll<HTMLElement>('.izgara').forEach((g) => (g.onclick = (e) => {
+      const h = e.target as HTMLElement, li = h.closest<HTMLElement>('[data-kare]'); if (!li) return;
+      if (h.closest('.begen')) return begen(li.dataset.kare!);
+      if (!h.closest('.kare-ac')) return;
+      liste = [...g.querySelectorAll<HTMLElement>('[data-kare]:not([hidden])')]; d.showModal(); goster(liste.indexOf(li));
+    }));
+    const git = (n: number) => liste.length > 1 && goster(sira + n);
+    d.querySelector<HTMLElement>('.geri')!.onclick = () => git(-1); d.querySelector<HTMLElement>('.ileri')!.onclick = () => git(1);
+    d.querySelector<HTMLElement>('.begen')!.onclick = () => begen(liste[sira].dataset.kare!);
+    d.querySelector<HTMLElement>('.buyut-kapat')!.onclick = () => d.close();
+    d.onkeydown = (e) => { if ((e.target as HTMLElement).tagName === 'VIDEO') return; if (e.key === 'ArrowLeft') git(-1); if (e.key === 'ArrowRight') git(1); };
+    d.onclose = () => { d.querySelector('.buyut-sahne')!.replaceChildren(); liste[sira]?.querySelector<HTMLElement>('.kare-ac')?.focus(); };
+    // parmakla kaydırma, boşluğa basınca kapanma
+    const s = d.querySelector<HTMLElement>('.buyut-sahne')!; let x0: number | null = null, y0 = 0;
+    s.onpointerdown = (e) => { x0 = e.clientX; y0 = e.clientY; };
+    s.onpointerup = (e) => { if (x0 === null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) git(dx < 0 ? 1 : -1); else if (e.target === s && Math.abs(dx) < 8) d.close(); };
+    isaretle();
+  }
+  document.addEventListener('astro:page-load', kur); document.addEventListener('begeni', isaretle);
+</script>

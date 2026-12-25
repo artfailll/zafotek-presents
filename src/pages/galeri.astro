@@ -1,0 +1,53 @@
+---
+import Taban from '../layouts/Taban.astro';
+import Izgara from '../components/Izgara.astro';
+import Buyut from '../components/Buyut.astro';
+import { KATEGORILER } from '../lib/kategoriler.js';
+import { galeri, iletisim, ornekVar, yol } from '../data/site';
+const say = (id: string) => galeri.liste.filter((g) => g.kategori === id).length, dolu = KATEGORILER.filter((k) => say(k.id));
+---
+<Taban baslik="Galeri | Zafotek Presents" aciklama={`Düğün, kına, DJ, canlı müzik, sahne ve kurumsal etkinlik fikirleri. ${iletisim.bolge}.`}>
+  <section class="bant beyaz ilk galeri-sayfa">
+    <h1>Galeri</h1>
+    <p class="giris">{galeri.metin}{ornekVar(galeri.liste) && <small>Fotoğraflar örnek amaçlıdır.</small>}</p>
+    <div class="secilenler" hidden><p></p><button class="dugme koyu" type="button">Bütün galeriyi göster</button></div>
+    <div class="suzgec" role="group" aria-label="Galeriyi süz">
+      <button type="button" data-suz="" aria-pressed="true">Hepsi <span>{galeri.liste.length}</span></button>
+      {dolu.map((k) => <button type="button" data-suz={k.id} aria-pressed="false">{k.ad} <span>{say(k.id)}</span></button>)}
+      <button type="button" data-suz="begeni" aria-pressed="false" hidden>Beğendiklerim <span></span></button>
+    </div>
+    <p class="suzgec-sonuc gizli-yazi" role="status"></p>
+    <Izgara liste={galeri.liste} hemen={2} />
+    {!galeri.liste.length && <p>Galeriye henüz fotoğraf eklenmedi.</p>}
+  </section>
+  <div class="begeni-serit" hidden><p></p><a class="dugme" href={yol('teklif/')}>Teklife ekle</a></div>
+  <Buyut />
+</Taban>
+<script>
+  import { begeniler } from '../lib/begeni.js';
+  let secili = '', paylasilan: string[] = [];
+  const S = <T extends HTMLElement>(s: string) => document.querySelector<T>('.galeri-sayfa ' + s)!;
+
+  function suz() {
+    if (!document.querySelector('.galeri-sayfa')) return;
+    const kareler = [...document.querySelectorAll<HTMLElement>('.izgara [data-kare]')], var_ = new Set(kareler.map((x) => x.dataset.kare!)), begenilen = begeniler().filter((x) => var_.has(x));
+    if (secili === 'begeni' && !begenilen.length) secili = '';
+    const uygun = (x: HTMLElement) => (paylasilan.length ? paylasilan.includes(x.dataset.kare!) : secili === 'begeni' ? begenilen.includes(x.dataset.kare!) : !secili || x.dataset.kategori === secili);
+    let n = 0; kareler.forEach((x) => { x.hidden = !uygun(x); if (!x.hidden) n++; });
+    document.querySelectorAll<HTMLElement>('[data-suz]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.suz === secili)));
+    const b = S('[data-suz=begeni]'); b.hidden = !begenilen.length; b.querySelector('span')!.textContent = String(begenilen.length);
+    S('.suzgec-sonuc').textContent = `${n} kare gösteriliyor.`;
+    S('.suzgec').hidden = paylasilan.length > 0; S('.secilenler').hidden = !paylasilan.length; S('.secilenler p').textContent = `Seçilen ${n} kare`;
+    const serit = document.querySelector<HTMLElement>('.begeni-serit')!; serit.hidden = !begenilen.length || paylasilan.length > 0; serit.querySelector('p')!.textContent = `${begenilen.length} kare beğendiniz.`;
+  }
+  document.addEventListener('astro:page-load', () => {
+    if (!document.querySelector('.galeri-sayfa')) return;
+    const q = new URLSearchParams(location.search), k = q.get('kategori') ?? '';
+    secili = document.querySelector(`[data-suz="${CSS.escape(k)}"]`) ? k : '';
+    paylasilan = (q.get('secim') ?? '').split(',').filter((x) => document.querySelector(`[data-kare="${CSS.escape(x)}"]`)); // teklif mesajındaki bağlantıdan gelir
+    document.querySelectorAll<HTMLElement>('[data-suz]').forEach((b) => (b.onclick = () => { secili = b.dataset.suz!; suz(); history.replaceState(history.state, '', secili && secili !== 'begeni' ? `?kategori=${secili}` : location.pathname); }));
+    S('.secilenler button').onclick = () => { paylasilan = []; history.replaceState(history.state, '', location.pathname); suz(); };
+    suz();
+  });
+  document.addEventListener('begeni', suz);
+</script>

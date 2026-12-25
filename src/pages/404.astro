@@ -1,5 +1,11 @@
 ---
 import Taban from '../layouts/Taban.astro';
-import { yol } from '../data/site';
+import { galeri, yol } from '../data/site';
 ---
-<Taban baslik="Sayfa bulunamadı | Zafotek Presents" aciklama="Aradığınız sayfa bulunamadı."><section class="bant dar"><h1>Sayfa bulunamadı</h1><p>Aradığınız sayfa kaldırılmış ya da adresi değişmiş olabilir.</p><p><a class="dugme" href={yol()}>Ana sayfaya dön</a></p></section></Taban>
+<Taban baslik="Sayfa bulunamadı | Zafotek Presents" aciklama="Aradığınız sayfa bulunamadı.">
+  <section class="bant ilk">
+    <h1>Sayfa bulunamadı</h1>
+    <p class="giris">Aradığınız sayfa kaldırılmış ya da adresi değişmiş olabilir.</p>
+    <p class="dugmeler"><a class="dugme" href={yol()}>Ana sayfaya dön</a>{galeri.liste.length > 0 && <a class="dugme ince" href={yol('galeri/')}>Galeriye bak</a>}</p>
+  </section>
+</Taban>

@@ -4,8 +4,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "node scripts/kucult.mjs && astro dev",
+    "build": "node scripts/kucult.mjs && astro build",
     "preview": "astro preview",
     "muzik": "node scripts/muzik.mjs",
     "video": "node scripts/video.mjs",
@@ -14,6 +14,8 @@
   },
   "dependencies": {
     "@fontsource-variable/montserrat": "^6.0.0",
+    "@fontsource/great-vibes": "^6.0.0",
+    "@mediabunny/aac-encoder": "^1.66.8",
     "astro": "^7.5.3",
     "mediabunny": "^1.66.8"
   },

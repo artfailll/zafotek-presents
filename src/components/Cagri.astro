@@ -1,0 +1,6 @@
+---
+import Medya from './Medya.astro';
+import { icerik, yol } from '../data/site';
+const { cagri } = icerik, { sorgu = '' } = Astro.props;
+---
+<section class="cagri"><Medya src={cagri.medya} /><div><h2>{cagri.baslik}</h2><p>{cagri.metin}</p><a class="dugme" href={yol('teklif/' + sorgu)}>Teklif al</a></div></section>

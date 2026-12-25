@@ -1,0 +1,24 @@
+---
+// Galeri kareleri. Tıklanınca Buyut.astro'daki pencerede açılır.
+// hemen: beklemeden yüklenecek ilk kare sayısı.
+// mozaik: en çok kaç kare gösterileceği. Boşluk kalmasın diye 9, 6 ya da 4 karelik hazır bir düzene oturur.
+import Medya from './Medya.astro';
+import Kalp from './Kalp.astro';
+import { kareKimligi } from '../lib/kategoriler.js';
+import { olcu, video, yol, youtube, type Galeri } from '../data/site';
+const { liste: hepsi, mozaik = 0, hemen = 0 } = Astro.props as { liste: Galeri[]; mozaik?: number; hemen?: number };
+const n = mozaik ? ([9, 6, 4].find((x) => x <= Math.min(hepsi.length, mozaik)) ?? hepsi.length) : hepsi.length, liste = hepsi.slice(0, n);
+---
+<ul class={mozaik ? `izgara mozaik m${n}` : 'izgara'}>
+  {liste.map((g, i) => {
+    const o = olcu(g.medya), yt = youtube(g.medya), v = !yt && video(g.medya), ad = g.aciklama || 'Galeri karesi';
+    return (
+      <li data-kare={yt || kareKimligi(g.medya)} data-kategori={g.kategori} style={`--o:${(o ? o.w / o.h : 1.5).toFixed(3)}`}>
+        <button class="kare-ac" type="button" data-src={yt ? `https://www.youtube-nocookie.com/embed/${yt}?rel=0&autoplay=1` : yol(g.medya)} data-tur={yt ? 'youtube' : v ? 'video' : 'foto'} data-ad={g.aciklama} aria-label={`${ad}, büyüt`}>
+          {v ? <video src={yol(g.medya) + '#t=0.5'} muted playsinline preload="metadata" tabindex="-1"></video> : <Medya src={g.medya} alt="" boyut="(min-width: 900px) 30vw, 50vw" hemen={i < hemen} />}
+          {(v || yt) && <span class="kare-oynat" aria-hidden="true"></span>}
+        </button>
+        <button class="begen" type="button" aria-pressed="false" aria-label={`${ad}, beğen`}><Kalp /></button>
+      </li>);
+  })}
+</ul>

@@ -1,0 +1,12 @@
+---
+import Izgara from '../Izgara.astro';
+import Buyut from '../Buyut.astro';
+import { galeri, ornekVar, yol } from '../../data/site';
+---
+<section class="bant beyaz" id="galeri">
+  <h2>{galeri.baslik}</h2>
+  <p class="giris alt-baslik">{galeri.metin}{ornekVar(galeri.liste.slice(0, 9)) && <small>Fotoğraflar örnek amaçlıdır.</small>}</p>
+  <Izgara liste={galeri.liste} mozaik={9} />
+  {galeri.liste.length > 3 && <p class="bant-son"><a class="dugme koyu" href={yol('galeri/')}>Bütün galeri ({galeri.liste.length} kare)</a></p>}
+</section>
+<Buyut />

@@ -1,0 +1,8 @@
+---
+import { TURLER } from '../../lib/turler.js';
+import { yol } from '../../data/site';
+---
+<section class="bant turuncu turler" id="turler">
+  <h2>Ne planlıyorsunuz?</h2>
+  <ul>{TURLER.map((t) => <li><a href={yol(`teklif/?tur=${encodeURIComponent(t)}`)}>{t}</a></li>)}</ul>
+</section>

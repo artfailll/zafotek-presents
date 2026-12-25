@@ -1,9 +1,9 @@
 ---
 import Medya from './Medya.astro';
 import { yol } from '../data/site';
-const { yazi } = Astro.props;
+const { yazi, baslik: B = 'h3' } = Astro.props;
 ---
 <a class="yazi-kart" href={yol(`blog/${yazi.id}/`)}>
-  <Medya src={yazi.data.medya} />
-  <span>{yazi.data.konu}</span><h3>{yazi.data.baslik}</h3><p>{yazi.data.ozet}</p>
+  <Medya src={yazi.data.medya} boyut="(min-width: 700px) 46vw, 100vw" />
+  <span>{yazi.data.konu}</span><B>{yazi.data.baslik}</B><p>{yazi.data.ozet}</p>
 </a>

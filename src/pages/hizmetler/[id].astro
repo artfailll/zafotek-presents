@@ -1,0 +1,32 @@
+---
+import Taban from '../../layouts/Taban.astro';
+import Medya from '../../components/Medya.astro';
+import Izgara from '../../components/Izgara.astro';
+import Buyut from '../../components/Buyut.astro';
+import Cagri from '../../components/Cagri.astro';
+import { galeri, hizmetler, iletisim, ornekVar, satirlar, video, yol, youtube, type Hizmet } from '../../data/site';
+export const getStaticPaths = () => hizmetler.map((h) => ({ params: { id: h.id }, props: { h } }));
+const { h } = Astro.props as { h: Hizmet };
+const kategoriler = h.id === 'dugun' ? ['dugun', 'nisan'] : [h.kategori], kareler = galeri.liste.filter((g) => (h.kategori ? kategoriler.includes(g.kategori) : true)).slice(0, 6);
+const maddeler = satirlar(h.maddeler), sorgu = `?hizmet=${h.id}`, digerleri = hizmetler.filter((x) => x.id !== h.id);
+---
+<Taban baslik={`${h.ad} | ${iletisim.bolge ? iletisim.bolge + ' | ' : ''}Zafotek Presents`} aciklama={h.metin} gorsel={h.medya && !video(h.medya) && !youtube(h.medya) ? h.medya : undefined}>
+  <section class="kahraman hizmet-bas">
+    <Medya src={h.medya} hemen={true} />
+    <div><h1>{h.ad}</h1><p>{h.metin}</p><p class="dugmeler"><a class="dugme" href={yol('teklif/' + sorgu)}>Teklif al</a>{iletisim.telefon && <a class="dugme ince" href={`tel:${iletisim.telefon.replace(/\s/g, '')}`}>{iletisim.telefon}</a>}</p></div>
+  </section>
+  {(h.detay || maddeler.length > 0) && (
+    <section class="bant"><div class="ikili hizmet-detay">
+      <div class="giris">{satirlar(h.detay).map((p) => <p>{p}</p>)}</div>
+      {maddeler.length > 0 && <div><h2>Neler olabilir?</h2><ul>{maddeler.map((m) => <li>{m}</li>)}</ul></div>}
+    </div></section>
+  )}
+  {kareler.length > 0 && (
+    <section class="bant beyaz"><h2>Fikir almak için</h2>
+      <p class="giris alt-baslik">Beğendiklerinizi kalple işaretleyin.{ornekVar(kareler) && <small>Fotoğraflar örnek amaçlıdır.</small>}</p>
+      <Izgara liste={kareler} mozaik={6} /><p class="bant-son"><a class="dugme koyu" href={yol('galeri/' + (h.kategori ? `?kategori=${h.kategori}` : ''))}>Daha fazlası</a></p></section>
+  )}
+  <section class="bant gece diger"><h2>Diğer hizmetler</h2><ul>{digerleri.map((x) => <li><a href={yol(`hizmetler/${x.id}/`)}><Medya src={x.medya} boyut="(min-width: 900px) 20vw, 50vw" /><strong>{x.ad}</strong></a></li>)}</ul></section>
+  <Cagri sorgu={sorgu} />
+  <Buyut />
+</Taban>

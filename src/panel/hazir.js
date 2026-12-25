@@ -1,15 +1,4 @@
-// Hazır yazılar ve otomatik yazı düzeltme. Yapay zekâ kullanmaz; hepsi aşağıdaki listelerden gelir.
-export const TURLER = {
-  dugun: { ad: 'Düğün', baslik: ['Rüya gibi', 'Bu gece bizim', 'Evet dedik'], alt: ['bir düğün', 'düğün gecesi', 've dans başladı'], yazilar: ['İlk dans', 'Pist hiç boş kalmadı', 'Canlı müzik', 'Işıklar altında', 'Son şarkıya kadar', 'Herkes pistte', 'Unutulmaz bir gece'] },
-  nisan: { ad: 'Nişan ve söz', baslik: ['İlk adım', 'Yüzükler takıldı'], alt: ['nişan gecesi', 'kutlama başladı'], yazilar: ['Aileler bir arada', 'Yüzük anı', 'Müzik bizden', 'Dans zamanı', 'Mutluluk karesi', 'Gece uzadı', 'Nice yıllara'] },
-  kina: { ad: 'Kına gecesi', baslik: ['Kına gecesi', 'Kınalar yakıldı'], alt: ['başlıyor', 'gece bizim'], yazilar: ['Gelin geliyor', 'Halay başladı', 'Mumlar yandı', 'Oyun havası', 'Herkes pistte', 'Eller havaya', 'Güzel bir anı'] },
-  parti: { ad: 'DJ gecesi ve parti', baslik: ['DJ sahnede', 'Sesi aç', 'Gece başlıyor'], alt: ['pist hazır', 'pist senin', 'hazır mısın?'], yazilar: ['Bas geliyor', 'Eller havaya', 'Işıklar yandı', 'Durmak yok', 'Bir şarkı daha', 'Pist dolu', 'Sabaha kadar'] },
-  konser: { ad: 'Canlı müzik ve konser', baslik: ['Canlı müzik', 'Sahne hazır'], alt: ['sahnede', 'müzik başlıyor'], yazilar: ['Mikrofon açık', 'Hep bir ağızdan', 'Sahne ışıkları', 'En sevilen şarkılar', 'Canlı performans', 'Bir şarkı daha', 'Alkış sizin'] },
-  kurumsal: { ad: 'Kurumsal etkinlik', baslik: ['Kurumsal', 'Şirket gecesi'], alt: ['etkinlik', 'başlıyor'], yazilar: ['Sahne ve ışık', 'Ses sistemi', 'Dakika dakika akış', 'Kurulum tamam', 'Açılış anı', 'Gala gecesi', 'Teşekkürler'] },
-  dogumgunu: { ad: 'Doğum günü', baslik: ['İyi ki doğdun', 'Mutlu yıllar'], alt: ['kutlama başlasın', 'parti zamanı'], yazilar: ['Pasta geliyor', 'Dilek tut', 'Müzik bizden', 'Dans zamanı', 'Dostlar bir arada', 'Bol kahkaha', 'Nice yaşlara'] },
-  mezuniyet: { ad: 'Mezuniyet', baslik: ['Mezun olduk', 'Kepler havaya'], alt: ['kutlama başladı', 'gece bizim'], yazilar: ['Yıllar geçti', 'Son bir dans', 'Birlikte başardık', 'Pist bizim', 'Sesi aç', 'Hatıra kalsın', 'Yolun açık olsun'] },
-  genel: { ad: 'Genel tanıtım', baslik: ['DJ, canlı müzik', 'Etkinliğiniz mi var?'], alt: ['ve organizasyon', 'Bize yazın'], yazilar: ['DJ', 'Canlı müzik', 'Ses, ışık ve sahne', 'Düğün ve nişan', 'Kurumsal etkinlik', 'İstanbul ve Tekirdağ', 'Tarihinizi ayırtın'] },
-};
+// Hazır reklam yazıları ve otomatik yazı düzeltme. Yapay zekâ kullanmaz; hepsi aşağıdaki listelerden gelir.
 export const REKLAMLAR = [
   ['Tarih ayırtma', 'Tarihinizi şimdi ayırtın', 'Düğün, nişan ya da şirket etkinliğinizin tarihini ve yerini yazın, size teklif gönderelim.'], ['Düğün sezonu', 'Düğün tarihiniz belli mi?', 'DJ, canlı müzik, ses ve ışık için tarihi ve mekânı yazın, size teklif gönderelim.'],
   ['Kına gecesi', 'Kına geceniz için hazırız', 'DJ, ses, ışık ve sahne için tarihi ve kişi sayısını yazın.'], ['Yılbaşı', 'Yeni yıla müzikle girin', 'Yılbaşı geceniz için DJ ve canlı müzik programını birlikte hazırlayalım.'],

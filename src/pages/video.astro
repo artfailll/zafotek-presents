@@ -1,0 +1,33 @@
+---
+import '@fontsource/great-vibes/latin-400.css';
+import '@fontsource/great-vibes/latin-ext-400.css';
+import '../edit/edit.css';
+import { existsSync } from 'node:fs';
+import Taban from '../layouts/Taban.astro';
+import { galeri, icerik, iletisim, olcu, video, yol, youtube } from '../data/site';
+const { video: v } = icerik, ornekler = galeri.liste.filter((g) => !video(g.medya) && !youtube(g.medya)).map((g) => ({ url: yol(g.medya), kategori: g.kategori, oran: olcu(g.medya) ? olcu(g.medya).w / olcu(g.medya).h : 1.5 }));
+const ornek = existsSync('public/media/ornek-edit.mp4') ? yol('media/ornek-edit.mp4') : '';
+---
+<Taban baslik="Fotoğraflardan video hazırla | Zafotek Presents" aciklama={v.metin} cubuk={false}>
+  <section class="bant ilk video-sayfa">
+    <h1>{v.baslik}</h1>
+    <p class="giris">{v.metin}</p>
+    <div id="edit" data-kok={yol()} data-ornekler={JSON.stringify(ornekler)} data-ornek-video={ornek} data-slogan={v.slogan} data-telefon={iletisim.telefon} data-teklif={yol('teklif/')}><noscript>Video hazırlamak için tarayıcınızda JavaScript açık olmalı.</noscript></div>
+    <p class="video-not">Videonun sonunda küçük bir Zafotek logosu yer alır. Yalnızca kullanım hakkı sizde olan fotoğraf ve müzikleri ekleyin.</p>
+  </section>
+</Taban>
+<script>
+  import { editKur, yeniDurum } from '../edit/arayuz.js';
+  import { el } from '../lib/el.js';
+  let ekran: { kapat: () => void } | null = null;
+  document.addEventListener('astro:page-load', () => {
+    const kap = document.getElementById('edit'); if (!kap) return; const { kok, ornekler, ornekVideo, slogan, telefon, teklif } = kap.dataset as Record<string, string>;
+    ekran = editKur(kap, {
+      kok, ornekVideo, ornekler: JSON.parse(ornekler), durum: yeniDurum({ slogan, telefon }),
+      sonuc: () => [el('div', { className: 'video-cagri' }, el('p', {}, 'Etkinliğiniz için DJ, canlı müzik ya da organizasyon mu arıyorsunuz?'), el('a', { className: 'ed-ince', href: teklif }, 'Teklif al'))],
+    });
+  });
+  document.addEventListener('astro:before-swap', () => { ekran?.kapat(); ekran = null; });
+  // video hazırlanırken sekme yanlışlıkla kapanmasın
+  addEventListener('beforeunload', (e) => { if (document.querySelector('#edit.ed-calisiyor')) e.preventDefault(); });
+</script>

@@ -1,6 +1,9 @@
 node_modules/
 dist/
+deneme/
 .astro/
 .claude/
 *.wav
 .env*
+public/media/k/
+src/data/olculer.json

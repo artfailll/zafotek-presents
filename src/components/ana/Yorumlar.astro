@@ -1,0 +1,8 @@
+---
+import Medya from '../Medya.astro';
+import { yorumlar } from '../../data/site';
+---
+<section class="bant yorumlar" id="yorumlar">
+  <h2>{yorumlar.baslik}</h2>
+  <div>{yorumlar.liste.map((y) => <figure>{y.medya && <Medya src={y.medya} alt="" oynat={true} />}<blockquote>{y.metin}</blockquote>{(y.isim || y.etkinlik) && <figcaption><strong>{y.isim}</strong>{y.etkinlik && <span>{y.etkinlik}</span>}</figcaption>}</figure>)}</div>
+</section>

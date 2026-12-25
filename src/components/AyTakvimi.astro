@@ -1,0 +1,21 @@
+---
+// Tarih seçtiren takvim. Panelde dolu işaretlenen günler seçilemez.
+import { musaitlik, yol } from '../data/site';
+---
+<div class="ay-secici" data-dolu={JSON.stringify(musaitlik.dolu)} data-teklif={yol('teklif/')}>
+  <div class="ay-kutu"></div>
+  <p class="ay-dolu-notu" hidden>Üstü çizili günler dolu.</p>
+  <div class="ay-sonuc" role="status"></div>
+</div>
+<script>
+  import { ayTakvimi, bugun, uzunTarih } from '../lib/ay.js';
+  import { el } from '../lib/el.js';
+  document.addEventListener('astro:page-load', () => document.querySelectorAll<HTMLElement>('.ay-secici').forEach((k) => {
+    const dolu: string[] = JSON.parse(k.dataset.dolu!), sonuc = k.querySelector('.ay-sonuc')!;
+    k.querySelector<HTMLElement>('.ay-dolu-notu')!.hidden = !dolu.some((g) => g >= bugun());
+    const t = ayTakvimi(k.querySelector<HTMLElement>('.ay-kutu')!, { dolu, sec: (g: string) => {
+      t.yenile({ secili: g }); k.querySelector<HTMLElement>(`[data-gun="${g}"]`)?.focus();
+      sonuc.replaceChildren(el('p', {}, uzunTarih(g)), el('a', { className: 'dugme', href: `${k.dataset.teklif}?tarih=${g}` }, 'Bu tarih için teklif al'));
+    } });
+  }));
+</script>
