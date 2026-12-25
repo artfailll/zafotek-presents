@@ -7,8 +7,8 @@ import Reklam from '../components/Reklam.astro';
 import { icerik, iletisim, yol } from '../data/site';
 const { baslik, aciklama, gorsel = 'og.jpg' } = Astro.props;
 const mutlak = (p: string) => (Astro.site ? new URL(yol(p), Astro.site).href : yol(p));
-const menu = [['Hizmetler', '#hizmetler'], ...(icerik.galeri.liste.length ? [['Galeri', '#galeri']] : []), ...(icerik.filmler.liste.length ? [['Filmler', '#filmler']] : []), ['Blog', 'blog/'], ['Teklif al', 'teklif/']];
-const kurum = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Zafotek Presents', description: 'DJ, canlı müzik ve organizasyon', areaServed: iletisim.bolge || undefined, telephone: iletisim.telefon || undefined, email: iletisim.eposta || undefined, logo: mutlak('apple-touch-icon.png') };
+const menu = [['Hizmetler', '#hizmetler'], ...(icerik.galeri.liste.length ? [['Galeri', '#galeri']] : []), ...(icerik.filmler.liste.length ? [['Videolar', '#filmler']] : []), ['Blog', 'blog/'], ['Teklif al', 'teklif/']];
+const kurum = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Zafotek Presents', description: 'DJ, canlı müzik ve organizasyon', areaServed: iletisim.bolge ? iletisim.bolge.split(/,| ve /).map((b) => b.trim()).filter(Boolean) : undefined, telephone: iletisim.telefon || undefined, email: iletisim.eposta || undefined, logo: mutlak('apple-touch-icon.png') };
 ---
 <!doctype html>
 <html lang="tr">
@@ -28,7 +28,7 @@ const kurum = { '@context': 'https://schema.org', '@type': 'Organization', name:
     <button class="menu-dugme" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
     <nav id="menu" aria-label="Ana menü">
       {menu.map(([ad, h]) => <a href={yol(h)} class:list={[{ vurgu: h === 'teklif/' }]} aria-current={h.endsWith('/') && Astro.url.pathname.startsWith(yol(h)) ? 'page' : undefined}>{ad}</a>)}
-      <button class="ses" type="button" data-ses-dugme aria-pressed="false">Ses kapalı</button>
+      <button class="ses" type="button" data-ses-dugme hidden>Sesi kapat</button>
     </nav>
   </header>
   <slot name="once" />
@@ -46,15 +46,15 @@ const kurum = { '@context': 'https://schema.org', '@type': 'Organization', name:
       {iletisim.youtube && <a href={iletisim.youtube}>YouTube</a>}
       {iletisim.facebook && <a href={iletisim.facebook}>Facebook</a>}
     </nav>
-    <small>© {new Date().getFullYear()} Zafotek Presents <a href={yol('yonetim/')} data-astro-reload>Yönetim</a></small>
+    <small>© {new Date().getFullYear()} Zafotek Presents</small>
   </footer>
-  {iletisim.whatsapp && iletisim.wpDugme !== false && <a class="wp" href={`https://wa.me/${iletisim.whatsapp}?text=${encodeURIComponent('Merhaba, etkinliğim için bilgi almak istiyorum.')}`} target="_blank" rel="noopener">WhatsApp’tan yaz</a>}
+  {iletisim.whatsapp && iletisim.wpDugme !== false && !Astro.url.pathname.includes('/teklif') && <a class="wp" href={`https://wa.me/${iletisim.whatsapp}?text=${encodeURIComponent('Merhaba, etkinliğim için bilgi almak istiyorum.')}`} target="_blank" rel="noopener">WhatsApp’tan yaz</a>}
   <Reklam />
   <script>
     import { sesAcik, sesAyarla, gecisSesi } from '../lib/ses';
     document.addEventListener('astro:page-load', () => {
       sesAyarla(sesAcik());
-      document.querySelectorAll<HTMLButtonElement>('[data-ses-dugme]').forEach((b) => (b.onclick = () => { sesAyarla(!sesAcik()); gecisSesi(); }));
+      document.querySelectorAll<HTMLButtonElement>('[data-ses-dugme]').forEach((b) => (b.onclick = () => { sesAyarla(false); }));
       const m = document.querySelector<HTMLButtonElement>('.menu-dugme')!, n = document.getElementById('menu')!;
       const ayar = (a: boolean) => { m.setAttribute('aria-expanded', String(a)); n.classList.toggle('acik', a); m.textContent = a ? 'Kapat' : 'Menü'; };
       m.onclick = () => ayar(m.getAttribute('aria-expanded') !== 'true');

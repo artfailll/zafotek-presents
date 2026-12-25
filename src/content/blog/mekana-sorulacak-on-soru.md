@@ -1,12 +1,12 @@
 ---
 baslik: Mekânla anlaşmadan önce sorulacak on teknik soru
-ozet: Elektrik, ses sınırı, yük girişi ve kurulum saati. İmzadan önce sorun, gece sürpriz çıkmasın.
+ozet: Elektrik, ses sınırı, malzeme girişi ve kurulum saati. İmzadan önce sorun, etkinlik günü sürpriz çıkmasın.
 tarih: 2026-12-25
 sira: 2
 medya: media/3b-hoparlor.webp
 konu: Ses ve ışık
 ---
-Manzara ve menü ilk görüşmede konuşulur. Geceyi zora sokan konular ise genellikle sorulmayanlardır. Bu listeyi mekân gezisine götürün.
+Manzara ve menü ilk görüşmede konuşulur. Etkinlik günü sorun çıkaran konular ise genellikle sorulmayanlardır. Bu listeyi mekân gezisine götürün.
 
 1. Müzik en geç kaçta bitmeli? Açık ve kapalı alan için saat farklı mı?
 2. Ses seviyesi sınırı var mı, ölçen bir cihaz bağlı mı?
@@ -19,11 +19,11 @@ Manzara ve menü ilk görüşmede konuşulur. Geceyi zora sokan konular ise gene
 9. Dışarıdan ses ve ışık ekibi getirmek serbest mi, ek ücret alınıyor mu?
 10. Hava bozarsa yedek alan neresi?
 
-## Bölgeyle ilgili iki not
+## İstanbul ve Tekirdağ için iki not
 
 Sahil kenarındaki ve mahalle içindeki mekânlarda açık hava müziği için kurallar değişebilir. Güncel durumu mekândan yazılı isteyin, emin olamazsanız ilçe belediyesine sorun.
 
-Kurulum aracının yolunu da hesaba katın. Yaz akşamları ve bayramlarda sahil yolu yoğun olabilir, bu yüzden mekânın kapıyı kaçta açtığı önemlidir.
+Yolu da hesaba katın. İstanbul’da trafik, Tekirdağ’da yaz aylarındaki sahil yoğunluğu ekipman aracını geciktirebilir. Bu yüzden mekânın kapıyı kaçta açtığı önemlidir.
 
 ## Cevapları ne yapacaksınız?
 

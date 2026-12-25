@@ -1,9 +1,9 @@
-// Sayfa geçişi sesi. Ziyaretçi introyu başlatana ya da sesi açana kadar site sessizdir.
+// Sayfa geçişi sesi. Ziyaretçi introyu başlatana ya da sesi açana kadar site sessizdir; kapatma düğmesi de yalnızca ses açıkken görünür.
 let ctx: AudioContext | null = null;
 export const sesAcik = () => { try { return localStorage.getItem('ses') === '1'; } catch { return false; } };
 export function sesAyarla(acik: boolean) {
   try { localStorage.setItem('ses', acik ? '1' : '0'); } catch {}
-  document.querySelectorAll<HTMLButtonElement>('[data-ses-dugme]').forEach((b) => { b.setAttribute('aria-pressed', String(acik)); b.textContent = acik ? 'Ses açık' : 'Ses kapalı'; });
+  document.querySelectorAll<HTMLButtonElement>('[data-ses-dugme]').forEach((b) => { b.hidden = !acik; });
 }
 export function gecisSesi() {
   if (!sesAcik()) return;

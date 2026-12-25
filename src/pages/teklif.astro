@@ -1,20 +1,22 @@
 ---
 import Taban from '../layouts/Taban.astro';
 import { hizmetler, iletisim } from '../data/site';
-const turler = ['Düğün', 'Nişan ya da kına', 'Kurumsal etkinlik', 'Açılış ya da lansman', 'Doğum günü', 'Mekân gecesi', 'Diğer'];
+import { TURLER } from '../lib/turler.js';
+// etkinlik türü olan kartlar (Düğün gibi) ihtiyaç listesinde değil, tür seçiminde yer alır
+const ihtiyac = hizmetler.filter((h) => !h.etkinlik), bagli = Object.fromEntries(hizmetler.filter((h) => h.etkinlik).map((h) => [h.id, h.etkinlik]));
 ---
-<Taban baslik="Teklif al | Zafotek Presents" aciklama="Etkinliğiniz için DJ, canlı müzik, ses, ışık ve sahne teklifi alın.">
+<Taban baslik="Teklif al | Zafotek Presents" aciklama={`${iletisim.bolge ? iletisim.bolge + ' için ' : ''}DJ, canlı müzik, organizasyon, ses, ışık ve sahne teklifi alın.`}>
   <section class="bant ilk teklif">
-    <div><h1>Gecenizi anlatın</h1><p class="giris">Birkaç bilgi yeter. Mesajınız hazırlanır, göndermeden önce okuyabilirsiniz.</p><p class="dogrudan">{iletisim.telefon && <a href={`tel:${iletisim.telefon.replace(/\s/g, '')}`}>{iletisim.telefon}</a>}{iletisim.eposta && <a href={`mailto:${iletisim.eposta}`}>{iletisim.eposta}</a>}</p></div>
-    <form id="teklif" data-whatsapp={iletisim.whatsapp} data-eposta={iletisim.eposta}>
+    <div><h1>Teklif alın</h1><p class="giris">{iletisim.whatsapp ? 'Formu doldurun, mesajınız WhatsApp’ta hazır açılsın. Göndermeden önce okuyup değiştirebilirsiniz.' : 'Formu doldurun, mesajınız hazırlansın. Göndermeden önce okuyup değiştirebilirsiniz.'}</p>{(iletisim.telefon || iletisim.eposta) && <p class="giris">İsterseniz doğrudan arayın ya da yazın:</p>}<p class="dogrudan">{iletisim.telefon && <a href={`tel:${iletisim.telefon.replace(/\s/g, '')}`}>{iletisim.telefon}</a>}{iletisim.eposta && <a href={`mailto:${iletisim.eposta}`}>{iletisim.eposta}</a>}</p></div>
+    <form id="teklif" data-whatsapp={iletisim.whatsapp} data-eposta={iletisim.eposta} data-bagli={JSON.stringify(bagli)}>
       <label>Adınız<input name="ad" autocomplete="name" required /></label>
-      <label>Etkinlik türü<select name="tur" required><option value="">Seçin</option>{turler.map((t) => <option>{t}</option>)}</select></label>
+      <label>Etkinlik türü<select name="tur" required><option value="">Seçin</option>{TURLER.map((t) => <option>{t}</option>)}</select></label>
       <label>Tarih<input name="tarih" type="date" /></label>
       <label>Kişi sayısı<input name="kisi" type="number" inputmode="numeric" min="1" max="100000" /></label>
-      <label class="tam">Yer ya da mekân<input name="yer" placeholder="Örneğin Süleymanpaşa" /></label>
-      <fieldset class="tam"><legend>Neye ihtiyacınız var?</legend>{hizmetler.map((h) => <label class="sec"><input type="checkbox" name="hizmet" value={h.ad} data-id={h.id} /><span>{h.ad}</span></label>)}</fieldset>
+      <label class="tam">İlçe ya da mekân<input name="yer" placeholder="Örneğin Kadıköy ya da Çorlu" /></label>
+      <fieldset class="tam"><legend>Neye ihtiyacınız var?</legend>{ihtiyac.map((h) => <label class="sec"><input type="checkbox" name="hizmet" value={h.ad} data-id={h.id} /><span>{h.ad}</span></label>)}</fieldset>
       <label class="tam">Eklemek istedikleriniz<textarea name="not" rows="4"></textarea></label>
-      <button class="dugme tam" type="submit">{iletisim.whatsapp ? 'WhatsApp’ta aç' : iletisim.eposta ? 'E-postada aç' : 'Mesajı hazırla'}</button>
+      <button class="dugme tam" type="submit">{iletisim.whatsapp ? 'WhatsApp’ta devam et' : iletisim.eposta ? 'E-postayla devam et' : 'Mesajı hazırla'}</button>
       <div class="tam sonuc" id="sonuc" hidden><h2 tabindex="-1">Mesajınız hazır</h2><pre></pre><button class="dugme ince" type="button">Mesajı kopyala</button><p role="status"></p></div>
     </form>
   </section>
@@ -24,6 +26,7 @@ const turler = ['Düğün', 'Nişan ya da kına', 'Kurumsal etkinlik', 'Açılı
     const f = document.getElementById('teklif') as HTMLFormElement | null; if (!f) return;
     const istenen = new URLSearchParams(location.search).get('hizmet');
     f.querySelectorAll<HTMLInputElement>('[data-id]').forEach((x) => { if (x.dataset.id === istenen) x.checked = true; });
+    const tur = istenen && JSON.parse(f.dataset.bagli || '{}')[istenen]; if (tur) (f.elements.namedItem('tur') as HTMLSelectElement).value = tur;
     const n = new Date(), iki = (x: number) => String(x).padStart(2, '0');
     (f.elements.namedItem('tarih') as HTMLInputElement).min = `${n.getFullYear()}-${iki(n.getMonth() + 1)}-${iki(n.getDate())}`;
     const s = f.querySelector<HTMLElement>('#sonuc')!, pre = s.querySelector('pre')!, durum = s.querySelector('[role=status]')!;

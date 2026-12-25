@@ -5,17 +5,17 @@ import Intro from '../components/Intro.astro';
 import Medya from '../components/Medya.astro';
 import BlogKart from '../components/BlogKart.astro';
 import { sirala } from '../lib/blog';
-import { hizmetler, icerik, takvim, yorumlar, yol, type Bolum, type Galeri } from '../data/site';
+import { hizmetler, icerik, iletisim, takvim, yorumlar, yol, type Bolum, type Film, type Galeri } from '../data/site';
 const yazilar = sirala(await getCollection('blog')).slice(0, 3);
-const { kahraman, filmler, adimlar, cagri, galeri } = icerik, bolumler = icerik.bolumler.liste as Bolum[], kareler = galeri.liste as Galeri[];
+const { kahraman, filmler, adimlar, cagri, galeri } = icerik, bolumler = icerik.bolumler.liste as Bolum[], kareler = galeri.liste as Galeri[], videolar = filmler.liste as Film[];
 ---
-<Taban baslik="Zafotek Presents | DJ, canlı müzik ve organizasyon" aciklama="Düğün, nişan, kurumsal etkinlik ve özel geceler için DJ, canlı müzik, ses, ışık, sahne ve sinematik açılış introsu.">
+<Taban baslik={`${iletisim.bolge ? iletisim.bolge + ' ' : ''}DJ, canlı müzik ve organizasyon | Zafotek Presents`} aciklama={kahraman.metin}>
   <Intro slot="once" />
   <section class="kahraman">
     <Medya src={kahraman.medya} hemen={true} />
     <div>
       <h1>{kahraman.baslik}</h1><p>{kahraman.metin}</p>
-      <p class="dugmeler"><a class="dugme" href={yol('teklif/')}>Teklif al</a><button class="dugme ince" type="button" data-intro>Introyu oynat</button></p>
+      <p class="dugmeler"><a class="dugme" href={yol('teklif/')}>Teklif al</a><button class="dugme ince" type="button" data-intro>Tanıtım filmini izle</button></p>
     </div>
   </section>
 
@@ -39,10 +39,10 @@ const { kahraman, filmler, adimlar, cagri, galeri } = icerik, bolumler = icerik.
     </section>
   )}
 
-  {filmler.liste.length > 0 && (
+  {videolar.length > 0 && (
     <section class="bant turuncu" id="filmler">
       <h2>{filmler.baslik}</h2><p class="giris">{filmler.metin}</p>
-      <div class="filmler">{filmler.liste.map((f) => <figure><Medya src={f.medya} kapak={f.kapak} alt={f.aciklama} oynat={true} /><figcaption>{f.aciklama}{f.indir && <a href={yol(f.indir)} download>4K indir</a>}</figcaption></figure>)}</div>
+      <div class="filmler">{videolar.map((f) => <figure><Medya src={f.medya} kapak={f.kapak} alt={f.aciklama} oynat={true} /><figcaption>{f.aciklama}{f.indir && <a href={yol(f.indir)} download>İndir</a>}</figcaption></figure>)}</div>
     </section>
   )}
 
@@ -61,7 +61,7 @@ const { kahraman, filmler, adimlar, cagri, galeri } = icerik, bolumler = icerik.
     <ol class="adimlar">{adimlar.liste.map((a) => <li>{a.medya && <Medya src={a.medya} />}<h3>{a.baslik}</h3><p>{a.metin}</p></li>)}</ol>
   </section>
 
-  {yazilar.length > 0 && <section class="bant beyaz"><h2>Blogdan</h2><div class="yazilar">{yazilar.map((y) => <BlogKart yazi={y} />)}</div><p><a class="dugme koyu" href={yol('blog/')}>Tüm yazılar</a></p></section>}
+  {yazilar.length > 0 && <section class="bant beyaz"><h2>Etkinliğinizi planlarken</h2><div class="yazilar">{yazilar.map((y) => <BlogKart yazi={y} />)}</div><p><a class="dugme koyu" href={yol('blog/')}>Tüm yazılar</a></p></section>}
 
   <section class="cagri"><Medya src={cagri.medya} /><div><h2>{cagri.baslik}</h2><p>{cagri.metin}</p><a class="dugme" href={yol('teklif/')}>Teklif al</a></div></section>
 </Taban>

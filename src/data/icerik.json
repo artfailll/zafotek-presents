@@ -1,38 +1,121 @@
 {
-  "iletisim": { "whatsapp": "905327835551", "telefon": "0532 783 55 51", "eposta": "zafotek@gmail.com", "instagram": "", "bolge": "Tekirdağ ve çevresi" },
-  "intro": { "acik": true, "siklik": "her", "yatay": "media/zafotek-intro-yatay.mp4", "yatay4k": "media/zafotek-intro-4k-web.mp4", "dikey": "media/zafotek-intro-dikey.mp4" },
-  "reklam": { "acik": false, "baslik": "Tarihinizi şimdi ayırtın", "metin": "Etkinliğiniz için bize yazın, programı birlikte kuralım.", "medya": "media/3b-sahne.webp", "dugmeYazi": "Teklif al", "dugmeLink": "teklif/", "baslangic": "", "bitis": "", "siklik": "her" },
-  "kahraman": { "baslik": "Gece bizim sahnemiz", "metin": "DJ, canlı müzik, ses, ışık ve organizasyon. Hepsi tek ekipten, sinema gibi bir açılışla.", "medya": "media/3b-sahne.webp" },
+  "iletisim": {
+    "whatsapp": "905327835551",
+    "telefon": "0532 783 55 51",
+    "eposta": "zafotek@gmail.com",
+    "instagram": "",
+    "bolge": "İstanbul ve Tekirdağ"
+  },
+  "intro": {
+    "acik": true,
+    "siklik": "her",
+    "yatay": "media/zafotek-intro-yatay.mp4",
+    "yatay4k": "media/zafotek-intro-4k-web.mp4",
+    "dikey": "media/zafotek-intro-dikey.mp4"
+  },
+  "reklam": {
+    "acik": false,
+    "baslik": "Tarihinizi şimdi ayırtın",
+    "metin": "Düğün, nişan ya da şirket etkinliğinizin tarihini ve yerini yazın, size teklif gönderelim.",
+    "medya": "media/3b-sahne.webp",
+    "dugmeYazi": "Teklif al",
+    "dugmeLink": "teklif/",
+    "baslangic": "",
+    "bitis": "",
+    "siklik": "her"
+  },
+  "kahraman": {
+    "baslik": "DJ, canlı müzik ve organizasyon",
+    "metin": "İstanbul ve Tekirdağ’da düğün, nişan, kına, doğum günü ve şirket etkinlikleri için müzik, ses, ışık ve sahne.",
+    "medya": "media/3b-sahne.webp"
+  },
   "hizmetler": {
-    "baslik": "Gecenin her karesi hazır",
+    "baslik": "Hizmetlerimiz",
     "liste": [
-      { "id": "dj", "ad": "DJ performansı", "medya": "media/3b-dj.webp", "metin": "Türkçe pop, house, 90’lar, oryantal. Liste sizinle birlikte hazırlanır, gece pistin nabzına göre akar." },
-      { "id": "canli-muzik", "ad": "Canlı müzik", "medya": "media/3b-mikrofon.webp", "metin": "Solist, akustik ikili ya da kalabalık orkestra. Kokteylde fısıldayan, gecede coşturan kadrolar." },
-      { "id": "dugun", "ad": "Düğün ve nişan", "medya": "media/3b-yuzuk.webp", "metin": "Giriş müziğinden ilk dansa, takı merasiminden son şarkıya kadar tek akış, tek ekip." },
-      { "id": "kurumsal", "ad": "Kurumsal etkinlik", "medya": "media/3b-sahne.webp", "metin": "Lansman, gala, bayi toplantısı, açılış. Sahne programı dakikası dakikasına yazılır." },
-      { "id": "teknik", "ad": "Ses, ışık ve sahne", "medya": "media/3b-hoparlor.webp", "metin": "Mekânın ölçüsüne göre ses sistemi, robot ışık, truss ve podyum." },
-      { "id": "intro", "ad": "Açılış introsu", "medya": "media/3b-logo.webp", "metin": "İsminize ya da markanıza özel, müzikli sinematik açılış filmi. Perdede başlar, sahnede patlar." }
+      {
+        "id": "dj",
+        "ad": "DJ",
+        "medya": "media/3b-dj.webp",
+        "metin": "Davetlilerinize uygun müzik. Mutlaka çalınsın ve hiç çalınmasın dediğiniz şarkıları önceden konuşuruz.",
+        "etkinlik": ""
+      },
+      {
+        "id": "canli-muzik",
+        "ad": "Canlı müzik",
+        "medya": "media/3b-mikrofon.webp",
+        "metin": "Solist ya da müzik grubu. Karşılama, yemek ve eğlence için ayrı ayrı planlanabilir.",
+        "etkinlik": ""
+      },
+      {
+        "id": "organizasyon",
+        "ad": "Organizasyon",
+        "medya": "media/3b-disko.webp",
+        "metin": "Etkinliğin akışını sizinle birlikte planlar, müzik, sahne ve teknik ekibi tek elden yönetiriz.",
+        "etkinlik": ""
+      },
+      {
+        "id": "teknik",
+        "ad": "Ses, ışık ve sahne",
+        "medya": "media/3b-hoparlor.webp",
+        "metin": "Mekânın büyüklüğüne ve kişi sayısına göre ses sistemi, ışık ve sahne kurulumu.",
+        "etkinlik": ""
+      },
+      {
+        "id": "dugun",
+        "ad": "Düğün, nişan ve kına",
+        "medya": "media/3b-yuzuk.webp",
+        "metin": "Girişten ilk dansa, takıdan son şarkıya kadar müziği ve ışığı baştan sona planlarız.",
+        "etkinlik": "Düğün"
+      },
+      {
+        "id": "kurumsal",
+        "ad": "Kurumsal etkinlik",
+        "medya": "media/3b-logo.webp",
+        "metin": "Açılış, lansman, bayi toplantısı ve şirket yemekleri için ses, ışık, sahne ve müzik.",
+        "etkinlik": "Kurumsal etkinlik"
+      }
     ]
   },
-  "galeri": { "baslik": "Etkinliklerimizden", "liste": [] },
+  "galeri": {
+    "baslik": "Etkinliklerimizden",
+    "liste": []
+  },
   "filmler": {
-    "baslik": "Filmlerimiz",
-    "metin": "Sesi açın. Müzik de animasyon da Zafotek için sıfırdan yapıldı.",
-    "liste": [
-      { "medya": "media/zafotek-intro-yatay.mp4", "kapak": "media/3b-logo.webp", "aciklama": "Intro, yatay. Perde, LED ekran ve YouTube için.", "indir": "media/zafotek-intro-4k.mp4" },
-      { "medya": "media/zafotek-reklam-dikey.mp4", "kapak": "media/kapak-reklam.webp", "aciklama": "Reklam filmi, dikey. Reels, Shorts ve TikTok için.", "indir": "" },
-      { "medya": "media/zafotek-intro-dikey.mp4", "kapak": "media/kapak-dikey.webp", "aciklama": "Intro, dikey. Hikâyelerin başına.", "indir": "" }
-    ]
+    "baslik": "Videolarımız",
+    "metin": "Etkinliklerimizden kısa filmler.",
+    "liste": []
   },
   "adimlar": {
-    "baslik": "İlk mesajdan son şarkıya",
+    "baslik": "Nasıl çalışıyoruz?",
     "liste": [
-      { "baslik": "Anlatın", "metin": "Tarih, yer, kişi sayısı ve hayalinizdeki gece. İki dakikalık form yeter.", "medya": "" },
-      { "baslik": "Programı yazalım", "metin": "Kadro, ses ve ışık listesi, dakika dakika akış ve net teklif önünüze gelir.", "medya": "" },
-      { "baslik": "Kuralım", "metin": "Ekip kapılar açılmadan kurulumu bitirir, ses provasını yapar.", "medya": "" },
-      { "baslik": "Sahne sizin", "metin": "Işıklar söner, intro girer, gece başlar. Siz yalnızca eğlenirsiniz.", "medya": "" }
+      {
+        "baslik": "Bize yazın",
+        "metin": "Etkinliğin türünü, tarihini, yerini ve kaç kişi olacağını söyleyin. Kısa form ya da WhatsApp yeter.",
+        "medya": ""
+      },
+      {
+        "baslik": "Teklifinizi alın",
+        "metin": "Neye ihtiyacınız olduğunu konuşur, etkinliğinize uygun teklifi göndeririz.",
+        "medya": ""
+      },
+      {
+        "baslik": "Programı belirleyelim",
+        "metin": "Müzik listesini, sahne düzenini ve saat saat akışı birlikte kararlaştırırız.",
+        "medya": ""
+      },
+      {
+        "baslik": "Kurulumu biz yapalım",
+        "metin": "Etkinlik günü ekipmanı kurar, sesi ve ışığı kontrol ederiz. Siz misafirlerinizle ilgilenirsiniz.",
+        "medya": ""
+      }
     ]
   },
-  "bolumler": { "liste": [] },
-  "cagri": { "baslik": "Tarihiniz belli mi?", "metin": "Geceyi birkaç satırla anlatın, programı birlikte kuralım.", "medya": "media/3b-disko.webp" }
+  "bolumler": {
+    "liste": []
+  },
+  "cagri": {
+    "baslik": "Tarihiniz belli mi?",
+    "metin": "Tarihi, yeri ve kişi sayısını yazın, size teklif gönderelim.",
+    "medya": "media/3b-sahne.webp"
+  }
 }

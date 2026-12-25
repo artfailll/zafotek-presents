@@ -5,6 +5,6 @@ import BlogKart from '../../components/BlogKart.astro';
 import { sirala } from '../../lib/blog';
 const yazilar = sirala(await getCollection('blog'));
 ---
-<Taban baslik="Blog | Zafotek Presents" aciklama="Düğün müziği, DJ seçimi, ses ve ışık, açılış introsu: etkinlik planlayanlar için rehberler.">
-  <section class="bant beyaz ilk"><h1>Etkinlik rehberi</h1><p class="giris">Geceyi planlarken işinize yarayacak kısa yazılar.</p><div class="yazilar iki">{yazilar.map((y) => <BlogKart yazi={y} />)}</div></section>
+<Taban baslik="Blog | Zafotek Presents" aciklama="Düğün müziği, DJ seçimi, mekân, ses ve ışık: etkinlik planlayanlar için kısa rehberler.">
+  <section class="bant beyaz ilk"><h1>Etkinlik rehberi</h1><p class="giris">Düğününüzü ya da etkinliğinizi planlarken işinize yarayacak kısa yazılar.</p><div class="yazilar iki">{yazilar.map((y) => <BlogKart yazi={y} />)}</div></section>
 </Taban>

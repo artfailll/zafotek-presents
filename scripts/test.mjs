@@ -43,8 +43,9 @@ await Promise.all([
   })(),
   (async () => { // form ve mobil menü
     const p = await ac(390, 844, '/teklif/?hizmet=dj'); await p.click('.menu-dugme'); ok('mobil menü', await p.$eval('#menu', (n) => getComputedStyle(n).display === 'flex')); await p.screenshot({ path: `${D}/menu.png` }); await p.click('.menu-dugme');
-    ok('hizmet seçili geliyor', await p.$eval('[data-id=dj]', (x) => x.checked)); await p.type('[name=ad]', 'Deneme'); await p.select('[name=tur]', 'Düğün'); await p.type('[name=yer]', 'Çorlu'); await p.evaluate(() => { window.open = (u) => { window.acilan = u; }; }); await p.click('[type=submit]');
-    const m = await p.$eval('#sonuc pre', (x) => x.textContent); ok('mesaj hazırlanıyor', /Ad: Deneme[\s\S]*Düğün[\s\S]*Çorlu[\s\S]*DJ performansı/.test(m)); ok('WhatsApp doğru numarayla açılıyor', (await p.evaluate(() => window.acilan)).startsWith('https://wa.me/905327835551?text='));
+    ok('hizmet seçili geliyor', await p.$eval('[data-id=dj]', (x) => x.checked)); ok('etkinlik türleri ihtiyaç listesinde değil', !(await p.$('[data-id=dugun]')) && (await p.$$('.sec')).length === 4); await p.type('[name=ad]', 'Deneme'); await p.select('[name=tur]', 'Düğün'); await p.type('[name=yer]', 'Çorlu'); await p.evaluate(() => { window.open = (u) => { window.acilan = u; }; }); await p.click('[type=submit]');
+    const m = await p.$eval('#sonuc pre', (x) => x.textContent); ok('teklif sayfasında WhatsApp düğmesi formu örtmüyor', !(await p.$('.wp'))); ok('mesaj hazırlanıyor', /Ad: Deneme[\s\S]*Düğün[\s\S]*Çorlu[\s\S]*İhtiyaç: DJ/.test(m)); ok('WhatsApp doğru numarayla açılıyor', (await p.evaluate(() => window.acilan)).startsWith('https://wa.me/905327835551?text='));
+    const q = await ac(1280, 800, '/teklif/?hizmet=kurumsal'); ok('düğün ve kurumsal kartları etkinlik türünü seçiyor', (await q.$eval('[name=tur]', (x) => x.value)) === 'Kurumsal etkinlik');
     ok('form hatasız', !p.hata.length, p.hata.join('|'));
   })(),
   (async () => { const p = await b.newPage(); await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]); await p.goto(S + '/'); ok('hareket azaltmada intro açılmıyor', !(await p.$eval('#intro', (d) => d.open))); })(),
