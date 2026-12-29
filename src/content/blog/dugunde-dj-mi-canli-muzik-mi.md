@@ -27,3 +27,5 @@ En rahat akış şöyle kurulur: karşılamada akustik ikili, yemekte solist, pa
 ## Karar vermeden önce
 
 Mekâna canlı müzik için saat ya da ses sınırı olup olmadığını sorun. Sahne ölçüsünü ve elektrik kapasitesini öğrenin. Sonra çalınmasını istediğiniz on şarkıyı, bir de asla duymak istemediğiniz beş şarkıyı yazın. Bu iki liste, uzun toplantılardan daha çok işe yarar.
+
+İki seçeneğin ayrıntıları için [DJ](../../hizmetler/dj/) ve [canlı müzik](../../hizmetler/canli-muzik/) sayfalarımıza bakabilirsiniz.

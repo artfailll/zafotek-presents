@@ -1,0 +1,6 @@
+---
+// Sayfanın konusuyla ilgili en çok üç blog yazısı
+import BlogKart from './BlogKart.astro';
+const { liste = [], baslik = 'Planlarken işinize yarar' } = Astro.props;
+---
+{liste.length > 0 && <section class="bant beyaz ilgili"><h2>{baslik}</h2><div class="yazilar">{liste.slice(0, 3).map((y: any) => <BlogKart yazi={y} />)}</div></section>}

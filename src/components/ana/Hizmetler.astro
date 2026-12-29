@@ -1,5 +1,6 @@
 ---
 import Medya from '../Medya.astro';
+import BolgeSatiri from '../BolgeSatiri.astro';
 import { hizmetler, icerik, yol } from '../../data/site';
 ---
 <section class="bant" id="hizmetler">
@@ -7,4 +8,5 @@ import { hizmetler, icerik, yol } from '../../data/site';
   <ul class="cizgi-roman">
     {hizmetler.map((h) => <li><a href={yol(`hizmetler/${h.id}/`)}><Medya src={h.medya} boyut="(min-width: 900px) 58vw, 100vw" /><span><strong>{h.ad}</strong><em>{h.metin}</em></span></a></li>)}
   </ul>
+  <BolgeSatiri />
 </section>

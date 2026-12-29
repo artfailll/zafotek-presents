@@ -11,7 +11,7 @@ import { kurumSemasi, semaYaz, tamAdres } from '../lib/sema';
 // cubuk: telefonda alttaki Ara / WhatsApp / Teklif al çubuğu ve bilgisayardaki sabit WhatsApp düğmesi
 // sema: sayfaya özel schema.org kayıtları. tur: og:type. gizli: arama sonuçlarında çıkmasın
 const { baslik, aciklama, gorsel = 'og.jpg', cubuk = true, sema = [], tur = 'website', gizli = false } = Astro.props;
-const mutlak = (p: string) => tamAdres(p, Astro.site), burada = Astro.url.pathname, kanonik = Astro.site ? new URL(burada, Astro.site).href : burada, gorselOlcu = gorsel === 'og.jpg' ? { w: 1200, h: 630 } : olcu(gorsel);
+const mutlak = (p: string) => tamAdres(p, Astro.site), burada = Astro.url.pathname, kanonik = Astro.site ? new URL(burada, Astro.site).href : burada, paylas = olcu(gorsel)?.p ?? gorsel, gorselOlcu = gorsel === 'og.jpg' || paylas !== gorsel ? { w: 1200, h: 630 } : olcu(gorsel);
 const tarih = musaitlik.acik && duzen.includes('musaitlik');
 const menu = [['Hizmetler', '#hizmetler'], ...(galeri.liste.length ? [['Galeri', 'galeri/']] : []), ...(tarih ? [['Takvim', '#musaitlik']] : []), ...(icerik.video.acik ? [['Video hazırla', 'video/']] : []), ['Blog', 'blog/'], ['Teklif al', 'teklif/']];
 const acik = (h: string) => (h.endsWith('/') ? burada.startsWith(yol(h)) : h === '#hizmetler' && burada.startsWith(yol('hizmetler/')));
@@ -27,7 +27,7 @@ const { duyuru } = icerik, wp = iletisim.whatsapp && iletisim.wpDugme !== false;
   <meta name="theme-color" content="#0e1b3d" /><link rel="icon" href={yol('favicon.ico')} sizes="48x48" /><link rel="icon" href={yol('favicon.svg')} type="image/svg+xml" sizes="any" /><link rel="apple-touch-icon" href={yol('apple-touch-icon.png')} />
   <link rel="sitemap" href={yol('sitemap.xml')} />
   {gizli ? <meta name="robots" content="noindex" /> : <><link rel="canonical" href={kanonik} /><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" /></>}
-  <meta property="og:title" content={baslik} /><meta property="og:description" content={aciklama} /><meta property="og:url" content={kanonik} /><meta property="og:site_name" content="Zafotek Presents" /><meta property="og:image" content={mutlak(gorsel)} />{gorselOlcu && <><meta property="og:image:width" content={String(gorselOlcu.w)} /><meta property="og:image:height" content={String(gorselOlcu.h)} /></>}<meta property="og:image:alt" content={baslik} /><meta property="og:locale" content="tr_TR" /><meta property="og:type" content={tur} /><meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:title" content={baslik} /><meta property="og:description" content={aciklama} /><meta property="og:url" content={kanonik} /><meta property="og:site_name" content="Zafotek Presents" /><meta property="og:image" content={mutlak(paylas)} />{gorselOlcu && <><meta property="og:image:width" content={String(gorselOlcu.w)} /><meta property="og:image:height" content={String(gorselOlcu.h)} /></>}<meta property="og:image:alt" content={baslik} /><meta property="og:locale" content="tr_TR" /><meta property="og:type" content={tur} /><meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json" set:html={semaYaz(kurum)} />
   <ClientRouter />
 </head>

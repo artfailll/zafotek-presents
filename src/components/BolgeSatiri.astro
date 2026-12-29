@@ -1,0 +1,5 @@
+---
+// Çalışılan iller, bölge sayfalarına bağlantıyla
+import { bolgeler, yol } from '../data/site';
+---
+{bolgeler.length > 0 && <p class="bolge-satir"><span>Çalıştığımız bölgeler</span>{bolgeler.map((b) => <a href={yol(`bolgeler/${b.id}/`)}>{b.ad}</a>)}</p>}

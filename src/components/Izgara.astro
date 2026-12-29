@@ -15,7 +15,7 @@ const n = mozaik ? ([9, 6, 4].find((x) => x <= Math.min(hepsi.length, mozaik)) ?
     return (
       <li data-kare={yt || kareKimligi(g.medya)} data-kategori={g.kategori} style={`--o:${(o ? o.w / o.h : 1.5).toFixed(3)}`}>
         <button class="kare-ac" type="button" data-src={yt ? `https://www.youtube-nocookie.com/embed/${yt}?rel=0&autoplay=1` : yol(g.medya)} data-tur={yt ? 'youtube' : v ? 'video' : 'foto'} data-ad={g.aciklama} aria-label={`${ad}, büyüt`}>
-          {v ? <video src={yol(g.medya) + '#t=0.5'} muted playsinline preload="metadata" tabindex="-1"></video> : <Medya src={g.medya} alt="" boyut="(min-width: 900px) 30vw, 50vw" hemen={i < hemen} />}
+          {v ? <video src={yol(g.medya) + '#t=0.5'} muted playsinline preload="metadata" tabindex="-1"></video> : <Medya src={g.medya} alt={g.aciklama} boyut="(min-width: 900px) 30vw, 50vw" hemen={i < hemen} />}
           {(v || yt) && <span class="kare-oynat" aria-hidden="true"></span>}
         </button>
         <button class="begen" type="button" aria-pressed="false" aria-label={`${ad}, beğen`}><Kalp /></button>

@@ -22,3 +22,5 @@ DJ’e yüz şarkılık bir liste vermek yerine üç kısa liste verin: mutlaka 
 ## En önemli prova: giriş
 
 Zaman darsa yalnızca girişi prova edin. Kapının açılması, ışık ve müzik aynı ana denk gelmeli. İşareti kimin vereceğini önceden kararlaştırın.
+
+Akışı birlikte hazırlamak isterseniz [düğün, nişan ve kına](../../hizmetler/dugun/) sayfamıza göz atın. İlk dans için [şarkı seçme rehberi](../ilk-dans-sarkisi-nasil-secilir/) de işinizi kolaylaştırır.

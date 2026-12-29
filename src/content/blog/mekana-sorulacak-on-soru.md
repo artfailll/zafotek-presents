@@ -28,3 +28,5 @@ Yolu da hesaba katın. İstanbul’da trafik, Tekirdağ’da yaz aylarındaki sa
 ## Cevapları ne yapacaksınız?
 
 Tek bir mesajda toplayıp teknik ekibinize gönderin. Ses ve ışık listesi bu bilgilere göre çıkar, teklif de o zaman netleşir.
+
+Kurulumda neler olduğunu [ses, ışık ve sahne](../../hizmetler/teknik/) sayfamızda anlattık.

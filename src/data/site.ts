@@ -27,7 +27,7 @@ export const youtube = (p: string) => p.match(/(?:youtu\.be\/|youtube\.com\/(?:w
 export const satirlar = (m = '') => m.split('\n').map((x) => x.trim()).filter(Boolean);
 
 // scripts/kucult.mjs derlemeden önce yazar: her fotoğrafın ölçüsü ve küçük kopyası
-const olculer: Record<string, { w: number; h: number; k?: string }> = existsSync('src/data/olculer.json') ? JSON.parse(readFileSync('src/data/olculer.json', 'utf8')) : {};
+const olculer: Record<string, { w: number; h: number; k?: string; p?: string }> = existsSync('src/data/olculer.json') ? JSON.parse(readFileSync('src/data/olculer.json', 'utf8')) : {};
 export const olcu = (p: string) => olculer[p];
 
 export const iletisim = icerik.iletisim as { whatsapp: string; telefon: string; eposta: string; instagram: string; bolge: string; tiktok?: string; youtube?: string; facebook?: string; wpDugme?: boolean };

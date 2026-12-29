@@ -86,3 +86,6 @@
 
 /* bölge sayfaları */
 .ilceler { line-height: 1.8; } .alt .bolge-link { display: flex; flex-wrap: wrap; gap: 0 20px; grid-column: auto; } .bolge-link a { font-weight: 650; }
+.bolge-satir { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-top: 24px; font-weight: 650; } .bolge-satir a { display: inline-flex; align-items: center; min-height: 44px; }
+.hizmet-bas h1 .nerede { display: block; margin-top: 10px; font-size: .42em; font-weight: 700; line-height: 1.2; } .ilgili h2 { margin-bottom: 28px; } .ilgili .yazilar { margin-bottom: 0; } .yazi + .ilgili { padding-top: 0; }
+@media (max-width: 600px) { .bolge-satir span { flex-basis: 100%; } }
