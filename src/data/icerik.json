@@ -101,19 +101,37 @@
     "metin": "Beğendiğiniz kareleri kalple işaretleyin, teklif isterken bize gösterin.",
     "liste": [
       {
+        "medya": "media/yukleme/my8guwri-img-2140.png",
+        "aciklama": "",
+        "kategori": "",
+        "ornek": false
+      },
+      {
+        "medya": "media/yukleme/my8gux07-img-2017.png",
+        "aciklama": "",
+        "kategori": "",
+        "ornek": false
+      },
+      {
+        "medya": "media/yukleme/my8gux8g-img-2067.png",
+        "aciklama": "",
+        "kategori": "",
+        "ornek": false
+      },
+      {
         "medya": "media/galeri/dugun-ilk-dans.webp",
         "aciklama": "İlk dans",
         "kategori": "dugun",
         "ornek": true
       },
       {
-        "medya": "media/galeri/dj-kabini.webp",
+        "medya": "media/yukleme/my8gyyws-img-1969.png",
         "aciklama": "DJ kabini",
         "kategori": "dj",
         "ornek": true
       },
       {
-        "medya": "media/galeri/canli-gitar.webp",
+        "medya": "media/yukleme/my8gx6bb-img-2198.png",
         "aciklama": "Gitarist",
         "kategori": "canli",
         "ornek": true
@@ -197,7 +215,7 @@
         "ornek": true
       },
       {
-        "medya": "media/galeri/parti-pasta.webp",
+        "medya": "media/yukleme/my8hdgzc-img-1938.png",
         "aciklama": "Doğum günü pastası",
         "kategori": "parti",
         "ornek": true
@@ -218,12 +236,6 @@
         "medya": "media/galeri/dj-plak.webp",
         "aciklama": "Plak çalar",
         "kategori": "dj",
-        "ornek": true
-      },
-      {
-        "medya": "media/galeri/dugun-kir.webp",
-        "aciklama": "Kır düğünü",
-        "kategori": "dugun",
         "ornek": true
       },
       {
