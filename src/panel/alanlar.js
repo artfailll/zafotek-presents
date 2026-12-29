@@ -26,7 +26,9 @@ export async function hazirla(f, yalniz) {
     let b; try { b = await createImageBitmap(f); } catch { throw new Error('Bu fotoğraf açılamadı. JPG ya da PNG olarak kaydedip yeniden deneyin.'); }
     const o = Math.min(1, 2200 / Math.max(b.width, b.height)), c = el('canvas', { width: Math.round(b.width * o), height: Math.round(b.height * o) });
     c.getContext('2d').drawImage(b, 0, 0, c.width, c.height); b.close();
-    blob = await new Promise((r) => c.toBlob(r, 'image/webp', 0.86)); uz = blob.type === 'image/webp' ? 'webp' : 'png';
+    const yap = (tur) => new Promise((r) => c.toBlob(r, tur, 0.86)); blob = await yap('image/webp'); uz = 'webp';
+    // Safari webp yazamaz, yerine çok büyük PNG verir: fotoğrafı beyaz zemine alıp JPEG yap
+    if (blob.type !== 'image/webp') { const g = c.getContext('2d'); g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); blob = await yap('image/jpeg'); uz = 'jpg'; }
   } else if (f.size > EN_BUYUK) throw new Error('Dosya çok büyük.');
   const yol = `media/yukleme/${Date.now().toString(36)}-${adres(f.name.replace(/\.[^.]+$/, '')) || 'medya'}.${uz}`;
   P.yuklenen.set(yol, { b64: await b64(blob), url: URL.createObjectURL(blob) }); return yol;

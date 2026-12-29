@@ -25,3 +25,8 @@ jobs:
         with: { path: dist }
       - id: yayin
         uses: actions/deploy-pages@v5
+
+      - name: Arama motorlarına haber ver
+        continue-on-error: true
+        run: node scripts/indexnow.mjs
+        env: { SITE: '${{ steps.pages.outputs.origin }}' }

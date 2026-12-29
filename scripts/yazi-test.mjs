@@ -23,7 +23,7 @@ for (const [ham, dogru] of [
   ['## ara başlık\n\n- ilk madde\n- **kalın** yazı', '## Ara başlık\n\n- İlk madde\n- **kalın** yazı'], ['[Teklif alın](/teklif/)', '[Teklif alın](/teklif/)'],
 ]) es(`düzelt: ${JSON.stringify(ham).slice(0, 40)}`, duzelt(ham), dogru);
 const v = JSON.parse(readFileSync('src/data/icerik.json', 'utf8')), metinler = [];
-(function gez(o, k = '') { if (typeof o === 'string') metinler.push([k, o]); else if (o && typeof o === 'object') for (const [a, b] of Object.entries(o)) gez(b, `${k}.${a}`); })({ hizmetler: v.hizmetler, sorular: v.sorular, adimlar: v.adimlar, galeri: v.galeri.liste.map((g) => g.aciklama), hazir: REKLAMLAR.map((r) => [r.baslik, r.metin]) });
+(function gez(o, k = '') { if (typeof o === 'string') metinler.push([k, o]); else if (o && typeof o === 'object') for (const [a, b] of Object.entries(o)) gez(b, `${k}.${a}`); })({ hizmetler: v.hizmetler, bolgeler: v.bolgeler, sorular: v.sorular, adimlar: v.adimlar, galeri: v.galeri.liste.map((g) => g.aciklama), hazir: REKLAMLAR.map((r) => [r.baslik, r.metin]) });
 const bozulan = metinler.filter(([k, m]) => !/\.(id|medya|kategori|etkinlik)$/.test(k) && duzelt(m) !== m); ok('sitedeki yazılar zaten düzgün, düzeltici onları bozmuyor', !bozulan.length, bozulan.slice(0, 3).map(([k, m]) => `${k}: ${m} → ${duzelt(m)}`).join(' | '));
 
 // --- site içeriği ---

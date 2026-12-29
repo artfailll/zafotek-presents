@@ -15,13 +15,14 @@ import EkBolumler from '../components/ana/EkBolumler.astro';
 import Adimlar from '../components/ana/Adimlar.astro';
 import Sorular from '../components/ana/Sorular.astro';
 import BlogOzet from '../components/ana/BlogOzet.astro';
-import { duzen, icerik, iletisim, yol } from '../data/site';
+import { duzen, icerik, iletisim, sorular, yol } from '../data/site';
+import { soruSemasi } from '../lib/sema';
 const { kahraman } = icerik;
 // sırası ve görünürlüğü panelde "Ana sayfa düzeni" bölümünden değişir
 const BOLUM: Record<string, any> = { turler: Turler, hizmetler: Hizmetler, galeri: GaleriOzet, musaitlik: Musaitlik, filmler: Filmler, takvim: Takvim, video: VideoTanitim, yorumlar: Yorumlar, bolumler: EkBolumler, adimlar: Adimlar, sorular: Sorular, blog: BlogOzet };
 const gorunen = duzen.map((id) => BOLUM[id]).filter(Boolean);
 ---
-<Taban baslik={`${iletisim.bolge ? iletisim.bolge + ' ' : ''}DJ, canlı müzik ve organizasyon | Zafotek Presents`} aciklama={kahraman.metin}>
+<Taban baslik={`${iletisim.bolge ? iletisim.bolge + ' ' : ''}DJ, canlı müzik ve organizasyon | Zafotek Presents`} aciklama={`${kahraman.metin} Tarihinizi seçin, teklif alın.`} sema={duzen.includes('sorular') ? [soruSemasi(sorular)] : []}>
   <Intro slot="once" />
   <section class="kahraman">
     <Medya src={kahraman.medya} hemen={true} />

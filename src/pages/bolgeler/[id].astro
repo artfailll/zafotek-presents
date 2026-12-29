@@ -1,0 +1,25 @@
+---
+import Taban from '../../layouts/Taban.astro';
+import Medya from '../../components/Medya.astro';
+import Sorular from '../../components/Sorular.astro';
+import Cagri from '../../components/Cagri.astro';
+import { bolgeler, hizmetler, iletisim, satirlar, telLinki, video, yol, youtube, type Bolge } from '../../data/site';
+import { hizmetSemasi, ilceler, izSemasi, soruCoz, soruSemasi } from '../../lib/sema';
+export const getStaticPaths = () => bolgeler.map((b) => ({ params: { id: b.id }, props: { b } }));
+const { b } = Astro.props as { b: Bolge };
+const ilce = ilceler(b.ad), sss = soruCoz(b.sorular), sayfa = `bolgeler/${b.id}/`;
+const sema = [hizmetSemasi(Astro.site, b.baslik, b.metin, sayfa, [b.ad]), izSemasi(Astro.site, [[b.ad, sayfa]]), ...(sss.length ? [soruSemasi(sss)] : [])];
+---
+<Taban baslik={`${b.arama || b.baslik} | Zafotek`} aciklama={b.metin} gorsel={b.medya && !video(b.medya) && !youtube(b.medya) ? b.medya : undefined} sema={sema}>
+  <section class="kahraman hizmet-bas">
+    <Medya src={b.medya} hemen={true} />
+    <div><h1>{b.baslik}</h1><p>{b.metin}</p><p class="dugmeler"><a class="dugme" href={yol('teklif/')}>Teklif al</a>{iletisim.telefon && <a class="dugme ince" href={telLinki}>{iletisim.telefon}</a>}</p></div>
+  </section>
+  <section class="bant"><div class="ikili hizmet-detay">
+    <div class="giris">{satirlar(b.detay).map((p) => <p>{p}</p>)}</div>
+    {ilce.length > 0 && <div><h2>{b.ad} ilçeleri</h2><p class="ilceler">{ilce.join(', ')}</p></div>}
+  </div></section>
+  <section class="bant gece diger"><h2>{b.ad} için hizmetler</h2><ul>{hizmetler.map((x) => <li><a href={yol(`hizmetler/${x.id}/`)}><Medya src={x.medya} boyut="(min-width: 900px) 20vw, 50vw" /><strong>{x.ad}</strong></a></li>)}</ul></section>
+  <Sorular liste={sss} baslik={`${b.ad} için sık sorulanlar`} />
+  <Cagri />
+</Taban>

@@ -6,7 +6,7 @@ import { KATEGORILER } from '../lib/kategoriler.js';
 import { galeri, iletisim, ornekVar, yol } from '../data/site';
 const say = (id: string) => galeri.liste.filter((g) => g.kategori === id).length, dolu = KATEGORILER.filter((k) => say(k.id));
 ---
-<Taban baslik="Galeri | Zafotek Presents" aciklama={`Düğün, kına, DJ, canlı müzik, sahne ve kurumsal etkinlik fikirleri. ${iletisim.bolge}.`}>
+<Taban baslik="Düğün, DJ ve sahne fotoğrafları | Zafotek Presents" aciklama={`Düğün, kına, DJ, canlı müzik, sahne ve kurumsal etkinlik fikirleri. ${iletisim.bolge}.`}>
   <section class="bant beyaz ilk galeri-sayfa">
     <h1>Galeri</h1>
     <p class="giris">{galeri.metin}{ornekVar(galeri.liste) && <small>Fotoğraflar örnek amaçlıdır.</small>}</p>

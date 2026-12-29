@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import ham from './icerik.json';
 import { duzenTamamla } from '../lib/duzen.js';
-export type Hizmet = { id: string; ad: string; medya: string; metin: string; etkinlik?: string; kategori?: string; detay?: string; maddeler?: string };
+export type Hizmet = { id: string; ad: string; medya: string; metin: string; etkinlik?: string; kategori?: string; detay?: string; maddeler?: string; arama?: string; sorular?: string };
+export type Bolge = { id: string; ad: string; medya: string; baslik: string; arama?: string; metin: string; detay?: string; sorular?: string };
 export type Film = { medya: string; kapak: string; aciklama: string; indir: string };
 export type Galeri = { medya: string; aciklama: string; kategori?: string; ornek?: boolean };
 export type Bolum = { baslik: string; metin: string; medya: string; dugmeYazi: string; dugmeLink: string };
@@ -31,6 +32,7 @@ export const olcu = (p: string) => olculer[p];
 
 export const iletisim = icerik.iletisim as { whatsapp: string; telefon: string; eposta: string; instagram: string; bolge: string; tiktok?: string; youtube?: string; facebook?: string; wpDugme?: boolean };
 export const hizmetler = (icerik.hizmetler.liste as Hizmet[]).filter((h) => h.ad);
+export const bolgeler = ((ham as { bolgeler?: { liste?: Bolge[] } }).bolgeler?.liste ?? []).filter((b) => b.id && b.ad && b.baslik);
 export const galeri = { ...icerik.galeri, liste: (icerik.galeri.liste as Galeri[]).filter((g) => g.medya) };
 export const ornekVar = (l: Galeri[]) => l.some((g) => g.ornek);
 export const filmler = icerik.filmler.liste as Film[];

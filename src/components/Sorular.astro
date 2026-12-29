@@ -1,0 +1,9 @@
+---
+// Açılır soru listesi. Hizmet, bölge ve ana sayfada aynı görünüm.
+const { liste, baslik = 'Sık sorulanlar', id } = Astro.props;
+---
+{liste.length > 0 && (
+  <section class="bant gece" id={id}>
+    <div class="sorular-kap"><h2>{baslik}</h2><div class="sorular">{liste.map((s) => <details><summary>{s.soru}</summary><p>{s.cevap}</p></details>)}</div></div>
+  </section>
+)}

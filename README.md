@@ -26,6 +26,10 @@ Yüklenen fotoğraflar kendiliğinden küçültülür. Video sınırı 45 MB'tı
 
 `public/media/galeri/` içindeki fotoğraflar StockSnap'ten alınmış CC0 lisanslı örneklerdir, kaynakları [KAYNAKLAR.md](public/media/galeri/KAYNAKLAR.md) dosyasında yazar. Galeride örnek işaretli kare olduğu sürece sitede "Fotoğraflar örnek amaçlıdır" notu çıkar. Kendi fotoğraflarınızı ekledikten sonra panelden kaldırın.
 
+## Google ve yapay zekâ aramaları
+
+Site https://zafotek.com adresinde. Başlıklar, site haritası (`/sitemap.xml`), `/robots.txt`, `/llms.txt` ve schema.org bilgileri panelde yazılanlardan kendiliğinden üretilir (`src/lib/sema.ts`). Her hizmetin ve bölgenin “Google başlığı” ile “Sayfadaki sorular” alanları panelden değişir. Her yayından sonra `scripts/indexnow.mjs` sayfaları Bing ve IndexNow kullanan diğer arama motorlarına bildirir.
+
 ## Geliştirme
 
 ```

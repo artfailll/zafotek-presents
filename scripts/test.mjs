@@ -38,7 +38,7 @@ const duzen = () => {
 };
 
 if (yap('sayfa')) {
-  const sayfalar = ['/', '/galeri/', '/video/', ...icerik.hizmetler.liste.map((h) => `/hizmetler/${h.id}/`), '/blog/', '/blog/mekana-sorulacak-on-soru/', '/teklif/', '/olmayan-sayfa/', '/yonetim/'], is = [320, 390, 768, 1024, 1440].flatMap((w) => sayfalar.map((y) => [w, y])), sonuc = new Map();
+  const sayfalar = ['/', '/galeri/', '/video/', ...icerik.hizmetler.liste.map((h) => `/hizmetler/${h.id}/`), ...icerik.bolgeler.liste.map((b) => `/bolgeler/${b.id}/`), '/blog/', '/blog/mekana-sorulacak-on-soru/', '/teklif/', '/olmayan-sayfa/', '/yonetim/'], is = [320, 390, 768, 1024, 1440].flatMap((w) => sayfalar.map((y) => [w, y])), sonuc = new Map();
   await Promise.all([0, 1, 2].map(async () => { for (let i; (i = is.shift()); ) {
     const [w, y] = i, p = await ac(w, w < 600 ? 844 : 900, y); await p.evaluate(async () => { for (const x of document.images) { x.loading = 'eager'; await x.decode().catch(() => {}); } });
     const k = [...(await p.evaluate(duzen)), ...p.hata.map((x) => 'hata: ' + x)]; if (k.length) sonuc.set(`${w} ${y}`, k);

@@ -41,7 +41,9 @@
         "etkinlik": "",
         "kategori": "dj",
         "detay": "DJ, davetlilerinizin yaşına ve sevdiği müziğe göre bir akış hazırlar. Karşılamada sakin başlar, yemekte sohbeti bastırmaz, dans zamanı tempoyu yükseltir.\n\nMutlaka çalınmasını ve hiç çalınmamasını istediğiniz şarkıları önceden konuşuruz. Gece boyunca istek alınıp alınmayacağına da siz karar verirsiniz.",
-        "maddeler": "Türkçe pop, 90’lar, yabancı müzik ya da oyun havası\nKarşılama, yemek ve dans için ayrı müzik\nİlk dans, pasta ve takı için sizin seçtiğiniz şarkılar\nÇalınacaklar ve çalınmayacaklar listesi\nTek başına DJ ya da canlı müzikle birlikte"
+        "maddeler": "Türkçe pop, 90’lar, yabancı müzik ya da oyun havası\nKarşılama, yemek ve dans için ayrı müzik\nİlk dans, pasta ve takı için sizin seçtiğiniz şarkılar\nÇalınacaklar ve çalınmayacaklar listesi\nTek başına DJ ya da canlı müzikle birlikte",
+        "arama": "Düğün ve etkinlik DJ’i, İstanbul ve Tekirdağ",
+        "sorular": "DJ gece boyunca aralıksız çalar mı?\nMüzik karşılamadan son şarkıya kadar sürer. Konuşma, takı ya da pasta gibi anlarda sesi kısar, programa göre yeniden yükseltiriz.\n\nDavetliler şarkı isteyebilir mi?\nBuna siz karar verirsiniz. İstekleri serbest bırakabilir, yalnızca sizin onayladıklarınızı çaldırabilir ya da tamamen kapatabilirsiniz.\n\nDJ için ne kadar yer gerekir?\nÇoğu etkinlikte bir masa ve iki hoparlör sığacak alan yeterlidir. Mekânın birkaç fotoğrafını gönderirseniz yerini önceden belirleriz."
       },
       {
         "id": "canli-muzik",
@@ -51,7 +53,9 @@
         "etkinlik": "",
         "kategori": "canli",
         "detay": "Canlı müzik karşılamada ve yemekte ortama eşlik edebilir ya da gecenin ana bölümü olabilir. Solist mi, küçük bir grup mu daha uygun, mekâna ve kişi sayısına göre birlikte karar veririz.\n\nSevdiğiniz şarkıları baştan yazın, repertuvar ona göre hazırlansın.",
-        "maddeler": "Solist ya da müzik grubu\nKarşılama ve yemekte sakin bölüm\nDans için hareketli bölüm\nİlk dansta sizin seçtiğiniz şarkı\nDJ ile dönüşümlü program"
+        "maddeler": "Solist ya da müzik grubu\nKarşılama ve yemekte sakin bölüm\nDans için hareketli bölüm\nİlk dansta sizin seçtiğiniz şarkı\nDJ ile dönüşümlü program",
+        "arama": "Düğün için canlı müzik, İstanbul ve Tekirdağ",
+        "sorular": "Solist mi, müzik grubu mu daha uygun?\nKüçük davetlerde ve yemek boyunca solist çoğu zaman yeterlidir. Kalabalık salonlarda ve dans bölümünde grup daha dolu bir ses verir.\n\nRepertuvarı biz seçebilir miyiz?\nEvet. Sevdiğiniz şarkıları teklif isterken yazın, program ona göre hazırlansın.\n\nCanlı müzik ile DJ aynı gecede olur mu?\nOlur. En sık kullanılan düzende karşılama ve yemekte canlı müzik, dans bölümünde DJ çalar."
       },
       {
         "id": "organizasyon",
@@ -61,7 +65,9 @@
         "etkinlik": "",
         "kategori": "",
         "detay": "Etkinliğin saat saat akışını sizinle birlikte yazar, müzik, sahne ve teknik ekibi bu akışa göre yönetiriz. Siz tek bir ekiple konuşursunuz.\n\nElektrik, kurulum saati ve ses sınırı gibi mekânla netleşmesi gereken konuları da önceden birlikte belirleriz.",
-        "maddeler": "Saat saat etkinlik akışı\nGiriş, ilk dans, pasta ve takı anlarının planı\nMüzik, ses ve ışık ekibinin yönetimi\nMekânla teknik konuların netleştirilmesi\nEtkinlik günü akışın takibi"
+        "maddeler": "Saat saat etkinlik akışı\nGiriş, ilk dans, pasta ve takı anlarının planı\nMüzik, ses ve ışık ekibinin yönetimi\nMekânla teknik konuların netleştirilmesi\nEtkinlik günü akışın takibi",
+        "arama": "Düğün ve etkinlik organizasyonu, İstanbul ve Tekirdağ",
+        "sorular": "Organizasyon neleri kapsıyor?\nSaat saat akışı, müzik, sahne, ses ve ışık ekibinin yönetimini ve mekânla teknik konuların netleştirilmesini kapsar. İhtiyacınız olan bölümleri birlikte seçeriz.\n\nMekânım belli değilse yine de yazabilir miyim?\nEvet. Tarihi, ili ve yaklaşık kişi sayısını yazmanız başlamak için yeterlidir.\n\nEtkinlik günü kiminle konuşacağım?\nTek bir ekiple. Müzik, sahne ve teknik ekibi biz yönetiriz, siz ayrı ayrı kimseyi aramazsınız."
       },
       {
         "id": "teknik",
@@ -71,7 +77,9 @@
         "etkinlik": "",
         "kategori": "sahne",
         "detay": "Ses sistemini mekânın büyüklüğüne ve kişi sayısına göre seçeriz. Arkadaki masa da rahat duyar, öndeki masa rahatsız olmaz.\n\nIşık, sahne ve kurulum yerini planlamak için mekânın birkaç fotoğrafı yeterli olur.",
-        "maddeler": "Ses sistemi ve mikrofon\nDans pisti ve sahne ışığı\nSahne kurulumu\nSalon ya da açık hava için ayrı planlama\nKurulum, ses kontrolü ve söküm"
+        "maddeler": "Ses sistemi ve mikrofon\nDans pisti ve sahne ışığı\nSahne kurulumu\nSalon ya da açık hava için ayrı planlama\nKurulum, ses kontrolü ve söküm",
+        "arama": "Ses, ışık ve sahne kurulumu, İstanbul ve Tekirdağ",
+        "sorular": "Ses sisteminin gücü nasıl belirleniyor?\nMekânın büyüklüğüne, kişi sayısına ve etkinliğin açık ya da kapalı alanda olmasına göre. Konuşma ağırlıklı bir program ile dans gecesi için farklı kurulum gerekir.\n\nKurulum ne zaman yapılıyor?\nMekânın izin verdiği saate göre davetliler gelmeden önce. Kurulumdan sonra ses ve ışık kontrol edilir.\n\nMekânda neyi önceden sormalıyım?\nElektrik panosunun yerini ve kapasitesini, müzik bitiş saatini, ses sınırını ve malzemenin hangi kapıdan gireceğini sorun."
       },
       {
         "id": "dugun",
@@ -81,7 +89,9 @@
         "etkinlik": "Düğün",
         "kategori": "dugun",
         "detay": "Düğünde müzik gecenin akışını belirler. Karşılama, giriş, ilk dans, yemek, takı, pasta ve eğlence bölümlerini tek tek planlarız.\n\nNişan, söz ve kına için de aynı yolu izleriz. Daha küçük bir davette daha sade bir kurulum yeterli olabilir.",
-        "maddeler": "Giriş ve ilk dans için müzik ve ışık\nYemekte sakin, eğlencede hareketli müzik\nHalay ve oyun havası bölümü\nTakı ve pasta için ayrı müzik\nDJ, canlı müzik ya da ikisi birlikte"
+        "maddeler": "Giriş ve ilk dans için müzik ve ışık\nYemekte sakin, eğlencede hareketli müzik\nHalay ve oyun havası bölümü\nTakı ve pasta için ayrı müzik\nDJ, canlı müzik ya da ikisi birlikte",
+        "arama": "Düğün, nişan ve kına müziği, İstanbul ve Tekirdağ",
+        "sorular": "Düğünde müzik hangi sırayla ilerler?\nYaygın akış karşılama, giriş, ilk dans, yemek, takı, pasta ve eğlencedir. Sırayı ve süreleri sizin programınıza göre belirleriz.\n\nKına gecesi için ayrı müzik hazırlanır mı?\nEvet. Giriş, kına yakma ve eğlence bölümleri için ayrı müzik planlanır. Çalmasını istediğiniz türküleri önceden yazabilirsiniz.\n\nKüçük bir nişan için de geliyor musunuz?\nEvet. Küçük davetlerde daha sade bir ses kurulumu yeterli olabilir. Kişi sayısını ve mekânı yazın, ona göre teklif gönderelim."
       },
       {
         "id": "kurumsal",
@@ -91,31 +101,57 @@
         "etkinlik": "Kurumsal etkinlik",
         "kategori": "kurumsal",
         "detay": "Açılış, lansman, bayi toplantısı ve şirket yemeklerinde konuşmaların net duyulması ve programın saatinde ilerlemesi önemlidir. Sahneyi, sesi ve ışığı programınıza göre hazırlarız.\n\nKonuşma, sunum ve ödül bölümleriyle müzik bölümünü aynı akışta planlarız.",
-        "maddeler": "Konuşma ve sunum için ses sistemi\nSahne ve ışık\nKarşılama ve yemek müziği\nDJ ya da canlı müzik bölümü\nDakika dakika program akışı"
+        "maddeler": "Konuşma ve sunum için ses sistemi\nSahne ve ışık\nKarşılama ve yemek müziği\nDJ ya da canlı müzik bölümü\nDakika dakika program akışı",
+        "arama": "Kurumsal etkinlik müziği, ses, ışık ve sahne",
+        "sorular": "Hangi şirket etkinliklerinde çalışıyorsunuz?\nAçılış, lansman, bayi toplantısı, ödül gecesi ve şirket yemeklerinde.\n\nKonuşma ve sunumlar için ses sistemi kuruyor musunuz?\nEvet. Kürsü ve konuşmacı mikrofonlarını, sunum sesini ve müzik bölümünü aynı sistemde planlarız.\n\nTeklif için hangi bilgiler gerekli?\nTarih, il ve ilçe, kişi sayısı ve programın ana başlıkları yeterlidir."
       }
     ],
     "metin": "Tek tek ya da birlikte. Ayrıntılar için birini seçin."
+  },
+  "bolgeler": {
+    "liste": [
+      {
+        "id": "istanbul",
+        "ad": "İstanbul",
+        "medya": "media/3b-sahne.webp",
+        "arama": "İstanbul düğün DJ’i, canlı müzik ve organizasyon",
+        "baslik": "İstanbul’da DJ, canlı müzik ve organizasyon",
+        "metin": "Düğün, nişan, kına, doğum günü ve şirket etkinlikleri için İstanbul’un iki yakasında müzik, ses, ışık ve sahne.",
+        "detay": "Zafotek Presents, İstanbul’da düğünden şirket yemeğine kadar farklı etkinlikler için DJ, canlı müzik, ses, ışık ve sahne hizmeti verir. Hizmetleri tek tek ya da birlikte alabilirsiniz.\n\nİstanbul’da plan yaparken yol süresi önemlidir. Kurulum ekibinin trafiğe takılmaması için mekâna giriş saatini, otoparkı ve yük asansörünü önceden konuşuruz.\n\nOtel, teras ve kıyı mekânlarında müzik bitiş saati ve ses sınırı mekâna göre değişir. Rezervasyondan önce bunu mekâna sorun, müzik akışını o saate göre kuralım.",
+        "sorular": "İstanbul’un hangi ilçelerine geliyorsunuz?\nAvrupa ve Anadolu yakasındaki bütün ilçeler için teklif isteyebilirsiniz. Formda ilçenizi seçin, tarihin uygun olup olmadığını size yazalım.\n\nİstanbul’da düğün DJ’i ne kadar tutar?\nFiyat tarihe, ilçeye, kişi sayısına ve ses, ışık ihtiyacına göre değişir. Etkinliğinizi anlatın, size özel teklif gönderelim.\n\nTeras ya da tekne gibi yerlerde kurulum olur mu?\nAlan ve elektrik uygunsa olur. Mekânın fotoğraflarını ve ses kurallarını gönderin, uygun olup olmadığını birlikte bakalım."
+      },
+      {
+        "id": "tekirdag",
+        "ad": "Tekirdağ",
+        "medya": "media/3b-disko.webp",
+        "arama": "Tekirdağ düğün DJ’i, canlı müzik ve organizasyon",
+        "baslik": "Tekirdağ’da DJ, canlı müzik ve organizasyon",
+        "metin": "Çorlu, Çerkezköy, Süleymanpaşa ve diğer ilçelerde düğün, nişan, kına ve şirket etkinlikleri için müzik, ses, ışık ve sahne.",
+        "detay": "Zafotek Presents, Tekirdağ’da düğün, nişan, kına, doğum günü ve şirket etkinlikleri için DJ, canlı müzik, ses, ışık ve sahne hizmeti verir.\n\nTrakya düğünlerinde oyun bölümü gecenin önemli bir parçasıdır. Roman havası, Trakya havaları ve halay için ayrı bir bölüm ayırabilir, sırasını sizinle belirleyebiliriz.\n\nKır bahçesi ve sahil mekânlarında elektrik, rüzgâr ve yağmur ihtimali planı değiştirir. Yedek kapalı alanı ve panonun yerini önceden öğrenmek etkinlik günü zaman kazandırır.",
+        "sorular": "Tekirdağ’ın hangi ilçelerinde çalışıyorsunuz?\nSüleymanpaşa, Çorlu, Çerkezköy, Kapaklı ve Ergene dahil bütün ilçeler için teklif isteyebilirsiniz.\n\nRoman havası ve Trakya havaları çalıyor musunuz?\nEvet. Teklif formunda istediğiniz müzik tarzlarını işaretleyebilir, mutlaka çalınmasını istediğiniz şarkıları yazabilirsiniz.\n\nTekirdağ’da kır düğünü için ses ve ışık kurulur mu?\nEvet. Alanın ölçüsünü, elektrik panosunun yerini ve kişi sayısını yazın, kurulumu ona göre planlayalım."
+      }
+    ]
   },
   "galeri": {
     "baslik": "Nasıl bir gece olsun?",
     "metin": "Beğendiğiniz kareleri kalple işaretleyin, teklif isterken bize gösterin.",
     "liste": [
       {
-        "medya": "media/yukleme/my8guwri-img-2140.png",
-        "aciklama": "",
-        "kategori": "",
+        "medya": "media/yukleme/my8guwri-img-2140.webp",
+        "aciklama": "Solist ve gitarla canlı müzik",
+        "kategori": "canli",
         "ornek": false
       },
       {
-        "medya": "media/yukleme/my8gux07-img-2017.png",
-        "aciklama": "",
-        "kategori": "",
+        "medya": "media/yukleme/my8gux07-img-2017.webp",
+        "aciklama": "Sahne ve ses kurulumu",
+        "kategori": "sahne",
         "ornek": false
       },
       {
-        "medya": "media/yukleme/my8gux8g-img-2067.png",
-        "aciklama": "",
-        "kategori": "",
+        "medya": "media/yukleme/my8gux8g-img-2067.webp",
+        "aciklama": "Sahne ışığı ve monitör hoparlörler",
+        "kategori": "sahne",
         "ornek": false
       },
       {
@@ -125,13 +161,13 @@
         "ornek": true
       },
       {
-        "medya": "media/yukleme/my8gyyws-img-1969.png",
+        "medya": "media/yukleme/my8gyyws-img-1969.webp",
         "aciklama": "DJ kabini",
         "kategori": "dj",
         "ornek": true
       },
       {
-        "medya": "media/yukleme/my8gx6bb-img-2198.png",
+        "medya": "media/yukleme/my8gx6bb-img-2198.webp",
         "aciklama": "Gitarist",
         "kategori": "canli",
         "ornek": true
@@ -215,7 +251,7 @@
         "ornek": true
       },
       {
-        "medya": "media/yukleme/my8hdgzc-img-1938.png",
+        "medya": "media/yukleme/my8hdgzc-img-1938.webp",
         "aciklama": "Doğum günü pastası",
         "kategori": "parti",
         "ornek": true
