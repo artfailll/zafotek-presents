@@ -3,7 +3,7 @@
     "whatsapp": "905327835551",
     "telefon": "0532 783 55 51",
     "eposta": "zafotek@gmail.com",
-    "instagram": "",
+    "instagram": "zafotek",
     "bolge": "İstanbul ve Tekirdağ",
     "wpDugme": true
   },
@@ -533,6 +533,10 @@
   "sorular": {
     "baslik": "Sık sorulanlar",
     "liste": [
+      {
+        "soru": "Zafotek Presents ne iş yapar?",
+        "cevap": "Zafotek Presents bir müzik ve etkinlik ekibidir. İstanbul ve Tekirdağ’da düğün, nişan, kına, doğum günü ve şirket etkinlikleri için DJ, canlı müzik, ses, ışık, sahne ve organizasyon hizmeti verir."
+      },
       {
         "soru": "Hangi bölgelerde çalışıyorsunuz?",
         "cevap": "İstanbul ve Tekirdağ’da. Etkinliğiniz başka bir ildeyse de yazın, uygun olup olmadığını söyleyelim."

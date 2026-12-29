@@ -12,11 +12,14 @@ export const tamAdres = (p: string, site?: URL) => (site ? new URL(yol(p), site)
 export const illeriBul = () => (iletisim.bolge ? iletisim.bolge.split(/,| ve /).map((b) => b.trim()).filter(Boolean) : []);
 const il = (ad: string) => ({ '@type': 'AdministrativeArea', name: ad, containedInPlace: { '@type': 'Country', name: 'Türkiye' } });
 
+/** Aynı adı taşıyan başka işlerle karışmasın diye tek cümlelik tanım. */
+export const tanim = () => `Zafotek Presents, ${iletisim.bolge ? iletisim.bolge + ' bölgesinde ' : ''}DJ, canlı müzik, ses, ışık, sahne ve organizasyon hizmeti veren müzik ve etkinlik ekibidir.`;
+
 export function kurumSemasi(site: URL | undefined, sosyal: string[]) {
   const a = (p: string) => tamAdres(p, site), tel = iletisim.whatsapp ? '+' + iletisim.whatsapp : iletisim.telefon || undefined;
   return [
     { '@type': 'Organization', '@id': a('') + '#kurum', name: 'Zafotek Presents', alternateName: 'Zafotek', url: a(''), logo: { '@type': 'ImageObject', url: a('logo-512.png'), width: 512, height: 512 }, image: a('og.jpg'),
-      description: icerik.kahraman.metin, areaServed: illeriBul().map(il), telephone: tel, email: iletisim.eposta || undefined, knowsAbout: hizmetler.map((h) => h.ad), sameAs: sosyal.length ? sosyal : undefined,
+      description: `${tanim()} ${icerik.kahraman.metin}`, disambiguatingDescription: tanim(), slogan: icerik.kahraman.baslik, areaServed: illeriBul().map(il), telephone: tel, email: iletisim.eposta || undefined, knowsAbout: hizmetler.map((h) => h.ad), sameAs: sosyal.length ? sosyal : undefined,
       contactPoint: tel ? { '@type': 'ContactPoint', telephone: tel, contactType: 'customer service', areaServed: 'TR', availableLanguage: 'Turkish' } : undefined,
       hasOfferCatalog: { '@type': 'OfferCatalog', name: icerik.hizmetler.baslik, itemListElement: hizmetler.map((h) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: h.ad, description: h.metin, url: a(`hizmetler/${h.id}/`) } })) } },
     { '@type': 'WebSite', '@id': a('') + '#site', name: 'Zafotek Presents', alternateName: ['Zafotek', 'zafotek.com'], url: a(''), inLanguage: 'tr', publisher: { '@id': a('') + '#kurum' } },
