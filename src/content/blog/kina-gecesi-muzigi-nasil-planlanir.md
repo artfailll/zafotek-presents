@@ -14,7 +14,7 @@ Kısa cevap: kına gecesinin müziğini beş bölüme ayırın: karşılama, gel
 2. **Gelinin girişi.** Tek bir şarkı seçin. Işığın ve müziğin aynı anda değişmesi yeterlidir.
 3. **Kına yakma.** Türkü ya da ağıt bölümü. Müzik kısık kalmalı, söylenenler duyulmalıdır.
 4. **Takı ve ikram.** Sohbeti bastırmayan bir fon müziği.
-5. **Eğlence.** Oyun havası, Roman havası, halay ve pop. Yörenizin oyunlarını baştan söyleyin.
+5. **Eğlence.** Oyun havası, halay ve pop. Yörenizin oyunlarını baştan söyleyin.
 
 ## Önceden karar verin
 

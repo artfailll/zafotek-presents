@@ -127,8 +127,8 @@
         "arama": "Tekirdağ düğün DJ’i, canlı müzik ve organizasyon",
         "baslik": "Tekirdağ’da DJ, canlı müzik ve organizasyon",
         "metin": "Çorlu, Çerkezköy, Süleymanpaşa ve diğer ilçelerde düğün, nişan, kına ve şirket etkinlikleri için müzik, ses, ışık ve sahne.",
-        "detay": "Zafotek Presents, Tekirdağ’da düğün, nişan, kına, doğum günü ve şirket etkinlikleri için DJ, canlı müzik, ses, ışık ve sahne hizmeti verir.\n\nTrakya düğünlerinde oyun bölümü gecenin önemli bir parçasıdır. Roman havası, Trakya havaları ve halay için ayrı bir bölüm ayırabilir, sırasını sizinle belirleyebiliriz.\n\nKır bahçesi ve sahil mekânlarında elektrik, rüzgâr ve yağmur ihtimali planı değiştirir. Yedek kapalı alanı ve panonun yerini önceden öğrenmek etkinlik günü zaman kazandırır.",
-        "sorular": "Tekirdağ’ın hangi ilçelerinde çalışıyorsunuz?\nSüleymanpaşa, Çorlu, Çerkezköy, Kapaklı ve Ergene dahil bütün ilçeler için teklif isteyebilirsiniz.\n\nRoman havası ve Trakya havaları çalıyor musunuz?\nEvet. Teklif formunda istediğiniz müzik tarzlarını işaretleyebilir, mutlaka çalınmasını istediğiniz şarkıları yazabilirsiniz.\n\nTekirdağ’da kır düğünü için ses ve ışık kurulur mu?\nEvet. Alanın ölçüsünü, elektrik panosunun yerini ve kişi sayısını yazın, kurulumu ona göre planlayalım."
+        "detay": "Zafotek Presents, Tekirdağ’da düğün, nişan, kına, doğum günü ve şirket etkinlikleri için DJ, canlı müzik, ses, ışık ve sahne hizmeti verir.\n\nMüzik tek bir tarza bağlı değildir. Türkçe pop, 90’lar, yabancı müzik, slow ve oyun havası gibi farklı tarzlardan davetlilerinize uygun bir akış hazırlarız.\n\nKır bahçesi ve sahil mekânlarında elektrik, rüzgâr ve yağmur ihtimali planı değiştirir. Yedek kapalı alanı ve panonun yerini önceden öğrenmek etkinlik günü zaman kazandırır.",
+        "sorular": "Tekirdağ’ın hangi ilçelerinde çalışıyorsunuz?\nSüleymanpaşa, Çorlu, Çerkezköy, Kapaklı ve Ergene dahil bütün ilçeler için teklif isteyebilirsiniz.\n\nHangi tarzda müzik çalıyorsunuz?\nTek bir tarza bağlı kalmadan genel çalıyoruz. Teklif formunda istediğiniz müzik tarzlarını işaretleyebilir, mutlaka çalınmasını istediğiniz şarkıları yazabilirsiniz.\n\nTekirdağ’da kır düğünü için ses ve ışık kurulur mu?\nEvet. Alanın ölçüsünü, elektrik panosunun yerini ve kişi sayısını yazın, kurulumu ona göre planlayalım."
       }
     ]
   },
@@ -527,7 +527,7 @@
     "slogan": "DJ, canlı müzik ve organizasyon"
   },
   "teklif": {
-    "muzik": "Türkçe pop\n90’lar\nYabancı pop\nHalay ve oyun havası\nRoman havası\nTrakya havaları\nHouse ve kulüp\nTürk sanat müziği\nSlow\nRock",
+    "muzik": "Türkçe pop\n90’lar\nYabancı pop\nHalay ve oyun havası\nHouse ve kulüp\nTürk sanat müziği\nSlow\nRock",
     "ek": "Karşılama müziği\nİlk dans şarkısı\nKablosuz mikrofon\nRenkli ışık\nPerde ya da ekran"
   },
   "sorular": {
